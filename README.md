@@ -147,6 +147,7 @@ Full pixel SHA-256 scan of all 3,074 triplets (9,222 RGB images, 8,475 unique im
 - `BILGEM-AI/Bilge-9B-base` Discussion #27 (2K–38K NIAH): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27
 - `BILGEM-AI/Bilge-9B-base` Discussion #29 (Quantization): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/29
 - `BILGEM-AI/Bilge-9B-base` Discussion #30 (TurkishMMLU + Knowledge vs. Format ablation): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30
+- `BILGEM-AI/Bilge-9B-base` Discussion #31 (5 community fine-tunes BF16 comparison): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
 - `BILGEM-AI/PIQA-TR` PR #2: https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2
 - `BILGEM-AI/Hellaswag-TR` Discussion #6: https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6
