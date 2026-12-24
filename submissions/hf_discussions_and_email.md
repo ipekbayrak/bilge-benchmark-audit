@@ -30,7 +30,13 @@ Projenin bir sonraki sürümüne ve değerlendirme ekosistemine doğrudan katkı
 
 Tüm teknik rapor, tekrarlanabilir denetim betiği, SHA-256 doğrulamalı değerlendirme günlüğü ve `lm-evaluation-harness` görev paketi:
 - GitHub Deposu: `https://github.com/ipekbayrak/bilge-benchmark-audit`
-- İlgili Hugging Face Discussion bağlantıları: `<HF_DISCUSSION_LINKS>`
+- İlgili Hugging Face PR & Discussion bağlantıları:
+  - `ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
+  - `PIQA-TR` PR #2: https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2
+  - `Bilge-9B-base` PR #9 yorumu: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9
+  - `Bilge-9B-base` Discussion #25: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/25
+  - `Hellaswag-TR` Discussion #6: https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6
+  - `GSM8K-TR` Discussion #2: https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR/discussions/2
 
 Dilerseniz veri setlerinin temizlenmesi veya `EleutherAI/lm-evaluation-harness` tarafına resmî görev PR'ı açılması konusunda destek olmaktan memnuniyet duyarım.
 

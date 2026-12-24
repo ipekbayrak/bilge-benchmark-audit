@@ -1,0 +1,8 @@
+{
+  "arc_pr": "https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3",
+  "piqa_pr": "https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2",
+  "bilge9b_pr9_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9",
+  "bilge9b_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/25",
+  "hellaswag_discussion": "https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6",
+  "gsm8k_discussion": "https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR/discussions/2"
+}
