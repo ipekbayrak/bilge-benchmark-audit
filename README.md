@@ -54,6 +54,20 @@ Across 188,286 words (1,355,967 characters) from `ARC-Challenge-TR`, `Hellaswag-
 | `zai-org/glm-4-9b-hf` | 476,298 | 2.53 | 2.85 | 1.66× |
 | `Qwen/Qwen3-8B-Base` | 480,140 | 2.55 | 2.82 | 1.68× |
 
+## Long-Context Turkish Needle-in-a-Haystack (`Bilge-9B-base`, BF16)
+
+Evaluated on `NVIDIA RTX PRO 6000 Blackwell Server Edition (95 GB VRAM, BF16, SDPA)` using Turkish Wikipedia haystacks (`BILGE-Wiki-Tr-Plus`), 3 fictional Turkish facts × 5 depths (`10%–90%`), `0K` control `3/3` (`scripts/colab_long_context_niah.py`):
+
+| Context (Tokens) | Accuracy | Depths (`10% / 30% / 50% / 70% / 90%`) | Mean Latency | Peak VRAM |
+|---:|---:|---|---:|---:|
+| 2,048 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0.28s | 17.34 GB |
+| 4,096 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0.52s | 17.87 GB |
+| 8,192 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0.74s | 18.89 GB |
+| 16,384 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 1.65s | 20.91 GB |
+| 24,576 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 2.47s | 22.94 GB |
+| 32,768 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 3.37s | 24.98 GB |
+| 38,912 | 86.7% (13/15) | 1/3 · 3/3 · 3/3 · 3/3 · 3/3 | 4.15s | 26.47 GB |
+
 ## Related Hugging Face PRs and Discussions
 
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3

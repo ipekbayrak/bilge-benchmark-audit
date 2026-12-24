@@ -1,0 +1,26 @@
+{
+  "model": "BILGEM-AI/Bilge-9B-base",
+  "revision": "e7579703dd60",
+  "hardware": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "vram_gb": 94.97,
+    "dtype": "bfloat16",
+    "attn": "sdpa"
+  },
+  "max_position_embeddings": 40960,
+  "protocol": "Turkish Wikipedia haystack (BILGEM-AI/BILGE-Wiki-Tr-Plus, seed=42), 3 synthetic Turkish facts x 5 depths (10%-90%), greedy do_sample=False, repetition_penalty=1.0",
+  "control_0k": {"passed": 3, "total": 3, "accuracy_pct": 100.0},
+  "by_length": {
+    "2048": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 0.28, "max_peak_vram_gb": 17.34, "oom": false},
+    "4096": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 0.52, "max_peak_vram_gb": 17.87, "oom": false},
+    "8192": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 0.74, "max_peak_vram_gb": 18.89, "oom": false},
+    "16384": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 1.65, "max_peak_vram_gb": 20.91, "oom": false},
+    "24576": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 2.47, "max_peak_vram_gb": 22.94, "oom": false},
+    "32768": {"passed": 15, "total": 15, "accuracy_pct": 100.0, "by_depth": {"10%": "3/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 3.37, "max_peak_vram_gb": 24.98, "oom": false},
+    "38912": {"passed": 13, "total": 15, "accuracy_pct": 86.7, "by_depth": {"10%": "1/3", "30%": "3/3", "50%": "3/3", "70%": "3/3", "90%": "3/3"}, "mean_seconds": 4.15, "max_peak_vram_gb": 26.47, "oom": false}
+  },
+  "failures": [
+    {"target_len": 38912, "depth": 0.1, "needle_id": "code_k47", "expected": "839241", "generation": "8391'dir.\n\nK-47, 2010-2016 yılları arasında, 2010-2016"},
+    {"target_len": 38912, "depth": 0.1, "needle_id": "engineer_marmara", "expected": "Serdar Karaca", "generation": "Turan ERGÜN'dür. 08.08.2014 tarihinde atanmıştır.\n\nTuran ERGÜN, 1970 yılında İstanbul"}
+  ]
+}

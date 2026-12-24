@@ -73,3 +73,22 @@ Tüm 4 Türkçe benchmark metni (`188.286` kelime, `1.355.967` karakter) üzerin
 | `zai-org/glm-4-9b-hf` | 476.298 | 2,53 | 2,85 | 1,66× |
 | `Qwen/Qwen3-8B-Base` | 480.140 | 2,55 | 2,82 | 1,68× |
 
+---
+
+## 5. `Bilge-9B-base` 2K–38K Türkçe Uzun Bağlam (*Needle-in-a-Haystack*) Ölçümü
+
+Ortam: `NVIDIA RTX PRO 6000 Blackwell Server Edition (95 GB VRAM, BF16, SDPA)` · `do_sample=False`, `repetition_penalty=1.0`.  
+Samanlık: `BILGEM-AI/BILGE-Wiki-Tr-Plus` Türkçe maddeleri (`seed=42`); 3 bağımsız kurgusal Türkçe olgu × 5 derinlik (`%10–%90`) + `0K` kontrol (`3/3`, `%100`). Betik: [`scripts/colab_long_context_niah.py`](../scripts/colab_long_context_niah.py).
+
+| Bağlam (Token) | Doğruluk | Derinlikler (`%10 / %30 / %50 / %70 / %90`) | Ort. Süre (sn) | Tepe VRAM (GB) |
+|---:|---:|---|---:|---:|
+| 2.048 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0,28 | 17,34 |
+| 4.096 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0,52 | 17,87 |
+| 8.192 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 0,74 | 18,89 |
+| 16.384 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 1,65 | 20,91 |
+| 24.576 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 2,47 | 22,94 |
+| 32.768 | 100,0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 3,37 | 24,98 |
+| 38.912 | 86,7% (13/15) | 1/3 · 3/3 · 3/3 · 3/3 · 3/3 | 4,15 | 26,47 |
+
+Yalnızca `38.912` token uzunluğunda ve `%10` derinlikte (sorgudan ~35K token önce) 2 hata oluştu (`839241 -> 8391`, `Serdar Karaca -> Turan ERGÜN`); `32.768` tokena kadar tüm derinliklerde `%100` (`90/90`) hatırlama ölçüldü.
+
