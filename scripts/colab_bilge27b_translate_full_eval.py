@@ -55,7 +55,6 @@ def ensure_packages() -> None:
         ("accelerate", "accelerate>=1.0.0"),
         ("bitsandbytes", "bitsandbytes>=0.45.0"),
         ("sacrebleu", "sacrebleu>=2.4.0"),
-        ("comet", "unbabel-comet>=2.2.0"),
         ("sentencepiece", "sentencepiece"),
     ]:
         try:
@@ -73,6 +72,64 @@ def ensure_packages() -> None:
         )
         print("Installing packages:", need, flush=True)
         subprocess.run(cmd, check=True)
+
+
+def run_comet_in_isolated_venv(benches_path: Path, out_dir: Path, out_json: Path, slugs_to_mids: list[tuple[str, str]]) -> None:
+    """Install unbabel-comet in an isolated venv (avoids transformers<5 / numpy<2 conflicts) and score all saved splits."""
+    venv_dir = Path("/tmp/comet-venv")
+    venv_py = venv_dir / "bin" / "python"
+    if not venv_py.exists():
+        uv = subprocess.run(["which", "uv"], capture_output=True, text=True)
+        if uv.returncode == 0:
+            subprocess.run(["uv", "venv", str(venv_dir)], check=True)
+            subprocess.run(
+                ["uv", "pip", "install", "--python", str(venv_py), "-q", "unbabel-comet>=2.2.0"],
+                check=True,
+            )
+        else:
+            subprocess.run([sys.executable, "-m", "venv", str(venv_dir)], check=True)
+            subprocess.run([str(venv_py), "-m", "pip", "install", "-q", "unbabel-comet>=2.2.0"], check=True)
+
+    scorer_script = out_dir / "_run_comet_scorer.py"
+    scorer_script.write_text(
+        """
+import json, os, sys
+from pathlib import Path
+from comet import download_model, load_from_checkpoint
+
+benches_path = Path(sys.argv[1])
+out_dir = Path(sys.argv[2])
+out_json = Path(sys.argv[3])
+pairs = json.loads(sys.argv[4])
+
+benches = json.loads(benches_path.read_text(encoding="utf-8"))
+out = json.loads(out_json.read_text(encoding="utf-8"))
+
+ckpt_path = download_model("Unbabel/wmt22-comet-da")
+comet_model = load_from_checkpoint(ckpt_path)
+
+for slug, mid in pairs:
+    pred_file = out_dir / f"preds_{slug}.json"
+    if mid not in out["models"] or out["models"][mid].get("gen_status") != "ok" or not pred_file.exists():
+        continue
+    preds_all = json.loads(pred_file.read_text(encoding="utf-8"))
+    for bname, bdata in benches.items():
+        if "comet_da" in out["models"][mid]["splits"][bname]:
+            continue
+        hyps = preds_all[bname]
+        data = [{"src": s, "mt": h, "ref": r} for s, h, r in zip(bdata["src"], hyps, bdata["ref"])]
+        res = comet_model.predict(data, batch_size=64, gpus=1, progress_bar=False)
+        score = round(float(res.system_score) * 100.0, 2)
+        out["models"][mid]["splits"][bname]["comet_da"] = score
+        print(f"  COMET-DA {slug:20s} | {bname:15s} = {score:.2f}", flush=True)
+    out_json.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+""",
+        encoding="utf-8",
+    )
+    subprocess.run(
+        [str(venv_py), str(scorer_script), str(benches_path), str(out_dir), str(out_json), json.dumps(slugs_to_mids)],
+        check=True,
+    )
 
 
 def setup_hf_token() -> str | None:
@@ -470,35 +527,15 @@ def main() -> None:
             OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
             upload_json(OUT_JSON, "bilge27b_translate_full_eval.json", tok)
 
-    # Stage 2: Neural COMET-DA scoring across ALL saved predictions
-    print("\n=== Stage 2: Scoring all splits with Unbabel/wmt22-comet-da ===", flush=True)
+    # Stage 2: Neural COMET-DA scoring across ALL saved predictions (isolated venv to avoid transformers<5 conflict)
+    print("\n=== Stage 2: Scoring all splits with Unbabel/wmt22-comet-da (isolated venv) ===", flush=True)
     try:
-        from comet import download_model, load_from_checkpoint
-
-        ckpt_path = download_model("Unbabel/wmt22-comet-da")
-        comet_model = load_from_checkpoint(ckpt_path)
-
-        for spec in MODEL_SPECS:
-            mid = spec["id"]
-            slug = spec["slug"]
-            pred_file = OUT_DIR / f"preds_{slug}.json"
-            if mid not in out["models"] or out["models"][mid].get("gen_status") != "ok" or not pred_file.exists():
-                continue
-            preds_all = json.loads(pred_file.read_text(encoding="utf-8"))
-            for bname, bdata in benches.items():
-                if "comet_da" in out["models"][mid]["splits"][bname]:
-                    continue
-                hyps = preds_all[bname]
-                data = [
-                    {"src": s, "mt": h, "ref": r}
-                    for s, h, r in zip(bdata["src"], hyps, bdata["ref"])
-                ]
-                res = comet_model.predict(data, batch_size=64, gpus=1, progress_bar=False)
-                score = round(float(res.system_score) * 100.0, 2)
-                out["models"][mid]["splits"][bname]["comet_da"] = score
-                print(f"  COMET-DA {slug:20s} | {bname:15s} = {score:.2f}", flush=True)
-            OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-            upload_json(OUT_JSON, "bilge27b_translate_full_eval.json", tok)
+        benches_slim = {k: {"src": v["src"], "ref": v["ref"]} for k, v in benches.items()}
+        benches_path = OUT_DIR / "benches_src_ref.json"
+        benches_path.write_text(json.dumps(benches_slim, ensure_ascii=False), encoding="utf-8")
+        pairs = [(s["slug"], s["id"]) for s in MODEL_SPECS]
+        run_comet_in_isolated_venv(benches_path, OUT_DIR, OUT_JSON, pairs)
+        out = json.loads(OUT_JSON.read_text(encoding="utf-8"))
         out["comet_status"] = "ok"
     except Exception as e:
         print(f"  COMET error: {e}", flush=True)
