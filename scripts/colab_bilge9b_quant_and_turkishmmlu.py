@@ -169,40 +169,55 @@ def eval_turkishmmlu_model(model_id: str, data: dict) -> dict:
             golds = [r["answer"].strip().upper() for r in test_rows]
 
             correct = 0
-            bs = 16 if n_shot == 5 else 32
-            for start in range(0, len(prompts), bs):
+            bs = 4 if n_shot == 5 else 8
+            start = 0
+            while start < len(prompts):
                 batch_p = prompts[start : start + bs]
                 batch_g = golds[start : start + bs]
-                if single_token_ok:
-                    enc = tokenizer(batch_p, padding=True, return_tensors="pt").to(model.device)
-                    with torch.inference_mode():
-                        logits = model(**enc).logits[:, -1, :]
-                        log_probs = F.log_softmax(logits.float(), dim=-1)
-                        c_scores = log_probs[:, choice_token_ids]
-                        preds = c_scores.argmax(dim=-1).tolist()
-                    for p_idx, g in zip(preds, batch_g):
-                        if LETTERS[p_idx] == g:
-                            correct += 1
-                else:
-                    # Exact multi-token conditional log-likelihood fallback
-                    for p_txt, g in zip(batch_p, batch_g):
-                        p_ids = tokenizer.encode(p_txt, add_special_tokens=True)
-                        best_l = None
-                        best_s = -1e18
-                        for L, c_ids in zip(LETTERS, choice_ids):
-                            full = torch.tensor([p_ids + c_ids], device=model.device)
-                            with torch.inference_mode():
-                                lg = model(full).logits[0]
-                            lp = F.log_softmax(lg.float(), dim=-1)
-                            s = sum(
-                                float(lp[len(p_ids) - 1 + j, tok_id])
-                                for j, tok_id in enumerate(c_ids)
-                            )
-                            if s > best_s:
-                                best_s = s
-                                best_l = L
-                        if best_l == g:
-                            correct += 1
+                try:
+                    if single_token_ok:
+                        enc = tokenizer(
+                            batch_p,
+                            padding=True,
+                            truncation=True,
+                            max_length=4096,
+                            return_tensors="pt",
+                        ).to(model.device)
+                        with torch.inference_mode():
+                            logits = model(**enc).logits[:, -1, :]
+                            log_probs = F.log_softmax(logits.float(), dim=-1)
+                            c_scores = log_probs[:, choice_token_ids]
+                            preds = c_scores.argmax(dim=-1).tolist()
+                        for p_idx, g in zip(preds, batch_g):
+                            if LETTERS[p_idx] == g:
+                                correct += 1
+                    else:
+                        # Exact multi-token conditional log-likelihood fallback
+                        for p_txt, g in zip(batch_p, batch_g):
+                            p_ids = tokenizer.encode(p_txt, add_special_tokens=True)
+                            best_l = None
+                            best_s = -1e18
+                            for L, c_ids in zip(LETTERS, choice_ids):
+                                full = torch.tensor([p_ids + c_ids], device=model.device)
+                                with torch.inference_mode():
+                                    lg = model(full).logits[0]
+                                lp = F.log_softmax(lg.float(), dim=-1)
+                                s = sum(
+                                    float(lp[len(p_ids) - 1 + j, tok_id])
+                                    for j, tok_id in enumerate(c_ids)
+                                )
+                                if s > best_s:
+                                    best_s = s
+                                    best_l = L
+                            if best_l == g:
+                                correct += 1
+                    start += len(batch_p)
+                except torch.cuda.OutOfMemoryError:
+                    torch.cuda.empty_cache()
+                    if bs <= 1:
+                        raise
+                    bs = max(1, bs // 2)
+                    print(f"[TurkishMMLU] OOM -> lowering bs to {bs}", flush=True)
             subj_scores[subj] = {
                 "correct": correct,
                 "total": len(test_rows),
@@ -258,21 +273,21 @@ def run_quant_suite(task_dir: Path) -> dict:
             "label": "Bilge-9B-base (bitsandbytes 8-bit LLM.int8)",
             "model_args": "pretrained=BILGEM-AI/Bilge-9B-base,load_in_8bit=True,dtype=bfloat16",
             "mc_batch": "auto",
-            "gsm_batch": "32",
+            "gsm_batch": "16",
         },
         {
             "key": "bilge9b_nf4",
             "label": "Bilge-9B-base (bitsandbytes 4-bit NF4 double-quant)",
             "model_args": "pretrained=BILGEM-AI/Bilge-9B-base,load_in_4bit=True,bnb_4bit_quant_type=nf4,bnb_4bit_use_double_quant=True,bnb_4bit_compute_dtype=bfloat16",
             "mc_batch": "auto",
-            "gsm_batch": "32",
+            "gsm_batch": "16",
         },
         {
             "key": "bilge9b_gptq_w4w8",
             "label": "kanklc/KanKilic-9B-GPTQ-w4w8-hizli (compressed-tensors w4/w8)",
             "model_args": "pretrained=kanklc/KanKilic-9B-GPTQ-w4w8-hizli,dtype=bfloat16",
             "mc_batch": "16",
-            "gsm_batch": "32",
+            "gsm_batch": "16",
         },
     ]
 
