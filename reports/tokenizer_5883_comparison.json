@@ -1,0 +1,104 @@
+{
+  "ARC-Challenge-TR": {
+    "n": 1172,
+    "words": 20644,
+    "chars": 157464,
+    "Bilge-9B-base": {
+      "tokens": 28134,
+      "tok_per_word": 1.363,
+      "chars_per_tok": 5.597
+    },
+    "Qwen3-8B-Base": {
+      "tokens": 52415,
+      "tok_per_word": 2.539,
+      "chars_per_tok": 3.004
+    },
+    "glm-4-9b-hf": {
+      "tokens": 52483,
+      "tok_per_word": 2.542,
+      "chars_per_tok": 3.0
+    }
+  },
+  "Hellaswag-TR": {
+    "n": 1554,
+    "words": 57267,
+    "chars": 420543,
+    "Bilge-9B-base": {
+      "tokens": 95016,
+      "tok_per_word": 1.659,
+      "chars_per_tok": 4.426
+    },
+    "Qwen3-8B-Base": {
+      "tokens": 156048,
+      "tok_per_word": 2.725,
+      "chars_per_tok": 2.695
+    },
+    "glm-4-9b-hf": {
+      "tokens": 154256,
+      "tok_per_word": 2.694,
+      "chars_per_tok": 2.726
+    }
+  },
+  "PIQA-TR": {
+    "n": 1838,
+    "words": 63163,
+    "chars": 466149,
+    "Bilge-9B-base": {
+      "tokens": 94653,
+      "tok_per_word": 1.499,
+      "chars_per_tok": 4.925
+    },
+    "Qwen3-8B-Base": {
+      "tokens": 160705,
+      "tok_per_word": 2.544,
+      "chars_per_tok": 2.901
+    },
+    "glm-4-9b-hf": {
+      "tokens": 161597,
+      "tok_per_word": 2.558,
+      "chars_per_tok": 2.885
+    }
+  },
+  "GSM8K-TR": {
+    "n": 1319,
+    "words": 47212,
+    "chars": 311811,
+    "Bilge-9B-base": {
+      "tokens": 68419,
+      "tok_per_word": 1.449,
+      "chars_per_tok": 4.557
+    },
+    "Qwen3-8B-Base": {
+      "tokens": 110972,
+      "tok_per_word": 2.351,
+      "chars_per_tok": 2.81
+    },
+    "glm-4-9b-hf": {
+      "tokens": 107962,
+      "tok_per_word": 2.287,
+      "chars_per_tok": 2.888
+    }
+  },
+  "TOTAL_5883": {
+    "n": 5883,
+    "words": 188286,
+    "chars": 1355967,
+    "Bilge-9B-base": {
+      "tokens": 286222,
+      "tok_per_word": 1.52,
+      "chars_per_tok": 4.737
+    },
+    "Qwen3-8B-Base": {
+      "tokens": 480140,
+      "tok_per_word": 2.55,
+      "chars_per_tok": 2.824,
+      "ratio_vs_bilge": 1.678
+    },
+    "glm-4-9b-hf": {
+      "tokens": 476298,
+      "tok_per_word": 2.53,
+      "chars_per_tok": 2.847,
+      "ratio_vs_bilge": 1.664
+    }
+  }
+}

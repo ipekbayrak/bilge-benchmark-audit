@@ -1,0 +1,1134 @@
+{
+  "tiny_mathqs": {
+    "dataset": "BILGEM-AI/Bilge-Tiny-MathQs",
+    "num_rows": 310,
+    "empty_fields": 0,
+    "duplicate_problems": 0,
+    "cjk_hits": 0,
+    "verified_clean": true
+  },
+  "corpora": {
+    "BILGEM-AI/BILGE-Wiki-Tr-Plus": {
+      "dataset": "BILGEM-AI/BILGE-Wiki-Tr-Plus",
+      "num_rows": 618557,
+      "avg_chars": 1174.5,
+      "elapsed_seconds": 204.4,
+      "defects": {
+        "empty_or_short_lt30": 0,
+        "exact_duplicate_docs": 4001,
+        "exact_duplicate_pct": 0.647,
+        "cjk_leakage_ge5": 1556,
+        "cjk_pct": 0.2516,
+        "cyrillic_ge10": 6777,
+        "arabic_ge15": 2215,
+        "think_tags": 0,
+        "chat_wrappers": 0,
+        "repetition_loops": 25,
+        "repetition_loops_pct": 0.004
+      },
+      "contamination_summary": {
+        "Hellaswag-TR:val:gold": {
+          "total_doc_hits": 25,
+          "unique_bench_items_matched": 23,
+          "unique_bench_items_exact_substring": 20
+        },
+        "Hellaswag-TR:val:q": {
+          "total_doc_hits": 11,
+          "unique_bench_items_matched": 11,
+          "unique_bench_items_exact_substring": 0
+        }
+      },
+      "contamination_samples": {
+        "Hellaswag-TR:val:gold": [
+          {
+            "row": 321,
+            "item_id": "tr_hellaswag-validation-0832",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "2-2'lik durum eşitliğinde beşinci set oynanır. Beşinci set 2 sayı farkı kuralıyla birlikte 15 sayı üzerinden oynanır.",
+            "doc_preview": "Voleybol, file ile ikiye bölünmüş bir oyun alanı üzerinde altı kişilik iki takım ile oynanan, voleybol topuna eller ve kollarla vurarak file üzerinden karşı tarafın oyun alanına gönderme ve yere değmesini sağlama esasına dayalı bir takım sporudur.\nOyun, tam or"
+          },
+          {
+            "row": 500,
+            "item_id": "tr_hellaswag-validation-0496",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "ayetlerde geçen ve Arapçada ''sığır / inek'' anlamına gelen ''bakara'' kelimesinden almıştır. Medine döneminde, hicretin 1. ve 2. yıllarında inmiştir.",
+            "doc_preview": "Bakara Suresi (Arapça: سورة البقرة), Kur'an'ın ikinci suresidir. Kur'an'ın en uzun suresi olan Bakara Suresi, 286 ayetten oluşur.\nSure, ismini 67-73. ayetlerde geçen ve Arapçada \"sığır / inek\" anlamına gelen \"bakara\" kelimesinden almıştır. Medine döneminde, hi"
+          },
+          {
+            "row": 5601,
+            "item_id": "tr_hellaswag-validation-1353",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Bu üretimin 2.028.841 adedi BMW markası altındadır. Ayrıca aynı yıl motosiklet üretimi 169.272 adettir.",
+            "doc_preview": "Bayerische Motoren Werke AG (Türkçe: \"Bavyera Motor Fabrikaları Anonim Şirketi\") genellikle anılan kısaltmasıyla BMW, 1916 yılında kurulan Alman otomobil, motosiklet, motor ve bisiklet üreticisidir. BMW ayrıca, Mini ve Rolls-Royce, otomobil şirketlerinin sahib"
+          },
+          {
+            "row": 12256,
+            "item_id": "tr_hellaswag-validation-0658",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Doğduklarında neredeyse tamamen korumasız, tüysüz ve kördürler. Bir ay sonra gözleri açılır, 1,5 ay sonra ise yürümeye başlarlar.",
+            "doc_preview": "Kutup ayısı (\"Ursus maritimus\") aynı zamanda beyaz ayı ya da deniz ayısı, ayıgiller (Ursidae) familyasından soğuk kuzey kutup bölgesinin karlı sahillerinde ve buzullar üzerinde yaşayan ayı türüdür. Yaşamakta olan en büyük kara etoburudur (boz ayı daha büyüktür"
+          },
+          {
+            "row": 12639,
+            "item_id": "tr_hellaswag-validation-0747",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "İngilizcede vs. veya vb. kısaltmaları yerine et cetera sözünün kısaltması olan etc. kullanılır ve her zaman önünde bir virgül, sonunda bir nokta bulunmalıdır.",
+            "doc_preview": "Et cetera, çoğunlukla etc. olarak kısaltılan (&amp;c. ve &amp;/c. arkaik kısaltmalarındandır) Latince söz; \"ve diğerleri\" anlamındadır. Genellikle, bir tür tanımlar dizesinin mantıki açıdan devamını anlatmak için kullanılır. Örneğin:\nTürkçede et cetera veya, e"
+          },
+          {
+            "row": 22112,
+            "item_id": "tr_hellaswag-validation-0834",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "ayetlerin Medine'de indirildiğine inanılmaktadır. Sure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına gelen 'isra' kelimesinden alır.",
+            "doc_preview": "İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur.\nSurenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-80. ayetlerin Medine'de indirildiğine inanılmaktadır. \nSure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına"
+          },
+          {
+            "row": 22112,
+            "item_id": "tr_hellaswag-validation-1120",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "ayetlerin Medine'de indirildiğine inanılmaktadır. Sure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına gelen 'isra' kelimesinden alır.",
+            "doc_preview": "İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur.\nSurenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-80. ayetlerin Medine'de indirildiğine inanılmaktadır. \nSure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına"
+          },
+          {
+            "row": 31543,
+            "item_id": "tr_hellaswag-validation-0648",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "diye başlarken, Yuhanna İncili \"Başlangıçta Söz vardı. Söz Tanrı'yla birlikteydi ve Söz Tanrı'ydı.\"",
+            "doc_preview": "Yuhanna İncili (Yunanca: τὸ εὐαγγέλιον κατὰ Ἰωάννην, to euangelion kata Iōannēn; euaggélion = iyi haber), Kutsal Kitap dizisine ait olan bir kitaptır. Yunanca Kutsal Yazıların ya da Yeni Ahdin dört kanonik incillerden sonuncusudur. Bu incilin Yuhanna adlı bir "
+          },
+          {
+            "row": 66073,
+            "item_id": "tr_hellaswag-validation-0546",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "1 dekar (dönüm) 1000 metrekareye (m²), 1 hektar 10.000 metrekareye (m²) eşittir. Alanı 100 metrekare (m²) olan alan ölçüsüne de ar denir.",
+            "doc_preview": "Hektar, sembolü ha. 10.000 m²ye eşit olan alan ölçü birimi. Hekto ve ar sözcüklerinin birleşiminden oluşmuştur ve 100 ar anlamına gelir. 1 dekar (dönüm) 1000 metrekareye (m²), 1 hektar 10.000 metrekareye (m²) eşittir. Alanı 100 metrekare (m²) olan alan ölçüsün"
+          },
+          {
+            "row": 75301,
+            "item_id": "tr_hellaswag-validation-0518",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Kardeşleriyle birlikte babasının Çin (1211 - 1216) ve Harezm (1219 - 1224) seferlerine katıldı. Harezmşahlar'ın başkenti Urgenç'in ele geçirilmesinde önemli rol oynadı (1221).",
+            "doc_preview": "Çağatay Han (Moğolca: Цагадай, Tsagaday, Farsça: چغتاى خان; d. 22 Aralık 1183 - ö. 1 Temmuz 1242), Moğol prensi ve Cengiz Han'ın ikinci oğlu.\nKardeşleriyle birlikte babasının Çin (1211 - 1216) ve Harezm (1219 - 1224) seferlerine katıldı. Harezmşahlar'ın başken"
+          },
+          {
+            "row": 75414,
+            "item_id": "tr_hellaswag-validation-1141",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "PTT Müdürü İbrahim Cemal Bey'in oğlu Naki Tezel 1915 yılında İstanbul'da doğdu. 1940 yılında İstanbul Üniversitesi Hukuk Fakültesinden mezun oldu.",
+            "doc_preview": "Naki Tezel (1915 - 1980), Türk yazar ve halk bilimcisidir.\nPTT Müdürü İbrahim Cemal Bey'in oğlu Naki Tezel 1915 yılında İstanbul'da doğdu. 1940 yılında İstanbul Üniversitesi Hukuk Fakültesinden mezun oldu. Memurluk ve müşavirlik yaptı. \"Yeni Türk\" ve \"Halkbilg"
+          },
+          {
+            "row": 83292,
+            "item_id": "tr_hellaswag-validation-0781",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Genellikle spor haberleri, programları ve maç özetleri yayınlanmaktadır. Türksat ve Eutelsat uydularından şifresiz izlenebilmektedir.",
+            "doc_preview": "beIN SPORTS Türkiye, 2000 yılında Işık TV adıyla Mehmet Emin Karamehmet tarafından Digiturk platformu için satın alınan, 2001 yılında yine Mehmet Emin Karamehmet ve Şansal Büyüka tarafından adı Lig TV yapılan ve 2017 yılında beIN Media Group tarafından adı beI"
+          },
+          {
+            "row": 116614,
+            "item_id": "tr_hellaswag-validation-0855",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Babek Rayonu ile çevrili olan Nahçıvan şehri, özel bir statüye sahiptir. 2019 itibarıyla, şehir nüfusu 93.700'dür.",
+            "doc_preview": "Nahçıvan (Azerice: \"Naxçıvan\"), Azerbaycan'da bir şehirdir. Nahçıvan Özerk Cumhuriyeti'nin başkentidir. Aras Nehri'nin kolu olan Nahçıvan Nehri'nin batı kıyısındadır. Babek Rayonu ile çevrili olan Nahçıvan şehri, özel bir statüye sahiptir. 2019 itibarıyla, şeh"
+          },
+          {
+            "row": 116614,
+            "item_id": "tr_hellaswag-validation-1303",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Babek Rayonu ile çevrili olan Nahçıvan şehri, özel bir statüye sahiptir. 2019 itibarıyla, şehir nüfusu 93.700'dür.",
+            "doc_preview": "Nahçıvan (Azerice: \"Naxçıvan\"), Azerbaycan'da bir şehirdir. Nahçıvan Özerk Cumhuriyeti'nin başkentidir. Aras Nehri'nin kolu olan Nahçıvan Nehri'nin batı kıyısındadır. Babek Rayonu ile çevrili olan Nahçıvan şehri, özel bir statüye sahiptir. 2019 itibarıyla, şeh"
+          },
+          {
+            "row": 137281,
+            "item_id": "tr_hellaswag-validation-1398",
+            "exact_substring": true,
+            "word_overlap": 1.0,
+            "bench_preview": "Genellikle ince ve uzun bardakta servis edilir. İsteğe göre üzerine süt köpüğü ve tatlı krema eklenir.",
+            "doc_preview": "Latte, İtalyancada süt anlamına gelmektedir.\n\"Latte\" ile \"Latte Macchiato\" yapılışları farklıdır.\nEspresso, kupaya eklenir üstüne süt ve süt kreması eklenir. Genellikle ince ve uzun bardakta servis edilir. İsteğe göre üzerine süt köpüğü ve tatlı krema eklenir."
+          }
+        ],
+        "Hellaswag-TR:val:q": [
+          {
+            "row": 129107,
+            "item_id": "tr_hellaswag-validation-0642",
+            "exact_substring": false,
+            "word_overlap": 1.0,
+            "bench_preview": "El-Hakim kim? 13 Ağustos 985 - ö. 13 Şubat 1021) 6. Fatımi halifesi. Dürzilerce \"El-Hâkim Ki-Emrillâh\" (Allah'ın emriyle Hükmeden) olarak bilinir.",
+            "doc_preview": "Hakim ya El-Hakim Bi-Emrillah ya da tam adı \"El-ḥākim Bi-Emrullah El-Manṣūr Ismāil bin El-Azīz Bin El-Mu'izz Li-Dīnallah Ma'd al-Fāṭimīye\", (Türkçe: Allah'ın Emriyle Hükümdar) (Arap yazısı: (الحاكم بأمر الله المنصور بن العزيز بالله بن المعز لدين الله معد الفاط"
+          },
+          {
+            "row": 321,
+            "item_id": "tr_hellaswag-validation-0832",
+            "exact_substring": false,
+            "word_overlap": 0.964,
+            "bench_preview": "Voleybol en uzun set kaç sayı? Bir takım en az 2 sayı farkla 25 sayıda olduğu zaman seti kazanmış olur. 24-25 olduğu durumlarda set 2 sayı fark oluşana kadar devam eder. Üç set ala",
+            "doc_preview": "Voleybol, file ile ikiye bölünmüş bir oyun alanı üzerinde altı kişilik iki takım ile oynanan, voleybol topuna eller ve kollarla vurarak file üzerinden karşı tarafın oyun alanına gönderme ve yere değmesini sağlama esasına dayalı bir takım sporudur.\nOyun, tam or"
+          },
+          {
+            "row": 75301,
+            "item_id": "tr_hellaswag-validation-0518",
+            "exact_substring": false,
+            "word_overlap": 0.952,
+            "bench_preview": "Çağatay nerelidir? Çağatay Han (Moğolca: Цагадай, Tsagaday, Farsça: چغتاى خان; d. 22 Aralık 1183 - ö. 1 Temmuz 1242), Moğol prensi ve Cengiz Han'ın ikinci oğlu.",
+            "doc_preview": "Çağatay Han (Moğolca: Цагадай, Tsagaday, Farsça: چغتاى خان; d. 22 Aralık 1183 - ö. 1 Temmuz 1242), Moğol prensi ve Cengiz Han'ın ikinci oğlu.\nKardeşleriyle birlikte babasının Çin (1211 - 1216) ve Harezm (1219 - 1224) seferlerine katıldı. Harezmşahlar'ın başken"
+          },
+          {
+            "row": 500,
+            "item_id": "tr_hellaswag-validation-0496",
+            "exact_substring": false,
+            "word_overlap": 0.95,
+            "bench_preview": "Bakara suresi bakara ne demek? Bakara Suresi (Arapça: سورة البقرة), Kur'an'ın ikinci suresidir. Kur'an'ın en uzun suresi olan Bakara Suresi, 286 ayetten oluşur. Sure, ismini 67-73.",
+            "doc_preview": "Bakara Suresi (Arapça: سورة البقرة), Kur'an'ın ikinci suresidir. Kur'an'ın en uzun suresi olan Bakara Suresi, 286 ayetten oluşur.\nSure, ismini 67-73. ayetlerde geçen ve Arapçada \"sığır / inek\" anlamına gelen \"bakara\" kelimesinden almıştır. Medine döneminde, hi"
+          },
+          {
+            "row": 283101,
+            "item_id": "tr_hellaswag-validation-1435",
+            "exact_substring": false,
+            "word_overlap": 0.923,
+            "bench_preview": "Dr Bülent Yavuz kimdir? 1997 yılında Merkez Hakem Kurulu Eğitim Başkanlığına seçildi. 1995 yılında Merkez Hakem Kurulu Eğitim Başkanlığı'na ek olarak genel sekreterliğini yaptı. 20",
+            "doc_preview": "Bülent Yavuz (20 Mart 1950, Siirt - 20 Mart 2021), Türk asker, futbol hakemi ve spor yazarıydı.\nSüper Lig'de 8 sezon boyunca 83 maç yönetmiştir.\nYaşamı.\nTürk Silahlı Kuvvetlerinden kıdemli albay olarak emekli oldu. 1980 yılında hakem, 1990 yılında ise FIFA kok"
+          },
+          {
+            "row": 5601,
+            "item_id": "tr_hellaswag-validation-1353",
+            "exact_substring": false,
+            "word_overlap": 0.906,
+            "bench_preview": "BMW yılda kaç araç üretiyor? BMW ayrıca, Mini ve Rolls-Royce, otomobil şirketlerinin sahibidir. Çalışan sayısı 120.726'dır. 2020 cirosu 98 Milyar 998 Milyon Euro'dur, aynı yıl 2.49",
+            "doc_preview": "Bayerische Motoren Werke AG (Türkçe: \"Bavyera Motor Fabrikaları Anonim Şirketi\") genellikle anılan kısaltmasıyla BMW, 1916 yılında kurulan Alman otomobil, motosiklet, motor ve bisiklet üreticisidir. BMW ayrıca, Mini ve Rolls-Royce, otomobil şirketlerinin sahib"
+          },
+          {
+            "row": 12639,
+            "item_id": "tr_hellaswag-validation-0747",
+            "exact_substring": false,
+            "word_overlap": 0.905,
+            "bench_preview": "Vs nasıl yazılır? Türkçede et cetera veya, etc. yerine vs., vb., vd. kullanılır, ki sözcük olarak karşılıkları, vs: \"vesaire\", vb: \"ve benzeri\", vd: \"ve diğerleri\" dir.",
+            "doc_preview": "Et cetera, çoğunlukla etc. olarak kısaltılan (&amp;c. ve &amp;/c. arkaik kısaltmalarındandır) Latince söz; \"ve diğerleri\" anlamındadır. Genellikle, bir tür tanımlar dizesinin mantıki açıdan devamını anlatmak için kullanılır. Örneğin:\nTürkçede et cetera veya, e"
+          },
+          {
+            "row": 22112,
+            "item_id": "tr_hellaswag-validation-0834",
+            "exact_substring": false,
+            "word_overlap": 0.9,
+            "bench_preview": "Kuranda isra suresi kaç ayettir? İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur. Surenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-",
+            "doc_preview": "İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur.\nSurenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-80. ayetlerin Medine'de indirildiğine inanılmaktadır. \nSure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına"
+          },
+          {
+            "row": 22112,
+            "item_id": "tr_hellaswag-validation-1120",
+            "exact_substring": false,
+            "word_overlap": 0.897,
+            "bench_preview": "Kuranda 17 süre nedir? İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur. Surenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-80.",
+            "doc_preview": "İsra Suresi (Arapça: سورة الإسراء), Kur'an'ın 17. suresidir. Sure 111 ayetten oluşur.\nSurenin Mekke'de, ancak 26., 32., 33. ve 57. ayetler ile 73.-80. ayetlerin Medine'de indirildiğine inanılmaktadır. \nSure ismini ilk ayetinde geçen ve 'gece yürüyüşü' anlamına"
+          },
+          {
+            "row": 31543,
+            "item_id": "tr_hellaswag-validation-0648",
+            "exact_substring": false,
+            "word_overlap": 0.885,
+            "bench_preview": "İncil hangi ayetle başlar? Yuhanna 1:1 ayeti. Yuhanna İncili'nin giriş sözleri Tevrat'ın giriş sözleriyle de benzerlikler taşır. Başlangıç kitabı \"Başlangıçta Tanrı göğü ve yeri ya",
+            "doc_preview": "Yuhanna İncili (Yunanca: τὸ εὐαγγέλιον κατὰ Ἰωάννην, to euangelion kata Iōannēn; euaggélion = iyi haber), Kutsal Kitap dizisine ait olan bir kitaptır. Yunanca Kutsal Yazıların ya da Yeni Ahdin dört kanonik incillerden sonuncusudur. Bu incilin Yuhanna adlı bir "
+          },
+          {
+            "row": 66073,
+            "item_id": "tr_hellaswag-validation-0546",
+            "exact_substring": false,
+            "word_overlap": 0.88,
+            "bench_preview": "1 hektar ne kadar eder? Hektar, sembolü ha. 10.000 m²ye eşit olan alan ölçü birimi. Hekto ve ar sözcüklerinin birleşiminden oluşmuştur ve 100 ar anlamına gelir.",
+            "doc_preview": "Hektar, sembolü ha. 10.000 m²ye eşit olan alan ölçü birimi. Hekto ve ar sözcüklerinin birleşiminden oluşmuştur ve 100 ar anlamına gelir. 1 dekar (dönüm) 1000 metrekareye (m²), 1 hektar 10.000 metrekareye (m²) eşittir. Alanı 100 metrekare (m²) olan alan ölçüsün"
+          }
+        ]
+      },
+      "defect_samples": {
+        "arabic": [
+          {
+            "row": 56,
+            "snippet": "Zazaca, Hint-Avrupa dil ailesinin İran dilleri grubunda bulunan Kuzeybatı İran koluna bağlı bir dildir. Zazalar tarafından Türkiye'nin doğusunda Bingöl, Elâzığ, Erzincan, Erzurum, Sivas ve Tunceli; güneydoğusunda Diyarba"
+          },
+          {
+            "row": 110,
+            "snippet": "Cezayir (Arapça: الجزائر \"al-ġazaʾir\"; Berberi dilleri: ⴷⵣⴰⵢⴻⵔ \"Dzayer\"), resmî adıyla Cezayir Demokratik Halk Cumhuriyeti (Arapça: الجمهورية الجزائرية الديمقراطية الشّعبية), Kuzey Afrika'da bir ülkedir. 2,381,741 kilome"
+          },
+          {
+            "row": 300,
+            "snippet": "Zazalar, Hint-Avrupa dil ailesine bağlı bir dil olan Zazaca konuşup Türkiye'nin çoğunlukla Doğu Anadolu Bölgesi'nde Bingöl, Bitlis, Elazığ, Erzincan ve Tunceli; Güneydoğu Anadolu Bölgesi'nde ise Diyarbakır, Adıyaman, Şan"
+          },
+          {
+            "row": 459,
+            "snippet": "Kasım, Gregoryen Takvimi'ne göre yılın 11. ayı olup 30 gün çeker. Bir de erkek adıdır.\nEtimoloji.\nTürkiye'de, Atatürk devrimine değin Sümer-Babil-İbrani-Süryani-Arami Tişri den gelme ad ile Teşrin-i Sani olan ayın adı Cu"
+          },
+          {
+            "row": 551,
+            "snippet": "Erzurum, Türkiye'nin Erzurum ilinin merkezi olan şehirdir. Türkiye'nin Doğu Anadolu Bölgesi'nde yer alır. Erzurum Ovası'nın güneydoğu kenarında, bu ova ile Palandöken Dağı'nın temas sahasında kurulmuş olan Erzurum, tarih"
+          },
+          {
+            "row": 562,
+            "snippet": "Azerbaycan, resmî adıyla Azerbaycan Cumhuriyeti ( ), Batı Asya ile Doğu Avrupa'nın kesişim noktası olan Kafkasya'da yer alan bir ülkedir. Güney Kafkasya'nın en büyük yüz ölçümüne sahip ülkesi olan Azerbaycan'ın doğusunda"
+          },
+          {
+            "row": 643,
+            "snippet": "Pazar (), Karadeniz bölgesindeki Rize ilinin ilçesi ve bu ilçenin idarî merkezi şehirdir.\nTarih.\nBir yerleşim yeri olarak Atina, MÖ 64 yılında Pompeius tarafından Athenae adıyla kurulmuştur. Yunanca bir kelime olan bu ye"
+          },
+          {
+            "row": 690,
+            "snippet": "Diyarbakır (Osmanlıca: دیاربكر‎; \"Diyarbekir\", Kürtçe: \"Amed\", Zazaca: \"Diyarbekır\", Ermenice: Տիգրանագերտ; \"Tigranagert\"), Türkiye'nin Diyarbakır ilinin merkezi olan şehirdir. Üzerinde tarihî Diyarbakır Kalesi'nin bulun"
+          }
+        ],
+        "cjk": [
+          {
+            "row": 155,
+            "snippet": "Uygur Kağanlığı (Eski Türkçe: 𐱃𐰆𐰴𐰕:𐰆𐰍𐰕:𐰉𐰆𐰑𐰣, Toquz Oγuz budun, Tang dönemi isimleri, modern Hanyu Pinyin ile: Geleneksel Çince: 回鶻 ; Basitleştirilmiş Çince: 回鹘 ; Pinyin: huíhú veya Geleneksel Çince: 回紇 ; Basitleştirilmiş"
+          },
+          {
+            "row": 463,
+            "snippet": "Tokyo (; \"Tōkyō\", \"Doğunun Başkenti\"), resmî adıyla Tokyo Metropolü (東京都; \"Tōkyō-to\"), Japonya'nın başkenti ve prefektörlüklerinden biridir. 13,453 km2 olup, 38.5 milyon nüfuslu megapol bir bölge olan Tokyo dünyanın en b"
+          },
+          {
+            "row": 588,
+            "snippet": "II. Dünya Savaşı, 1939'dan 1945'e kadar süren küresel savaştır. Savaşa dönemin büyük güçleri ve dünya ülkelerinin büyük çoğunluğu katıldı, Müttefikler ve Mihver olmak üzere iki karşıt askerî ittifak kuruldu. 30'dan fazla"
+          },
+          {
+            "row": 978,
+            "snippet": "Canon Inc.(キヤノン株式会社), Japonya merkezli çokuluslu şirket. Resim ve optik ürünleri, kameralar, fotokopi makineleri ve stepper ürünleriyle tanınmaktadır. Merkezi Öta/Tokyo'da bulunmaktadır.\nCanon, Tokyo Menkul Kıymetler Bor"
+          },
+          {
+            "row": 1083,
+            "snippet": "Budizm, bugün dünya üzerinde yaklaşık 500 milyonu aşkın inananı bulunan bir dindir. İlk önce Hindistan’da ortaya çıkmış, daha sonra zaman içinde Güneydoğu ve Doğu Asya’da (Çin, Japonya, Kore, Moğolistan, Nepal, Sri Lanka"
+          },
+          {
+            "row": 1170,
+            "snippet": "Tabgaçlar (تابغاچ Tabghach, تاۋغاچ Tawghach ya da Tabgac, Topa, Toba, Çince: 拓跋 pinyin: Tuòbá veya Tuòbá Shi 拓拔氏 „Tuoba sülalesi“), Siyenpilerin (Sien-pi, 鮮卑 xiān bēi) bir boyu.\nDilleri ve kökenleri.\nTabgaçların kökeni k"
+          },
+          {
+            "row": 1208,
+            "snippet": "Japonya'nın ulusal bayrağı, beyaz bir zemin üzerinde ortasında koyu kırmızı bir kurs bulunan, 2:3 oranına sahip bir bayraktır. Japoncada resmî olarak Nisshōki (, Güneş bayrağı) veya daha yaygın olarak \"Hinomaru\" (, 'Güne"
+          },
+          {
+            "row": 1215,
+            "snippet": "silahsız bir modern Japon dövüş sanatı ve 1964'ten beri Olimpiyat sporudur. Judo 1882'de Kanō Jigorō () tarafından melez bir dövüş sanatı olarak geliştirilmiştir. \"Kata\" (önceden düzenlenmiş hareketler) yerine \"randori\"y"
+          },
+          {
+            "row": 1725,
+            "snippet": "Göktürk Kağanlığı (Göktürkçe: 𐱅𐰇𐰼𐰜; \"Türük,\" 𐰚𐰇𐰜:𐱅𐰇𐰼𐰜; \"Kök Türük,\" veya 𐱅𐰇𐰼𐰚; \"Türk,\" Çince: 突厥汗國; pinyin \"Tūjué hánguó\"), asıl ismiyle Türk Kağanlığı Göktürkler tarafından kurulmuş ve 552-744 yılları arasında Orta ve İ"
+          },
+          {
+            "row": 1916,
+            "snippet": "Özbekler (), Batı Türkistan'da Harezm'den Fergana'ya kadar uzanan bölgede yaşayan ve Orta Asya'daki en kalabalık Türk halkıdır. Özbeklerle ilgili tarihî kaynaklarda \"Türk\" ve \"Sart\" şeklinde adlandırıldıkları da görülmek"
+          },
+          {
+            "row": 1926,
+            "snippet": "Güney Kore, resmî adıyla Kore Cumhuriyeti (KC) (Korece: 대한민국 Daehan Mingug), Doğu Asya'da Kore Yarımadası'nın güney kısmını oluşturan ve Kuzey Kore ile kara sınırını paylaşan, Doğu Asya'daki bir ülkedir. Kore adı, eskide"
+          },
+          {
+            "row": 1938,
+            "snippet": "Kore, Doğu Asya'da bir bölge. 1945'ten beri iki ayrı bağımsız devlete bölünmüş durumdadır: Kuzey Kore (resmen \"Kore Demokratik Halk Cumhuriyeti\") ve Güney Kore (resmen \"Kore Cumhuriyeti\").\nTarihçe.\nEfsaneler.\nKore'nin il"
+          }
+        ],
+        "cyrillic": [
+          {
+            "row": 169,
+            "snippet": "Karadeniz (Bulgarca: \"Черно море\" (Çerno more); Rumence: \"Marea Neagră\"; Rusça: \"Чёрное море\" (Çyornoye more); Ukraynaca: \"Чорне море\" (Çorne more); Gürcüce: \"შავი ზღვა\" (Şavi Zğva); Abhazca: \"Амшын Еиқәа\" (Amşın Eyk'wa)"
+          },
+          {
+            "row": 345,
+            "snippet": "Anton Pavloviç Çehov (, ; 29 Ocak 1860 - 15 Temmuz 1904), Rus oyun ve kısa öykü yazarıdır. Tarihte kısa öykü alanında en iyi yazarlar arasında sayılmaktadır. Oyun yazarı olarak kariyerinde dört klasik eser üretmiş ve en "
+          },
+          {
+            "row": 449,
+            "snippet": "Tatarca veya İdil Tatarcası (Tatarca: \"татар теле\" veya \"татарча\"), Türk dillerinin Kıpçak grubuna bağlı bir dildir. Aynı aileden bir lehçe olan Kırım Tatarcasından ayırmak için “Kazan Tatarcası” olarak da adlandırılır. "
+          },
+          {
+            "row": 530,
+            "snippet": "Türkmenistan (), Orta Asya'da bağımsız bir Türk devletidir. Kuzeybatısında Kazakistan, kuzeyinde ve doğusunda Özbekistan, güneydoğusunda Afganistan, güneybatısında İran bulunan; batısında Hazar Denizi olan Ülkenin başken"
+          },
+          {
+            "row": 566,
+            "snippet": "Azerice, Azerbaycanca veya Azerbaycan Türkçesi (), Türk dilleri dil ailesinin Oğuz grubu içerisinde yer alan ve bir Türk halkı olan Azerilerin ana dilini oluşturan dil. En çok konuşucusu İran Azerbaycanı'nda bulunan dil "
+          },
+          {
+            "row": 672,
+            "snippet": "Artvin, Türkiye'nin Karadeniz Bölgesi'nin Doğu Karadeniz Bölümü'nde yer alan, Karadeniz'e kıyısı bulunan bir ildir. İl, Türkiye'nin Gürcistan'la olan sınırında yer alan kuzeydoğu köşesidir. Doğusunda Ardahan ili, güneyin"
+          },
+          {
+            "row": 775,
+            "snippet": "Josef Stalin (asıl adı \"Yosif Visaryonoviç Cuğaşvili\") (18 Aralık 1878 - 5 Mart 1953), Gürcü asıllı Sovyet devlet adamı ve Sovyetler Birliği Komünist Partisi Genel Sekreteri (1922-1953). Sovyetler Birliği'ni 1924'ten 195"
+          },
+          {
+            "row": 784,
+            "snippet": "Efeler, Artvin ilinin Borçka ilçesine bağlı köydür.\nTarihçe.\nEfeler köyünün eski adı Eprati'dir. Gürcüce bir yer adı olan Eprati'nin (ეფრათი) anlamına dair güvenilir bilgi mevcut değildir. Buna rağmen köyün adına ilişkin"
+          }
+        ],
+        "exact_dup": [
+          {
+            "row": 415,
+            "snippet": "Doğumlar.\nDoğduğu ay ve gün bilinmeyenler\nÖlümler.\nÖldüğü ay ve gün bilinmeyenler"
+          },
+          {
+            "row": 42488,
+            "snippet": "Durhasandede, Adana ilinin Ceyhan ilçesine bağlı bir mahalledir.\nTarihçe.\nDurhasandede; idari bölüm olarak daha önceleri köy iken, 2012 yılı"
+          },
+          {
+            "row": 97524,
+            "snippet": "Bu liste, 1995 yılında Billboard dergisi tarafından 1 numaraya yükselen şarkıları içerir."
+          },
+          {
+            "row": 98110,
+            "snippet": "Bu liste, Biseksüel olan ünlü kişileri kapsamaktadır."
+          },
+          {
+            "row": 98111,
+            "snippet": "Bu liste, Biseksüel olan ünlü kişileri kapsamaktadır."
+          }
+        ],
+        "rep_loop": [
+          {
+            "row": 22780,
+            "loop": "(5x) İstanbul Üniversitesi Sosyal Bilimler Enstitüsü, Yayımlanmamış Yüksek Lisans Tezi",
+            "len": 27282
+          },
+          {
+            "row": 78941,
+            "loop": "(7x) Poz = Lig Pozisyonu, Maç = Maç Adedi, Gal = Galibiyet, Ber = Beraberlik, Mağ Mağlubiyet, AG = Attığı Gol, YG = Yediği Go",
+            "len": 1154
+          },
+          {
+            "row": 82814,
+            "loop": "(5x) Birdirbir oyunu, Türkiye’de özellikle ilkokul döneminde oynanan geleneksel sokak oyunları arasında önemli bir yere sahip",
+            "len": 4612
+          },
+          {
+            "row": 114798,
+            "loop": "(11x) Sıra = Lig Pozisyonu, Maç = Maç Adedi, Gal = Galibiyet, Ber = Beraberlik, Mağ Mağlubiyet, Ag = Attığı Gol, Yg = Yediği G",
+            "len": 4164
+          },
+          {
+            "row": 121221,
+            "loop": "(5x) 2021 tarihinde Türk Patent ve Marka Kurumu tarafından tescillenmiş ve coğrafi işaret almıştır",
+            "len": 12575
+          },
+          {
+            "row": 153912,
+            "loop": "(8x) Bununla birlikte yayıncısından alınan bilgiye göre Ahmet, yakın zamanda İstanbul'a gitmiş ve döndüğünden beri tuhaflaşmı",
+            "len": 89154
+          },
+          {
+            "row": 172184,
+            "loop": "(6x) _______________________________________________________________________________________________",
+            "len": 5143
+          },
+          {
+            "row": 199359,
+            "loop": "(6x) Tek maç üzerinden oynanan grup aşamasından sonra ilk dört sırayı alan takımlar çeyrek finale kaldılar",
+            "len": 8361
+          },
+          {
+            "row": 206845,
+            "loop": "(6x) Katılımcılar geçmişteki Eurovision Şarkı Yarışması şarkılarını ve kendi Ulusal finallerindeki şarkıları seslendirecektir",
+            "len": 9607
+          },
+          {
+            "row": 223612,
+            "loop": "(12x) Aşağıda \"New Horizons\" ekibinin seçtiği resmî olmayan isimlerin listesi yer almaktadır (yukarıda listelenen temaların he",
+            "len": 6557
+          },
+          {
+            "row": 248441,
+            "loop": "(5x) Etap sonunda puan cetvelinde üst sırada bulunan takımın sahasında, ikinci maç alt sırada bitiren takımın sahasında oynan",
+            "len": 7459
+          },
+          {
+            "row": 288193,
+            "loop": "(5x) Etkinlikte tanıtım yapan şirketler ve tanıtımları yapılan oyunlar şu şekildeydi:",
+            "len": 1898
+          }
+        ]
+      }
+    },
+    "BILGEM-AI/BILGE-Synthetic-Math": {
+      "dataset": "BILGEM-AI/BILGE-Synthetic-Math",
+      "num_rows": 1299927,
+      "avg_chars": 3375.7,
+      "elapsed_seconds": 1269.8,
+      "defects": {
+        "empty_or_short_lt30": 0,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_pct": 0.0,
+        "cjk_leakage_ge5": 89,
+        "cjk_pct": 0.0068,
+        "cyrillic_ge10": 43,
+        "arabic_ge15": 1,
+        "think_tags": 0,
+        "chat_wrappers": 9,
+        "repetition_loops": 35,
+        "repetition_loops_pct": 0.0027
+      },
+      "contamination_summary": {},
+      "contamination_samples": {},
+      "defect_samples": {
+        "cjk": [
+          {
+            "row": 14141,
+            "snippet": "Bir önermenin ne olduğunu ve matematiksel argümantasyonun temel yapı taşlarını anlamak, üniversite düzeyindeki herhangi bir matematik veya mantık dersinin başlangıcı için kritik öneme sahiptir. Metinde verilen bilgiler b"
+          },
+          {
+            "row": 32425,
+            "snippet": "Bu metin parçası, bir programlama problemini tanımlamaktadır ve bilgisayar bilimleri öğrencileri için önemli kavramları barındırmaktadır. Problem, verilen bir pozitif tam sayıyı (n), tek bir tam sayı (o) ve negatif olmay"
+          },
+          {
+            "row": 34488,
+            "snippet": "## Sayılarla Bulmacalar: Kalanları Bulma!\n\nHiç bir sayıyı bölüp de bir şeyin artmasını hiç merak ettiniz mi? İşte bu \"artana\" kalan diyoruz. Matematikte, kalanları bulmakla ilgili eğlenceli bulmacalar çözebiliriz!\n\nDiyel"
+          },
+          {
+            "row": 49210,
+            "snippet": "Kombinasyonel mantık, dijital elektronik sistemlerin temelini oluşturan, hafızasız mantık devrelerini ifade eder. Yani, çıkışları yalnızca mevcut girişlere bağlıdır; geçmişteki girişlerin herhangi bir etkisi yoktur. Bu, "
+          },
+          {
+            "row": 66601,
+            "snippet": "Bu metin parçası, çok değişkenli fonksiyonların analizi ve özellikle de diferansiyel geometri alanındaki ders ödevlerine (veya “代写” – yani ödev yaptırma hizmetlerine) odaklanmaktadır. Bu bağlamda, üniversite düzeyinde ma"
+          },
+          {
+            "row": 81823,
+            "snippet": "Metin parçası, “çözmek” fiilinin farklı bağlamlardaki kullanımlarını ve özellikle “problem çözme” kavramının akademik alandaki çeşitli disiplinlerdeki önemini gösteren bir derleme sunuyor. Bu, üniversite öğrencileri için"
+          },
+          {
+            "row": 84172,
+            "snippet": "Bu metin parçası, TutorMe platformunda bir Mandarin Çincesi dersinden alınmış bir soru-cevap örneğini sunmaktadır. Aslında, bu kısacık diyalog, Çince dilbilgisinin ve özellikle bağlaçların (conjunctions) ve vurgu belirte"
+          },
+          {
+            "row": 95047,
+            "snippet": "Metin parçasında \"动力 (dongli)\" kelimesinin çevirisi olarak \"dynamic\" (dinamik) ve \"power\" (güç) sunulmaktadır. Bu, mühendislik, fizik ve matematik gibi disiplinlerdeki temel kavramları anlamak için bir başlangıç noktasıd"
+          },
+          {
+            "row": 104113,
+            "snippet": "Bilgisayar bilimleri ve özellikle bilgisayar grafikleri alanında, trigonometri temel bir araçtır. Metinde bahsedilen “计算机代写|计算机图形学作业代写computer graphics代考|Trigonometry” ifadesi, öğrencilerin bu alandaki ödevlerinde ve çal"
+          },
+          {
+            "row": 131710,
+            "snippet": "Rastgelelik, bilgisayar bilimlerinde, özellikle de algoritmaların tasarımında ve analizinde önemli bir rol oynar. Bu notlar, rastgeleliğin neden faydalı olduğunu, Monte Carlo ve Las Vegas algoritmalarını ve Polinom Özdeş"
+          },
+          {
+            "row": 200470,
+            "snippet": "Bu metin parçası, özellikle sayısal analiz ve istatistik alanlarında, özellikle de yurt dışında okuyan öğrenciler için akademik ödev yardımı (özellikle \"代写\" yani ödev yazma hizmeti) sunan bir kurumun reklamını içeriyor. "
+          },
+          {
+            "row": 224375,
+            "snippet": "## Şans Oyunları ve Tahminler: Birkaç Örnek\n\nDiyelim ki bir madeni para atma oyunu oynuyoruz. Bu parayı 1000 kere atıyoruz. Her atışta yazı mı tura mı geleceğini tahmin etmeye çalışıyoruz.\n\nŞimdi, yazı gelme ihtimaliyle "
+          }
+        ],
+        "cyrillic": [
+          {
+            "row": 16228,
+            "snippet": "Dört boyutlu geometri, üç boyutlu uzayın sezgisel anlayışımızı zorlayan ve yeni matematiksel kavramlar gerektiren bir alandır. Verilen metin parçası, bu alandaki önemli bir nesne olan \"düzeltilmiş 5-hücre\" (rectified 5-c"
+          },
+          {
+            "row": 61843,
+            "snippet": "Elipsin parametrik denklemlerini anlamak için öncelikle elipsin geometrik tanımını ve temel özelliklerini derinlemesine incelemek gerekir. Elips, bir düzlemde, iki sabit noktaya (odaklar) olan uzaklıklarının toplamı sabi"
+          },
+          {
+            "row": 95038,
+            "snippet": "Beklenen Değer, olasılık teorisinin ve dolayısıyla makine öğrenimi gibi alanların temelini oluşturan kritik bir kavramdır. Bir rastgele değişkenin beklenen değeri, o değişkenin uzun vadede alabileceği ortalama değeri tem"
+          },
+          {
+            "row": 99401,
+            "snippet": "Sayı cisimlerinin cebirsel tam sayı halkalarını anlamak, cebirsel sayı teorisinin temel taşlarından biridir. Verilen metin parçası, özellikle siklotomik cisimlerin tam sayı halkalarına odaklanmaktadır. Bu, karmaşık sayıl"
+          },
+          {
+            "row": 99592,
+            "snippet": "Metin parçası, ondalıklı bölüm sonuçları elde etme stratejilerine odaklanan bir matematik dersi içeriğine ait. Bu içeriği üniversite öğrencileri seviyesinde, derinlemesine ve uygulamalı bir şekilde ele alalım.\n\nÖncelikle"
+          },
+          {
+            "row": 132280,
+            "snippet": "Denklemlerin Negatif Olmayan Tam Sayı Çözümlerinin Kombinatoryal Yaklaşımları: 6x + 8y = 500 Örneği\n\nBu problem, lineer Diophantine denklemlerinin çözümünü ararken kombinatoryal yöntemlerin nasıl kullanılabileceğine dair"
+          },
+          {
+            "row": 167904,
+            "snippet": "## Yuvarlak Şekiller ve Açılar: Yay Ölçüsü Nedir?\n\nMerhaba çocuklar! Bugün yuvarlak şekillerle, özellikle de dairelerle ilgili ilginç bir konu öğreneceğiz: Yay ölçüsü!\n\nDiyelim ki bir pizza var ve bu pizza tam bir daire "
+          },
+          {
+            "row": 194981,
+            "snippet": "Bu metin parçası, Toronto Matematik Forumu’nda MAT244 dersi (muhtemelen Diferansiyel Denklemler) kapsamında yapılan bir ara sınav sorusunu ve bu soruya yönelik öğrenci tartışmalarını içermektedir. Sorunun kendisi, üçüncü"
+          }
+        ],
+        "rep_loop": [
+          {
+            "row": 61517,
+            "loop": "(9x window) 6 = 1545 + 1716 - 8096 = 1545 + 1716 - 8096 = 1545 + 1716 - 8096 = 1545 + 1716 - 8096 = 1545 + 1716 ",
+            "len": 19809
+          },
+          {
+            "row": 89371,
+            "loop": "(42x) Bu problemde, kayığın nesneyi yakalaması için, kayığın hızının, nesnenin hızına göre bir bileşeni olması gerekir",
+            "len": 43188
+          },
+          {
+            "row": 130573,
+            "loop": "(15x window) ,500 / 24 = 25,730,312,500 / 24 = 25,730,312,500 / 24 = 25,730,312,500 / 24 = 25,730,312,500 / 24 = ",
+            "len": 18925
+          },
+          {
+            "row": 163400,
+            "loop": "(27x window)  \\cdot 6 = 576 \\cdot 6 = 576 \\cdot 6 = 576 \\cdot 6 = 576 \\cdot 6 = 576 \\cdot 6 = 576 \\cdot 6 = 576 \\",
+            "len": 25090
+          },
+          {
+            "row": 165549,
+            "loop": "(28x window) \\cdot 2401 = 10,368,000 \\cdot 2401 = 10,368,000 \\cdot 2401 = 10,368,000 \\cdot 2401 = 10,368,000 \\cdo",
+            "len": 22000
+          },
+          {
+            "row": 186909,
+            "loop": "(20x window) , $3^3 = 27$ değil, $3^3 = 27$ değil, $3^3 = 27$ değil, $3^3 = 27$ değil, $3^3 = 27$ değil, $3^3 = 2",
+            "len": 26802
+          },
+          {
+            "row": 203493,
+            "loop": "(6x) İkinci basamak, ilk basamakta kullanılan rakam dışındaki 2 rakamdan biri olabilir",
+            "len": 5062
+          },
+          {
+            "row": 271156,
+            "loop": "(5x) * **Araba, top ve boş küme:** \"Sadece araba\" ve \"sadece top\" alt kümelerini seçmek",
+            "len": 2748
+          },
+          {
+            "row": 309367,
+            "loop": "(49x window) r -2, -3, -4 ve -6'dır.\n\nKökler -2, -3, -4 ve -6'dır.\n\nKökler -2, -3, -4 ve -6'dır.\n\nKökler -2, -3, ",
+            "len": 27703
+          },
+          {
+            "row": 312877,
+            "loop": "(59x window) 6992 / 120 = 376992 / 120 = 376992 / 120 = 376992 / 120 = 376992 / 120 = 376992 / 120 = 376992 / 120",
+            "len": 19387
+          },
+          {
+            "row": 346607,
+            "loop": "(66x window) i… Peki, peki… Peki, peki… Peki, peki… Peki, peki… Peki, peki… Peki, peki… Peki, peki… Peki, peki… P",
+            "len": 38447
+          },
+          {
+            "row": 385339,
+            "loop": "(14x window) e 4'ü kullanırsak 7 edemeyiz. Ama 1 ve 6'yı değil de 3 ve 4'ü kullanırsak 7 edemeyiz. Ama 1 ve 6'yı ",
+            "len": 34414
+          }
+        ],
+        "chat_wrapper": [
+          {
+            "row": 408116,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, verilen metin parçacığıyla ilgili kapsamlı bir açıklama:\n\nBu soru, modüler fonksiyonlar teorisinin ve özellikle de *j*-fonksiyonunun önemli bir özelliğini anlamakla ilgilid"
+          },
+          {
+            "row": 518260,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, verilen metin parçacığıyla ilgili ayrıntılı bir açıklama:\n\nVerilen problem, $a_1, ..., a_n$ reel sayılarının toplamının $A$ olduğu ve her $a_i$'nin sıfıra eşit veya sıfırda"
+          },
+          {
+            "row": 766253,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, metin parçasını temel alan ve derinlemesine bir açıklama içeren bir çalışma:\n\nMetin parçası, Hex oyununun berabere bitmeyeceğini iddia eden bir önermeyi ve bu iddiayı kanıt"
+          },
+          {
+            "row": 774881,
+            "snippet": "Elbette, işte IB DP Matematik 10.7 Konusu olan El Sıkışma Lemması ve Çin Postacısı Problemi üzerine, üniversite öğrencilerine yönelik detaylı bir açıklama:\n\nGraf teorisi, matematik ve bilgisayar bilimlerinin önemli bir d"
+          },
+          {
+            "row": 776755,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, verilen metin parçacığıyla ilgili kapsamlı bir açıklama:\n\nToplama işlemini, taşıma bayraklarına (carry flags) ihtiyaç duymadan gerçekleştirebilen algoritmalar veya devreler"
+          },
+          {
+            "row": 899249,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, verilen metin parçacığıyla ilgili kapsamlı bir açıklama:\n\nMetin parçacığı, basit ayrık grafiklerdeki kenar sayısı ve bağlantılılık üzerine bir tartışmaya işaret ediyor. Bu "
+          },
+          {
+            "row": 941211,
+            "snippet": "Elbette, işte metin parçasına uygun, üniversite öğrencileri için hazırlanmış, detaylı ve ilgi çekici bir içerik:\n\nBu metin parçası, Hex oyunu üzerine bir tartışmaya girişiyor ve bu oyunun asla berabere bitmeyeceğini iddi"
+          },
+          {
+            "row": 1202446,
+            "snippet": "Elbette, işte üniversite öğrencilerine yönelik, verilen metin parçacığıyla ilgili detaylı bir açıklama:\n\nBu metin parçacığı, graf teorisinde önemli bir sonuç olan \"El Sıkışma Lemması\"nın (Handshaking Lemma) doğrulanmasın"
+          },
+          {
+            "row": 1286058,
+            "snippet": "Elbette, işte Gilbarg ve Trudinger'in \"Elliptic Partial Differential Equations of Second Order\" kitabından alınan pasajı temel alan ve üniversite öğrencilerine yönelik detaylı bir açıklama:\n\nÖncelikle, sorunun temelindek"
+          }
+        ],
+        "arabic": [
+          {
+            "row": 542815,
+            "snippet": "## Hadi Bir Problem Çözelim!\n\nBu metinde bir problem çözülüyor. Bu problemde bir kamyon şirketinin maliyetini hesaplıyoruz. Düşünün ki bir arkadaşınızla uzun bir yolculuğa çıkacaksınız. Bir kamyon kiralayacaksınız ve iki"
+          }
+        ]
+      }
+    },
+    "BILGEM-AI/BILGE-Synthetic-Stories": {
+      "dataset": "BILGEM-AI/BILGE-Synthetic-Stories",
+      "num_rows": 1293368,
+      "avg_chars": 3517.1,
+      "elapsed_seconds": 1210.7,
+      "defects": {
+        "empty_or_short_lt30": 0,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_pct": 0.0,
+        "cjk_leakage_ge5": 535,
+        "cjk_pct": 0.0414,
+        "cyrillic_ge10": 835,
+        "arabic_ge15": 538,
+        "think_tags": 0,
+        "chat_wrappers": 2,
+        "repetition_loops": 5,
+        "repetition_loops_pct": 0.0004
+      },
+      "contamination_summary": {
+        "Hellaswag-TR:val:gold": {
+          "total_doc_hits": 1,
+          "unique_bench_items_matched": 1,
+          "unique_bench_items_exact_substring": 0
+        }
+      },
+      "contamination_samples": {
+        "Hellaswag-TR:val:gold": [
+          {
+            "row": 60308,
+            "item_id": "tr_hellaswag-validation-0648",
+            "exact_substring": false,
+            "word_overlap": 0.923,
+            "bench_preview": "diye başlarken, Yuhanna İncili \"Başlangıçta Söz vardı. Söz Tanrı'yla birlikteydi ve Söz Tanrı'ydı.\"",
+            "doc_preview": "## Forum: İnanç ve Sorgulamalar - Bir Hikaye\n\n**Konu: İnanmak... Gerçekten İnanmak... (Uzun)**\n\nSelam millet, uzun zamandır yazmamıştım ama içimi dökmek istedim. Belki birileri benzer şeyler yaşamıştır, belki de birilerine yol gösteririm diye düşündüm.\n\nBenim "
+          }
+        ]
+      },
+      "defect_samples": {
+        "arabic": [
+          {
+            "row": 623,
+            "snippet": "## Lanet Olsun O İranca Görevine ve Hamilelik Testine... (Uzun)\n\nReddit Türkiye'ye selamlar millet. Normalde buraya sadece antika daktilo tamiriyle ilgili sorular sorarım, biliyorsunuz, o benim uzmanlık alanım. Ama bu hi"
+          },
+          {
+            "row": 3887,
+            "snippet": "## Kum Saati ve Kayıp Anlamlar\n\nTozlu rafların arasında, eski bir sandığın içinde parıldayan bir kum saati buldu Leyla. Dedesi Hasan Amca’nın sandığıydı bu. Hasan Amca, emekli bir dilbilimciydi, özellikle de Arapça konus"
+          },
+          {
+            "row": 10652,
+            "snippet": "## Gökyüzüne Yolculuk\n\nMinik Ayşe ve sevimli köpeği Pamuk, dedesinin bahçesinde oyun oynuyorlardı. Ayşe, gökyüzüne baktı ve kaşlarını çattı. “Pamuk, gökyüzü neden hep mavi?” diye sordu. Pamuk havladı, sanki o da merak ed"
+          },
+          {
+            "row": 15090,
+            "snippet": "## Kayıp Pusula ve İki Yön\n\nEski bir sahil kasabasında, denizin kokusu ve martıların çığlıkları arasında, dedesiyle birlikte yaşayan on iki yaşındaki Deniz adında bir çocuk vardı. Dedesi, emekli bir gemi kaptanı olan Hüs"
+          },
+          {
+            "row": 15470,
+            "snippet": "## Başlık: Farsça, Japonca ve Beklenmedik Bir Bonsai Tutkusu\n\n(Posted to r/turkey by u/KitapKurduBonsai)\n\nDün gece Reddit'te gezinirken, dil öğrenmeyle ilgili bir başlık dikkatimi çekti. Birisi Farsça'dan Japonca'ya çevi"
+          },
+          {
+            "row": 15524,
+            "snippet": "## Kayıp Tercüme ve Leylak Kokulu Anılar\n\nYağmur, İstanbul’un Arnavutköy’ünde, daracık bir sokakta, eski bir fotoğraf stüdyosunun penceresinden süzülüyordu. İçeride, 70’li yaşlarındaki Nermin Hanım, elindeki eski bir def"
+          },
+          {
+            "row": 15776,
+            "snippet": "## Başlık: Genetik, Dağcılık ve Kazara Farsça Çeviri Yarışması\n\nUlan varya, hayatımda bu kadar garip bir hafta sonu geçirmedim. Her şey, benim gibi biraz asosyal, dağcılık ve genetikle takıntılı birinin yapacağı gibi, Re"
+          },
+          {
+            "row": 25846,
+            "snippet": "## Başlık: İtalyanca, Farsça ve Annemin Koleksiyonluk Porselen Bebekleri\n\nUlan, hayat bazen tam bir çeviri hatası gibi. Yani, direkt olarak değil tabii, ama anlayacaksınız. Benim hobim, bildiğiniz gibi, dil öğrenmek. Ama"
+          }
+        ],
+        "cyrillic": [
+          {
+            "row": 1789,
+            "snippet": "## Kayıp Anlamlar\n\nDükkanın önündeki tahta tabelada, soluk mavi harflerle “Dil Köprüsü” yazıyordu. İçerisi, eski kitap kokusu, kahve ve hafif bir heyecanla doluydu. Elif, üniversitenin son sınıfında, çeviri stajını burad"
+          },
+          {
+            "row": 3643,
+            "snippet": "## Minik Astronot Ayşe ve Sihirli Otel\n\nAyşe, kocaman teleskobunu bahçeye kurmuş, gökyüzünü inceliyordu. Gökyüzü bugün yine masmaviydi. Komşusu Can yanına geldi, “Ayşe, neden gökyüzü hep mavi?” diye sordu. Ayşe gülümsedi"
+          },
+          {
+            "row": 3772,
+            "snippet": "## Kuzeyin Yansıması\n\nTozlu camın ardında, yaşlı astronom Dr. Elif Demir, teleskobun окулярына yapışmış, titreyen elleriyle ince ayarları yapıyordu. Gözleri, karanlık gökyüzünde, sanki bir sırrı saklayan tek bir noktaya "
+          },
+          {
+            "row": 5209,
+            "snippet": "## Başlık: Minyatür Demiryolu Hayallerim ve Komşunun Kedisi (Uzun Hikaye)\n\nSelam millet, uzun zamandır buraya bir şeyler yazmayı düşünüyordum ama bir türlü fırsat bulamadım. Sonunda, yaşadığım absürt durumu anlatmak için"
+          },
+          {
+            "row": 5714,
+            "snippet": "## Lanet Olsun Lyrics-Keeper! (Uzun Hikaye)\n\nTamam, millet, biliyorum başlık biraz abartılı ama dinleyin. Ben tam bir Alice in Chains fanatiğiyim, özellikle de *Man in the Box* şarkısı benim için bambaşka bir anlam ifade"
+          },
+          {
+            "row": 6258,
+            "snippet": "## Pasajın Fısıltısı\n\nKütüphanenin tozlu rafları arasında, eski bir Rusça-Türkçe sözlük buldu Elif. Kapağı yıpranmış, sayfaları sararmıştı. İçindeki kelimeler, sanki başka bir dünyanın fısıltısı gibiydi. Elif, üniversite"
+          },
+          {
+            "row": 7302,
+            "snippet": "## Lanet Olsun Bu Bio-Tuvaletlere! (Ve Mantar Koleksiyonuma) - r/turkiyabirlestik\n\nTamam, millet, uzun zamandır yazmıyordum ama bu olayı sindiremiyorum, paylaşmak zorundayım. Ben, 42 yaşında, İstanbul’da yaşayan, evli, i"
+          },
+          {
+            "row": 9118,
+            "snippet": "## Kutu İçindeki Sözleşme\n\nEylül, lise son sınıftaydı ve okuluyla birlikte bir “Genç Girişimciler” projesi yürütüyordu. Proje, yerel esnafların tanıtımını yapmak için bir web sitesi oluşturmayı içeriyordu. Eylül, web tas"
+          }
+        ],
+        "cjk": [
+          {
+            "row": 2362,
+            "snippet": "## Yanlış Anlaşılmalar Köprüsü\n\nGüneş, İstanbul’un tarihi yarımadasına vururken, Elif, Kadıköy’deki küçük çeviri bürosunun penceresinden denizi seyrediyordu. Elif, genç ve hevesli bir çevirmendi, özellikle de Doğu Asya d"
+          },
+          {
+            "row": 3444,
+            "snippet": "## Aynanın İçindeki Çince\n\nElif, 28 yaşında bir mimar, İstanbul’daki küçük atölyesinde, karmaşık bir maket üzerinde eğilmişti. Dışarıda yağmur çiseliyordu, içeride ise çay kokusu ve hafif bir Çince müzik vardı. Elif, iki"
+          },
+          {
+            "row": 4295,
+            "snippet": "## Başlık: Antika Radyo, Şifreli Mesajlar ve PCCW... Evet, PCCW. (Uzun)\n\nSelam millet, biraz garip bir hikaye anlatacağım. Normalde Reddit’te takılmam, ama bu olayı sindiremedim, bir yerlerde paylaşmam gerekti. Ben, hani"
+          },
+          {
+            "row": 5444,
+            "snippet": "## Lanet Olsun, Japonca DVD Yorumları ve Dedemin Koleksiyonu\n\nReddit’te gezinirken “r/Unexpected” diye bir yere denk geldim ve aklıma dedemin DVD koleksiyonu geldi. Dedem, bildiğin tam teşekküllü bir film arşivistiydi. A"
+          },
+          {
+            "row": 5864,
+            "snippet": "## Başlık: Dilbilimsel Bir Kabus ve Beklenmedik Bir Anime Dostluğu (Uzun)\n\nSelam millet, normalde Reddit’te pek paylaşım yapmam ama bu hikayeyi anlatmak zorundayım. Belki birileri benzer bir durumla karşılaşmıştır diye u"
+          },
+          {
+            "row": 6371,
+            "snippet": "## Kayıp İsimler ve Yanlış Anlamlar\n\nHava, Tokyo’nun Shibuya semtinde nemli ve sıcakdı. Eda, genç bir çeviri stajyeri, kulaklıklarından gelen loş jazz müziğiyle, bilgisayar ekranına dikilmişti. Görevi, uluslararası bir h"
+          },
+          {
+            "row": 7930,
+            "snippet": "## Başlık: Floresan Fareler ve Benim Bitmek Bilmeyen Arduino Takıntım (Fluorescent Mice and My Never-Ending Arduino Obsession)\n\nulan, biliyor musunuz, bazen hobileriniz sizi nereye götüreceğinizi tahmin bile edemiyorsunu"
+          },
+          {
+            "row": 10255,
+            "snippet": "## Başlık: Japonca Çeviri ve Beklenmedik Bonsai Dramı\n\nUlan millet, hayat bazen tam bir \"Evet\" veya \"Hayır\" sorusu gibi geliyor insana, değil mi? Özellikle de benim gibi, hem Japonca öğrenmeye çalışan hem de bonsai yetiş"
+          },
+          {
+            "row": 11596,
+            "snippet": "## Renklerin Dansı\n\nAyşe Teyze’nin antika dükkanı, İstanbul’un arka sokaklarında, zamanın unuttuğu bir hazine sandığı gibiydi. Tozlu raflarda, eski gaz lambaları, işlemeli sandıklar ve garip dillerde yazılmış kitaplar sı"
+          },
+          {
+            "row": 11651,
+            "snippet": "## Başlık: Galisyaca, Japonca ve Kedilerin Anlamı Hakkında Bir Hikaye (Uzun)\n\nUlan, sanırım hayatımın en garip haftasonunu geçirdim. Reddit’te “obscurelanguages” diye bir subreddit’e takıldığım için suçluyum. Normalde be"
+          },
+          {
+            "row": 11936,
+            "snippet": "## Başlık: Dil Çevirisi, Kedi Maması ve Beklenmedik Bir Dostluk (Uzun)\n\nUlan millet, biliyorum başlık biraz garip, ama hikaye de o kadar garip ki… Aslında bu işin kaynağı, Reddit’te gördüğüm bir posttu. Tam olarak şu şek"
+          },
+          {
+            "row": 15470,
+            "snippet": "## Başlık: Farsça, Japonca ve Beklenmedik Bir Bonsai Tutkusu\n\n(Posted to r/turkey by u/KitapKurduBonsai)\n\nDün gece Reddit'te gezinirken, dil öğrenmeyle ilgili bir başlık dikkatimi çekti. Birisi Farsça'dan Japonca'ya çevi"
+          }
+        ],
+        "rep_loop": [
+          {
+            "row": 298298,
+            "loop": "(64x window) dönmüş hurdaya dönmüş hurdaya dönmüş hurdaya dönmüş hurdaya dönmüş hurdaya dönmüş hurdaya dönmüş hur",
+            "len": 48221
+          },
+          {
+            "row": 408867,
+            "loop": "(50x) Yani 8579 ve 1579'u topladıktan sonra, bu sayının rakamlarını toplayıp, sonra da 1 ve 5'i eklersek",
+            "len": 40149
+          },
+          {
+            "row": 788725,
+            "loop": "(6x) INSERT INTO character_journey (id, location, date_visited, time_spent, interaction, notes)",
+            "len": 4801
+          },
+          {
+            "row": 909324,
+            "loop": "(11x window)  yerine ‘VARCHAR’ yerine ‘VARCHAR’ yerine ‘VARCHAR’ yerine ‘VARCHAR’ yerine ‘VARCHAR’ yerine ‘VARCHA",
+            "len": 67783
+          },
+          {
+            "row": 1062656,
+            "loop": "(9x) Her şey o dönemin lokomotiflerini, vagonlarını, istasyonlarını birebir modelleyerek başladı",
+            "len": 9108
+          }
+        ],
+        "chat_wrapper": [
+          {
+            "row": 1133981,
+            "snippet": "## Kırmızı Toz ve Kayıp Umutlar\n\nElbette, işte isteğiniz üzerine, yukarıdaki metin parçasından ilham alan ve istediğiniz unsurları içeren bir hikaye:\n\nKırmızı toz… Her yer kırmızı tozdandı. Ayak bileklerime kadar işleyen"
+          },
+          {
+            "row": 1142986,
+            "snippet": "## Elma ve Pas Tadı\n\nElbette, işte isteğiniz üzerine bir hikaye:\n\nEski Huntingdon’ın taş sokaklarında, yağmurla cilalanmış kaldırımlar arasında, Bayan Eleanor Ainsworth’un pastanesi, her zaman bir sığınak olmuştu. Ama bu"
+          }
+        ]
+      }
+    },
+    "BILGEM-AI/BILGE-Synthetic-Web": {
+      "dataset": "BILGEM-AI/BILGE-Synthetic-Web",
+      "num_rows": 893729,
+      "avg_chars": 5162.2,
+      "elapsed_seconds": 1195.1,
+      "defects": {
+        "empty_or_short_lt30": 0,
+        "exact_duplicate_docs": 0,
+        "exact_duplicate_pct": 0.0,
+        "cjk_leakage_ge5": 487,
+        "cjk_pct": 0.0545,
+        "cyrillic_ge10": 248,
+        "arabic_ge15": 71,
+        "think_tags": 0,
+        "chat_wrappers": 50,
+        "repetition_loops": 11,
+        "repetition_loops_pct": 0.0012
+      },
+      "contamination_summary": {
+        "Hellaswag-TR:val:gold": {
+          "total_doc_hits": 1,
+          "unique_bench_items_matched": 1,
+          "unique_bench_items_exact_substring": 0
+        }
+      },
+      "contamination_samples": {
+        "Hellaswag-TR:val:gold": [
+          {
+            "row": 250153,
+            "item_id": "tr_hellaswag-validation-0648",
+            "exact_substring": false,
+            "word_overlap": 0.923,
+            "bench_preview": "diye başlarken, Yuhanna İncili \"Başlangıçta Söz vardı. Söz Tanrı'yla birlikteydi ve Söz Tanrı'ydı.\"",
+            "doc_preview": "Yuhanna 8:32 ayetinin (“Gerçeği bileceksiniz, gerçek sizi özgür kılacaktır.”) ışığında, günümüz dünyasında hakikat algısının sorgulanması, Hristiyan teolojisi ve maneviyatı açısından son derece önemli bir konudur. Bahsedilen reklam örneği, internetin hakikat k"
+          }
+        ]
+      },
+      "defect_samples": {
+        "cyrillic": [
+          {
+            "row": 2303,
+            "snippet": "## Moskova ve St. Petersburg'un Gastronomi Dünyasına Yolculuk: Restoran.Ru ve Yemek Kültürünün Kalbi\n\nMerhaba sevgili yemekseverler! Bugün, Rusya'nın iki başkentinin, Moskova ve St. Petersburg'un canlı restoran hayatına "
+          },
+          {
+            "row": 5787,
+            "snippet": "## Kayıp Renklerden Yükselen Sesler: 80'ler ve 90'lar Sovyet Sonrası Müziği ve Uluslararası İlişkiler\n\naNONradio'nun \"THE RESISTANCE 04 – ИСЧЕЗАЮТ ИЗ КРАСНОГО (Fade From Red)\" programı duyurusu, sadece bir müzik programı"
+          },
+          {
+            "row": 12200,
+            "snippet": "## Telegram Kanalları ve Bilgi Güvenliği: \"Lugopeerativny\" Örneği Üzerinden Bir İnceleme\n\nSon zamanlarda mesajlaşma uygulamaları, iletişimde hız ve kolaylık sağlamasıyla hayatımızın vazgeçilmez bir parçası haline geldi. "
+          },
+          {
+            "row": 21106,
+            "snippet": "## Kişisel Gelişim ve Güçlendirme: İlk İzlenimler, Kültürel Uyum ve İletişim Becerileri - Bir Senaryo Analizi\n\n**Ders Birimi Amacı:** Bu ders birimi, kişisel gelişim ve güçlendirme bağlamında ilk izlenimlerin, kültürel f"
+          },
+          {
+            "row": 22318,
+            "snippet": "## Anlam Karmaşası ve Ruh Sağlığı: Bir Metin Parçasından Yansımalar\n\nBu garip metin parçası ilk bakışta bir kitap veya akademik makalenin alıntısı gibi duruyor. Rusça ve İngilizce kelimelerin karışımı, teknik jargon ve a"
+          },
+          {
+            "row": 27047,
+            "snippet": "## Otomotiv Parçaları ve Aksesuarları: Müşteri Odaklı Servis ve Modern Garaj Yönetimi – Derby'deki R.A. Duncanson Örneği\n\n**Giriş:**\n\nBu ünite, otomotiv parçaları ve aksesuarları sektörünü, sadece teknik bilgi açısından "
+          },
+          {
+            "row": 36535,
+            "snippet": "## Hukuk Çalışmaları: Kredi Kartı İtirazları (Chargeback) – Pochta Bank Örneği ve Hukuki Boyutları\n\n**Ünite Amacı:** Bu ünite, kredi kartı itirazlarının (chargeback) hukuki temelini, taraflar arasındaki ilişkileri, itira"
+          },
+          {
+            "row": 37731,
+            "snippet": "## Tıbbi Teknolojiler, Veri Parçacıkları ve Hasta Bakımının Bütünlüğü: Bir Derleme\n\nYukarıdaki metin parçası, ilk bakışta karmaşık ve alakasız gibi görünen unsurları bir araya getiriyor: KKT (Kasa Kontrol Teknolojisi – R"
+          }
+        ],
+        "cjk": [
+          {
+            "row": 4033,
+            "snippet": "## Eğitim Felsefesi ve Etik: Dürüstlük, Faydacılık ve Kültürel Görelilik Ünitesi\n\n**Giriş:**\n\nBu ünitede, Çin atasözü \"能骗就骗 (Néng piàn jiù piàn.)\" (Aldatabiliyorsan aldat) üzerinden yola çıkarak dürüstlük, etik, faydacıl"
+          },
+          {
+            "row": 6115,
+            "snippet": "## Uyanışın Sınırında: \"Koushite\"nin Anlamı ve Hristiyan Teolojisindeki \"Sonuç\" Kavramı\n\nMerhaba sevgili okuyucular,\n\nBugün, bir forumda denk geldiğim bir Japonca dil sorusundan yola çıkarak, Hristiyan teolojisi ve ruhsa"
+          },
+          {
+            "row": 11494,
+            "snippet": "## Yokohama'nın Gizli Lezzetleri: Minami-ku'da Bir Restoran İncelemesi ve Japon Yemek Kültürüne Kısa Bir Yolculuk\n\nJapon mutfağı, sadece lezzetiyle değil, aynı zamanda sunumu, mevsimselliği ve derin kültürel kökleriyle d"
+          },
+          {
+            "row": 12926,
+            "snippet": "## Chengdu Gourmet: Sichuan Mutfağı ve Gastronomik Keşif Ünitesi\n\n**Ders Seviyesi:** Lisans (Gastronomi, Mutfak Sanatları, Beslenme ve Diyetetik, Turizm vb.)\n**Dersin Amacı:** Bu ünite, öğrencilere Sichuan mutfağının özü"
+          },
+          {
+            "row": 14229,
+            "snippet": "## Yavaş Futbol (Walking Football) Oynamak ve Çin Seyahat Kuralları: Kunming'den Avrupa'ya Uçuş İçin Kapsamlı Bir Rehber\n\n**Giriş:**\n\nBu rehber, hem yurtdışında yavaş futbol (walking football) oynamak isteyenler hem de Ç"
+          },
+          {
+            "row": 15646,
+            "snippet": "## Takarazuka'nın Büyülü Dünyasında Ninja'lar ve \"Dandizm\": 2021 Yılı Gösterisi Üzerine Bir Bakış\n\nMerhaba sanatseverler! Bugün, Japon sahne sanatlarının en özgün ve göz alıcı örneklerinden biri olan Takarazuka Revüsü'nü"
+          },
+          {
+            "row": 15794,
+            "snippet": "## Geleceğinizi Şekillendirmek İçin Eğitim: Dereceden Sertifikaya, İlgi Alanlarınızdan Kariyerinize\n\nGünümüz dünyasında eğitim, sadece bilgi edinmekten çok daha fazlası. Artık hayat boyu süren bir yolculuk, sürekli geliş"
+          },
+          {
+            "row": 16492,
+            "snippet": "## Bölüm 5: Omakase Felsefesi ve Japon Sushi Sanatında Kalite Kontrolü: \"Omakase Table by Leonard Yu\" Örneği Üzerinden Bir İnceleme\n\n**Giriş:**\n\nBu bölüm, modern aşçılık ve tarif bilimi bağlamında, Japon sushi sanatının "
+          },
+          {
+            "row": 17422,
+            "snippet": "## Ünite: Taoist Unvanlar ve Fantastik Edebiyatta Yaratıcı Kullanımları\n\n**Ders:** Kurgu ve Fantazi Yazımı\n\n**Hedef Kitle:** Üniversite Öğrencileri\n\n**Giriş:**\n\nBu ünitede, Taoizm’deki unvan sistemini inceleyeceğiz. Veri"
+          },
+          {
+            "row": 17689,
+            "snippet": "## Elde Etmek: Kişisel Gelişim ve Güçlenmenin Anahtarı (得る – \"Eru\"nun Gizli Gücü)\n\nJaponca öğrenenlerin karşısına sıkça çıkan “得る (eru)” fiili, basit bir “elde etmek, kazanmak” anlamından çok daha fazlasını ifade ediyor "
+          },
+          {
+            "row": 20090,
+            "snippet": "## Bölüm 7: Sake ve Mutfakla İlişkisi: Küresel Trendler, Üretim ve Eşleşme Sanatı\n\n**Giriş:**\n\nBu bölüm, Japon pirincinden fermente edilen alkollü içki sake’nin (sake, 吟醸酒, 純米酒 gibi farklı çeşitleri de dahil) mutfakla ol"
+          },
+          {
+            "row": 21254,
+            "snippet": "## Arts and Crafts: Unit 4 – Japanese Woodblock Printing (Mokuhanga) and the Modern Revival – A Case Study: Tadashige Nishida’s “Brothers (5) B”\n\n**Course Level:** Undergraduate (Arts, Art History, Design, Cultural Studi"
+          }
+        ],
+        "arabic": [
+          {
+            "row": 13351,
+            "snippet": "## Bölüm: İslam Selamlaşması ve Hristiyan Teolojisi/Ruhaniyatı Bağlamında Barış Kavramı\n\n**Ders Kitabı Hedef Kitlesi:** Üniversite Öğrencileri (İlahiyat ve Ruhaniyat Odaklı)\n\n**Bölümün Amacı:** Bu bölüm, İslam'daki “As-s"
+          },
+          {
+            "row": 41506,
+            "snippet": "## Bölüm 7: Yerelleştirme ve Uluslararasılaştırma (i18n & l10n) – Çoğul Formlar ve Metin Biçimlendirme\n\n**Giriş:**\n\nGünümüzün küreselleşen dünyasında, yazılım uygulamalarının farklı dillerde ve kültürel bağlamlarda kulla"
+          },
+          {
+            "row": 43230,
+            "snippet": "## Ürün Pazarlaması ve Tasarım Odaklı Bakış: Paslanmaz Çelik Termos ve Markalaşma Stratejileri\n\nYukarıdaki web sayfası parçasında gördüğümüz ürün, paslanmaz çelikten yapılmış, sıcak ve soğuk içecekleri koruyabilen, üzeri"
+          },
+          {
+            "row": 46260,
+            "snippet": "## Sağlık Hizmetleri ve Tıp Turizmi: Ermateb Örneği Üzerinden Bir İnceleme\n\n**Ders Birimi:** Sağlık Hizmetleri ve Tıp Turizmi\n\n**Hedef Kitle:** Üniversite Öğrencileri (Sağlık Yönetimi, İşletme, Turizm, Uluslararası İlişk"
+          },
+          {
+            "row": 53634,
+            "snippet": "## DERS BİRİMİ: Kur'an'daki Diriliş İnancı ve Hristiyan Teolojisiyle Karşılaştırmalı Bir Analiz (Kaf Suresi Örneği)\n\n**Dersin Hedefleri:** Bu ders birimi, öğrencilere İslam'ın kutsal kitabı Kur'an'ın bir bölümünü (Kaf Su"
+          },
+          {
+            "row": 59805,
+            "snippet": "## Bölüm: Kur'an'daki \"ZmA\" Kökünün Teolojik ve Ruhani Yansımaları: Çölde Bir Miraj ve İmanlıların Fedakarlığı\n\n**Ders:** Hristiyan Teolojisi ve Ruhaniyatı\n\n**Hedef Kitle:** Üniversite Öğrencileri\n\n**Bölümün Amacı:** Bu "
+          },
+          {
+            "row": 64765,
+            "snippet": "## Bölüm 7: İş, Meslek ve Umut: Arapça Kelimelerin Teolojik Yankıları ve İnsanlık Durumuna Dair Bir İnceleme\n\n**Giriş: Dilin Derinliklerinde Teoloji Aramak**\n\nMichael Lewis’in eserlerinde olduğu gibi, görünüşte teknik ve"
+          },
+          {
+            "row": 78537,
+            "snippet": "## Pazarlama ve İş Stratejileri: Dijital İçerik Tüketimi ve Hedef Kitle Analizi – Aşk Hikayeleri Örneği\n\n**Ders Birimi:** 4. Bölüm – Dijital Pazarlama ve İçerik Stratejileri\n\n**Amaç:** Bu ders birimi, dijital içerik tüke"
+          }
+        ],
+        "rep_loop": [
+          {
+            "row": 43151,
+            "loop": "(145x window) 7d6e5f4g3h2i1j0k9l8m7n6o5p4q3r2s1t0u9v8w7x6y5z4a3b2c1d0e9f8g7h6i5j4k3l2m1n0p9r8s7t6u5v4w3x2y1z0a9b8c",
+            "len": 19044
+          },
+          {
+            "row": 229522,
+            "loop": "(262x) Bu ünitenin, üniversite düzeyindeki öğrencilere yönelik bir ders kitabında yer alması amaçlanmıştır",
+            "len": 64294
+          },
+          {
+            "row": 324424,
+            "loop": "(25x window) halinde kütle halinde kütle halinde kütle halinde kütle halinde kütle halinde kütle halinde kütle ha",
+            "len": 56057
+          },
+          {
+            "row": 499977,
+            "loop": "(573x) Babaannesinin ve büyükbabasının müzisyen olması, Janie’nin müzikle erken yaşta tanışmasını sağlamış",
+            "len": 60569
+          },
+          {
+            "row": 555841,
+            "loop": "(49x window) AK AŞAMALI OLARAK AŞAMALI OLARAK AŞAMALI OLARAK AŞAMALI OLARAK AŞAMALI OLARAK AŞAMALI OLARAK AŞAMALI",
+            "len": 36294
+          },
+          {
+            "row": 594221,
+            "loop": "(12x window) ıp uzaklaştırıp uzaklaştırıp uzaklaştırıp uzaklaştırıp uzaklaştırıp uzaklaştırıp uzaklaştırıp uzakla",
+            "len": 67256
+          },
+          {
+            "row": 635846,
+            "loop": "(52x window) 2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6i8qJz1Rk2Qp6",
+            "len": 17091
+          },
+          {
+            "row": 638659,
+            "loop": "(169x window) Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı Teşkilatı ",
+            "len": 40992
+          },
+          {
+            "row": 671618,
+            "loop": "(18x window) yle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiyle sevgiy",
+            "len": 48827
+          },
+          {
+            "row": 788190,
+            "loop": "(7x window) ir dişlileri, motosiklet zincir dişlileri, motosiklet zincir dişlileri, motosiklet zincir dişlileri,",
+            "len": 58135
+          },
+          {
+            "row": 790418,
+            "loop": "(6x) Bu, sadece antrenmanla kazanılan bir beceri değil, aynı zamanda doğal bir yetenek de gerektiriyor",
+            "len": 8720
+          }
+        ],
+        "chat_wrapper": [
+          {
+            "row": 106551,
+            "snippet": "## Günahkârların Başına Düşen Skandalı: Saul’un Dönüşümü ve Tanrı Lütfunun Gücü (Hristiyan Teolojisi ve Ruhaniyat Bağlamında)\n\nElbette, işte talep ettiğiniz blog yazısı:\n\n**Giriş**\n\nHristiyanlık inancının en çarpıcı ve d"
+          },
+          {
+            "row": 171441,
+            "snippet": "## İmanlıların Artışı: Erken Hristiyanlıkta Sessiz İtaat ve Büyüme (Acts 5:14 Üzerine Bir Düşünce)\n\nElbette, işte isteğiniz üzerine, Hristiyan teolojisi ve maneviyatı bağlamında, verilen metinden yola çıkarak hazırlanmış"
+          },
+          {
+            "row": 181394,
+            "snippet": "Elbette, işte isteğiniz doğrultusunda bir blog yazısı:\n\nEl sanatları ve küçük işletmeler için etkili görsel sunum, başarının anahtarlarından biridir. Özellikle fuarlarda, etkinliklerde, atölyelerde veya dükkanınızda ürün"
+          },
+          {
+            "row": 183865,
+            "snippet": "Elbette, işte eğitim bağlamında metni genişleten bir blog yazısı:\n\nRakamlar, eğitimde sadece matematiksel bir kavramdan çok daha fazlasını temsil eder. Sayma becerisi, çocukların dünyayı anlamlandırma yolculuğunun ilk ad"
+          },
+          {
+            "row": 202450,
+            "snippet": "Elbette, işte metinden yola çıkarak yazılmış bir blog yazısı:\n\nBu küçük set, aslında el işi dünyasına yeni başlayanlar ve deneyimli crafter’lar için harika bir başlangıç noktası sunuyor. “That’s Crafty!” markasının ATC ("
+          },
+          {
+            "row": 210215,
+            "snippet": "Elbette, işte metinden yola çıkarak yazılmış, bilgilendirici ve derinlemesine bir blog yazısı:\n\nEl işi dünyasında, özellikle de kart yapımı gibi alanlarda, mevcut malzemeleri farklı amaçlar için yeniden yorumlama beceris"
+          },
+          {
+            "row": 212520,
+            "snippet": "Elbette, işte metinden yola çıkarak hazırlanmış, bilgilendirici ve derinlemesine bir blog yazısı:\n\nBazen, birinin hikayesinin önemli olduğunu ve değer gördüğünü hatırlatmaya ihtiyaç duyarız. Bu, özellikle hayatın karmaşa"
+          },
+          {
+            "row": 214929,
+            "snippet": "Elbette, işte istenen blog yazısı:\n\nBu \"Angel Wings Goddess Kimono\" olarak adlandırılan giysi, sadece bir kıyafetten çok daha fazlasını temsil ediyor. Metinde bahsedildiği gibi, her bir kimono, dört haftalık bir emek ve "
+          },
+          {
+            "row": 220043,
+            "snippet": "##\n\nElbette, işte verilen metinden yola çıkarak, \"Futbol/Soccer\" bağlamında kapsamlı ve detaylı bir ders ünitesi:\n\nAfrika elindeki bu kısa haber parçası, ilk bakışta futbolla doğrudan bir ilgisi olmadığını düşündürebilir"
+          },
+          {
+            "row": 362277,
+            "snippet": "Elbette, işte isteğiniz üzerine, saatçilik ve horoloji bağlamında, verilen metin parçasını genişleten, bilgilendirici ve içgörülü bir blog yazısı:\n\nBu liste, bir saat kataloğundan alınmış gibi duruyor. Ancak, “Yeni durum"
+          },
+          {
+            "row": 363872,
+            "snippet": "Elbette, işte isteğiniz doğrultusunda bir blog yazısı:\n\nİlaç üretiminde ve teknolojisinde, özellikle küçük ölçekli üretim, araştırma-geliştirme (Ar-Ge) ve eğitim amaçlı kullanılan manuel jeneratörler ve yedek parçaları b"
+          },
+          {
+            "row": 368816,
+            "snippet": "Elbette, işte metinden yola çıkarak hazırlanmış, sanat ve el işleri bağlamında daha kapsamlı bir blog yazısı:\n\nAllison’ın yazısından anlaşıldığı gibi, Noel’e daha çok vakit varken Noel temalı ürünlere şimdiden yatırım ya"
+          }
+        ]
+      }
+    }
+  }
+}

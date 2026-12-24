@@ -37,3 +37,30 @@ Ortam: `NVIDIA L4 (22 GB VRAM, BF16)` · `transformers 5.27.1` · `lm_eval 0.4.1
 |---|---:|---:|
 | Varsayılan `generation_config.json` (`repetition_penalty=1.1`) | 0,00% (0/20) | 0,00% (0/20) |
 | `repetition_penalty=1.0` | 75,00% (15/20) | 75,00% (15/20) |
+
+---
+
+## 3. 4,1 Milyonluk Açık Eğitim Veri Setleri Sızıntı (Contamination) Taraması
+
+5 `BILGEM-AI` eğitim veri setinin tamamı (`4.105.891` kayıt) 5 resmî değerlendirme split'ine (`GSM8K-TR test`, `ARC-Challenge-TR test`, `Hellaswag-TR val`, `PIQA-TR val`, `EA-MT-1375 val`) karşı 10-kelimelik n-gram + birebir alt dize taramasından geçirildi ([`scripts/colab_audit_corpora.py`](../scripts/colab_audit_corpora.py)):
+
+| Eğitim Veri Seti | Kayıt | Tam Kopya | `<think>` Artığı | Birebir Benchmark Sızıntısı |
+|---|---:|---:|---:|---|
+| `BILGEM-AI/BILGE-Synthetic-Math` | 1.299.927 | 0 | 0 | 0 |
+| `BILGEM-AI/BILGE-Synthetic-Stories` | 1.293.368 | 0 | 0 | 0 |
+| `BILGEM-AI/BILGE-Synthetic-Web` | 893.729 | 0 | 0 | 0 |
+| `BILGEM-AI/Bilge-Tiny-MathQs` | 310 | 0 | 0 | 0 |
+| `BILGEM-AI/BILGE-Wiki-Tr-Plus` | 618.557 | 4.001 (`%0,65`) | 0 | `Hellaswag-TR` val: **20** benzersiz doğru cevap birebir alt dize (diğer 4 benchmark: `0`) |
+
+---
+
+## 4. 5.883 Türkçe Benchmark Sorusunda Tokenizer Karşılaştırması
+
+Tüm 4 Türkçe benchmark metni (`188.286` kelime, `1.355.967` karakter) üzerinde ([`reports/tokenizer_5883_comparison.json`](tokenizer_5883_comparison.json)):
+
+| Model Tokenizer | Toplam Token | Token / Kelime | Karakter / Token | `Bilge-9B-base` Oranı |
+|---|---:|---:|---:|---:|
+| `BILGEM-AI/Bilge-9B-base` | 286.222 | 1,52 | 4,74 | 1,00× |
+| `zai-org/glm-4-9b-hf` | 476.298 | 2,53 | 2,85 | 1,66× |
+| `Qwen/Qwen3-8B-Base` | 480.140 | 2,55 | 2,82 | 1,68× |
+

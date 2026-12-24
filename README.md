@@ -28,6 +28,23 @@ Evaluated on `NVIDIA L4 (22 GB VRAM, BF16)` with `transformers 5.27.1` and `lm-e
 
 With the default `generation_config.json` (`repetition_penalty=1.1`), 5-shot greedy `GSM8K-TR` (`n=20`) scored `0.00%` (0/20); overriding `repetition_penalty=1.0` scored `75.00%` (15/20) on the same 20 items and `57.77%` (762/1,319) on the full test split.
 
+## 4.1M Pre-Training Corpus Contamination Scan
+
+All 4,105,891 documents across the five open `BILGEM-AI` training datasets were scanned against all five official evaluation splits (`scripts/colab_audit_corpora.py`):
+
+- `BILGE-Synthetic-Math` (1,299,927), `BILGE-Synthetic-Stories` (1,293,368), `BILGE-Synthetic-Web` (893,729), and `Bilge-Tiny-MathQs` (310): `0` exact duplicates, `0` `<think>` leaks, `0` exact benchmark contamination.
+- `BILGE-Wiki-Tr-Plus` (618,557): `0` contamination against `GSM8K-TR`, `ARC-Challenge-TR`, `PIQA-TR`, `EA-MT-1375`; `20` unique `Hellaswag-TR` reference endings appear as exact substrings in Turkish Wikipedia training articles (`4,001` exact duplicate stub/redirect entries, `0.65%`).
+
+## Tokenizer Efficiency (All 5,883 Turkish Benchmark Prompts)
+
+Across 188,286 words (1,355,967 characters) from `ARC-Challenge-TR`, `Hellaswag-TR`, `PIQA-TR`, and `GSM8K-TR`:
+
+| Tokenizer | Total Tokens | Tokens / Word | Chars / Token | Ratio vs. Bilge |
+|---|---:|---:|---:|---:|
+| `BILGEM-AI/Bilge-9B-base` | 286,222 | 1.52 | 4.74 | 1.00× |
+| `zai-org/glm-4-9b-hf` | 476,298 | 2.53 | 2.85 | 1.66× |
+| `Qwen/Qwen3-8B-Base` | 480,140 | 2.55 | 2.82 | 1.68× |
+
 ## Related Hugging Face PRs and Discussions
 
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
