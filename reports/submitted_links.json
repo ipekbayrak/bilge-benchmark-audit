@@ -7,5 +7,7 @@
   "gsm8k_discussion": "https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR/discussions/2",
   "eleutherai_lm_eval_pr": "https://github.com/EleutherAI/lm-evaluation-harness/pull/5005",
   "wiki_tr_plus_discussion": "https://huggingface.co/datasets/BILGEM-AI/BILGE-Wiki-Tr-Plus/discussions/3",
-  "bilge9b_niah_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27"
+  "bilge9b_niah_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27",
+  "turpat_logo_3k_discussion": "https://huggingface.co/datasets/BILGEM-AI/TURPAT-Logo-3K/discussions/2",
+  "mteb_model_pr": "https://github.com/embeddings-benchmark/mteb/pull/6550"
 }
