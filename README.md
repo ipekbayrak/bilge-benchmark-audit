@@ -68,14 +68,66 @@ Evaluated on `NVIDIA RTX PRO 6000 Blackwell Server Edition (95 GB VRAM, BF16, SD
 | 32,768 | 100.0% (15/15) | 3/3 · 3/3 · 3/3 · 3/3 · 3/3 | 3.37s | 24.98 GB |
 | 38,912 | 86.7% (13/15) | 1/3 · 3/3 · 3/3 · 3/3 · 3/3 | 4.15s | 26.47 GB |
 
-## Related Hugging Face PRs and Discussions
+## `Bilge-9B-base` Quantization Benchmark (`5,883` Questions, `NVIDIA L4`)
 
+Evaluated under the exact same `lm-evaluation-harness` tasks (`EleutherAI/lm-evaluation-harness#5005`, `GSM8K-TR` 5-shot `repetition_penalty=1.0`, `scripts/colab_bilge9b_quant_v2.py`, [`reports/bilge9b_quant_complete.json`](reports/bilge9b_quant_complete.json)):
+
+| Variant | Loaded VRAM | ARC-TR Cloze (`acc / norm`) | ARC-TR MC | Hellaswag-TR (`acc / norm`) | PIQA-TR (`acc / norm`) | GSM8K-TR (`strict / flex`) |
+|---|---:|---:|---:|---:|---:|---:|
+| BF16 (baseline) | ~18.1 GB | 44.62% / 46.76% | 68.86% | 59.33% / 66.15% | 71.71% / 72.36% | 57.77% / 58.00% |
+| 8-bit (`LLM.int8`) | 9.52 GB | 44.03% / 46.08% | 67.83% | 59.07% / 66.47% | 71.38% / 72.52% | 57.09% / 57.24% |
+| GPTQ w4/w8 (`KanKilic`) | 6.72 GB | 43.34% / 47.27% | 67.32% | 59.01% / 66.86% | 71.38% / 73.39% | 55.27% / 55.19% |
+| 4-bit (`NF4` double-quant) | 5.97 GB | 43.69% / 45.31% | 70.05% | 57.85% / 65.70% | 71.27% / 72.25% | 54.74% / 54.81% |
+
+## Native Turkish Curriculum Benchmark (`AYueksel/TurkishMMLU`, 900 Questions, BF16)
+
+9 Turkish subjects × 100 test questions (0-shot and 5-shot using official `dev` split, `A–E` log-likelihood, [`reports/turkishmmlu_bf16_3models.json`](reports/turkishmmlu_bf16_3models.json)):
+
+| Model | 0-shot (`n=900`) | 5-shot (`n=900`) |
+|---|---:|---:|
+| `BILGEM-AI/Bilge-9B-base` | 39.89% | 46.44% |
+| `zai-org/glm-4-9b-hf` | 54.44% | 57.56% |
+| `Qwen/Qwen3-8B-Base` | 59.89% | 66.00% |
+
+## `BILGEM-AI/Bilge-embedding-1B` Official MTEB Turkish Suite (23 Tasks, BF16)
+
+Registered in [`embeddings-benchmark/mteb#6550`](https://github.com/embeddings-benchmark/mteb/pull/6550) with official results submitted in [`embeddings-benchmark/results#965`](https://github.com/embeddings-benchmark/results/pull/965) ([`reports/mteb_bilge_embedding_1b_23tasks.json`](reports/mteb_bilge_embedding_1b_23tasks.json)):
+
+- **`MTEB(Multilingual, v2.2)` Turkish / TR-EN (10 tasks):** Mean (task) `82.53%` | Mean (task type) `78.32%`
+- **All 23 Turkish MTEB tasks:** Mean (task) `73.11%` | Mean (task type) `73.59%` (`BitextMining` `93.54%`, `PairClassification` `83.19%`, `STS` `74.81%`, `Classification` `68.41%`, `Retrieval` `66.96%`, `Clustering` `54.66%`)
+
+## `BILGEM-AI/Bilge-gemma3-27b-translate` Quantization on `EA-MT-Benchmark-1375`
+
+Evaluated on all 1,375 EN→TR items (`NVIDIA A100-SXM4-40GB`, `do_sample=False`, `batch_size=32`, [`reports/eamt_27b_summary.json`](reports/eamt_27b_summary.json)):
+
+| Variant | Loaded / Peak VRAM | Throughput | M-ETA (`1,375`) | chrF++ | BLEU |
+|---|---:|---:|---:|---:|---:|
+| BF16 *(model card)* | ~54 GB / — | — | 43.93% (604) | — | — |
+| 8-bit (`LLM.int8`) | 26.89 / 29.02 GB | 2.85 sent/s | 43.35% (596) | 69.85 | 47.27 |
+| 4-bit (`NF4` double-quant) | 15.16 / 16.81 GB | 6.97 sent/s | 43.13% (593) | 68.73 | 44.78 |
+
+## `BILGEM-AI/TURPAT-Logo-3K` Triplet Integrity Audit
+
+Full pixel SHA-256 scan of all 3,074 triplets (9,222 RGB images, 8,475 unique images, [`reports/turpat_logo_3k_audit.json`](reports/turpat_logo_3k_audit.json)): `0` corrupt images, `2` `anchor_img == negative_img` rows (`train[3063]`, `train[3065]`), `3` exact duplicate triplet pairs (`(449,450)`, `(356,897)`, `(2798,2800)`), and `37` `anchor_img == positive_img` rows.
+
+## Related Upstream PRs and Hugging Face Discussions
+
+- `EleutherAI/lm-evaluation-harness` PR #5005: https://github.com/EleutherAI/lm-evaluation-harness/pull/5005
+- `embeddings-benchmark/mteb` PR #6550: https://github.com/embeddings-benchmark/mteb/pull/6550
+- `embeddings-benchmark/results` PR #965: https://github.com/embeddings-benchmark/results/pull/965
+- `BILGEM-AI/Bilge-embedding-1B` Discussion #10: https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/10
+- `BILGEM-AI/Bilge-gemma3-27b-translate` Discussion #5 comment: https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/5
+- `BILGEM-AI/Bilge-9B-base` PR #9 comment: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9
+- `BILGEM-AI/Bilge-9B-base` Discussion #25 (lm-eval + 3-model BF16 + tokenizer): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/25
+- `BILGEM-AI/Bilge-9B-base` Discussion #27 (2K–38K NIAH): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27
+- `BILGEM-AI/Bilge-9B-base` Discussion #29 (Quantization): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/29
+- `BILGEM-AI/Bilge-9B-base` Discussion #30 (TurkishMMLU): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
 - `BILGEM-AI/PIQA-TR` PR #2: https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2
-- `BILGEM-AI/Bilge-9B-base` PR #9 comment: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9
-- `BILGEM-AI/Bilge-9B-base` Discussion #25: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/25
 - `BILGEM-AI/Hellaswag-TR` Discussion #6: https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6
 - `BILGEM-AI/GSM8K-TR` Discussion #2: https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR/discussions/2
+- `BILGEM-AI/BILGE-Wiki-Tr-Plus` Discussion #3: https://huggingface.co/datasets/BILGEM-AI/BILGE-Wiki-Tr-Plus/discussions/3
+- `BILGEM-AI/TURPAT-Logo-3K` Discussion #2: https://huggingface.co/datasets/BILGEM-AI/TURPAT-Logo-3K/discussions/2
 
 ## Quickstart
 

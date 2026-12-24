@@ -92,3 +92,62 @@ Samanlık: `BILGEM-AI/BILGE-Wiki-Tr-Plus` Türkçe maddeleri (`seed=42`); 3 bağ
 
 Yalnızca `38.912` token uzunluğunda ve `%10` derinlikte (sorgudan ~35K token önce) 2 hata oluştu (`839241 -> 8391`, `Serdar Karaca -> Turan ERGÜN`); `32.768` tokena kadar tüm derinliklerde `%100` (`90/90`) hatırlama ölçüldü.
 
+---
+
+## 6. `Bilge-9B-base` Nicemleme Doğruluk Ölçümü (5.883 Soru · L4)
+
+Ortam: `NVIDIA L4 (22 GB VRAM)` · `transformers 5.27.1` · `lm_eval 0.4.13` · `GSM8K-TR` 5-shot `repetition_penalty=1.0` ([`reports/bilge9b_quant_complete.json`](bilge9b_quant_complete.json)):
+
+| Sürüm | Yüklü VRAM | ARC-TR Cloze (`acc / norm`) | ARC-TR MC | Hellaswag-TR (`acc / norm`) | PIQA-TR (`acc / norm`) | GSM8K-TR (`strict / flex`) |
+|---|---:|---:|---:|---:|---:|---:|
+| BF16 (taban) | ~18,1 GB | 44,62% / 46,76% | 68,86% | 59,33% / 66,15% | 71,71% / 72,36% | 57,77% / 58,00% |
+| 8-bit (`LLM.int8`) | 9,52 GB | 44,03% / 46,08% | 67,83% | 59,07% / 66,47% | 71,38% / 72,52% | 57,09% / 57,24% |
+| GPTQ w4/w8 (`KanKilic`) | 6,72 GB | 43,34% / 47,27% | 67,32% | 59,01% / 66,86% | 71,38% / 73,39% | 55,27% / 55,19% |
+| 4-bit (`NF4` double-quant) | 5,97 GB | 43,69% / 45,31% | 70,05% | 57,85% / 65,70% | 71,27% / 72,25% | 54,74% / 54,81% |
+
+---
+
+## 7. `AYueksel/TurkishMMLU` (900 Özgün Türkçe Müfredat Sorusu · BF16)
+
+9 ders × 100 test sorusu, resmî `dev` spliti ile 0-shot ve 5-shot (`A–E` log-olasılık, [`reports/turkishmmlu_bf16_3models.json`](turkishmmlu_bf16_3models.json)):
+
+| Ders (`n=100`) | `Bilge-9B-base` (`0s / 5s`) | `glm-4-9b-hf` (`0s / 5s`) | `Qwen3-8B-Base` (`0s / 5s`) |
+|---|---:|---:|---:|
+| Biyoloji | 33,0% / 47,0% | 49,0% / 52,0% | 61,0% / 68,0% |
+| Kimya | 28,0% / 29,0% | 49,0% / 47,0% | 52,0% / 58,0% |
+| Coğrafya | 42,0% / 49,0% | 57,0% / 69,0% | 75,0% / 73,0% |
+| Tarih | 43,0% / 49,0% | 66,0% / 63,0% | 68,0% / 72,0% |
+| Matematik | 33,0% / 31,0% | 32,0% / 38,0% | 26,0% / 46,0% |
+| Felsefe | 58,0% / 65,0% | 75,0% / 78,0% | 86,0% / 87,0% |
+| Fizik | 33,0% / 43,0% | 42,0% / 52,0% | 53,0% / 64,0% |
+| Din Kültürü ve Ahlak Bilgisi | 47,0% / 64,0% | 76,0% / 76,0% | 74,0% / 77,0% |
+| Türk Dili ve Edebiyatı | 42,0% / 41,0% | 44,0% / 43,0% | 44,0% / 49,0% |
+| **Genel (`n=900`)** | **39,89% / 46,44%** | **54,44% / 57,56%** | **59,89% / 66,00%** |
+
+---
+
+## 8. `BILGEM-AI/Bilge-embedding-1B` Resmî MTEB Türkçe Değerlendirmesi (23 Görev)
+
+Model kaydı: `embeddings-benchmark/mteb#6550` · Sonuç PR'ı: `embeddings-benchmark/results#965` ([`reports/mteb_bilge_embedding_1b_23tasks.json`](mteb_bilge_embedding_1b_23tasks.json)).
+
+* **`MTEB(Multilingual, v2.2)` Türkçe / TR↔EN (10 görev):** Görev ortalaması `82,53%` | Tür ortalaması `78,32%`
+* **Tüm 23 Türkçe MTEB görevi:** Görev ortalaması `73,11%` | Tür ortalaması `73,59%` (`BitextMining` `93,54%`, `PairClassification` `83,19%`, `STS` `74,81%`, `Classification` `68,41%`, `Retrieval` `66,96%`, `Clustering` `54,66%`).
+
+---
+
+## 9. `BILGEM-AI/Bilge-gemma3-27b-translate` — `EA-MT-Benchmark-1375` Nicemleme Ölçümü
+
+Ortam: `NVIDIA A100-SXM4-40GB` · `do_sample=False`, `batch_size=32`, resmî model kartı istemi ([`reports/eamt_27b_summary.json`](eamt_27b_summary.json)):
+
+| Sürüm | Yüklü / Pik VRAM | Hız | M-ETA (`1.375` cümle) | chrF++ | BLEU |
+|---|---:|---:|---:|---:|---:|
+| BF16 *(model kartı)* | ~54 GB / — | — | 43,93% (604) | — | — |
+| 8-bit (`LLM.int8`) | 26,89 / 29,02 GB | 2,85 cümle/sn | 43,35% (596) | 69,85 | 47,27 |
+| 4-bit (`NF4` double-quant) | 15,16 / 16,81 GB | 6,97 cümle/sn | 43,13% (593) | 68,73 | 44,78 |
+
+---
+
+## 10. `BILGEM-AI/TURPAT-Logo-3K` Veri Bütünlüğü Denetimi
+
+`train` splitindeki 3.074 üçlünün tamamı (9.222 RGB görsel, 8.475 tekil piksel özeti) tarandı ([`reports/turpat_logo_3k_audit.json`](turpat_logo_3k_audit.json)): bozuk görsel `0`, `anchor_img == negative_img` `2` satır (`train[3063]`, `train[3065]`), birebir tekrar üçlü `3` çift (`(449,450)`, `(356,897)`, `(2798,2800)`), `anchor_img == positive_img` `37` satır.
+
