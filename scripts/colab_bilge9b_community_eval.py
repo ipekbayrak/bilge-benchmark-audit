@@ -11,6 +11,7 @@ from __future__ import annotations
 import gc
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -98,6 +99,17 @@ def setup_hf_token() -> str | None:
     if tok:
         os.environ["HUGGING_FACE_HUB_TOKEN"] = tok
     return tok
+
+
+def prune_hf_model_cache() -> None:
+    hub = Path.home() / ".cache" / "huggingface" / "hub"
+    if not hub.exists():
+        return
+    for p in hub.glob("models--*"):
+        shutil.rmtree(p, ignore_errors=True)
+    xet = Path.home() / ".cache" / "huggingface" / "xet"
+    if xet.exists():
+        shutil.rmtree(xet, ignore_errors=True)
 
 
 def upload_json(path: Path, remote_name: str, tok: str | None) -> None:
@@ -250,6 +262,8 @@ def main() -> None:
     if OUT_JSON.exists():
         out = json.loads(OUT_JSON.read_text(encoding="utf-8"))
 
+    prune_hf_model_cache()
+
     for mid in COMMUNITY_MODELS:
         if mid in out["models"] and out["models"][mid].get("status") == "ok":
             print(f"[Community] Skipping completed {mid}", flush=True)
@@ -262,10 +276,15 @@ def main() -> None:
             gc.collect()
             torch.cuda.empty_cache()
             tokenizer = AutoTokenizer.from_pretrained(mid)
+            entry["has_chat_template"] = bool(getattr(tokenizer, "chat_template", None))
             model = AutoModelForCausalLM.from_pretrained(mid, dtype=torch.bfloat16, device_map="auto")
             model.eval()
             if getattr(model, "generation_config", None) is not None:
                 model.generation_config.repetition_penalty = 1.0
+                model.generation_config.do_sample = False
+                for k in ("temperature", "top_p", "top_k"):
+                    if hasattr(model.generation_config, k):
+                        setattr(model.generation_config, k, None)
 
             # 1) TurkishMMLU (0-shot and 5-shot)
             entry["turkishmmlu"] = eval_turkishmmlu(model, tokenizer, mmlu_data)
@@ -309,6 +328,7 @@ def main() -> None:
         finally:
             gc.collect()
             torch.cuda.empty_cache()
+            prune_hf_model_cache()
             out["models"][mid] = entry
             OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
             upload_json(OUT_JSON, "bilge9b_community_finetunes_bf16.json", tok)

@@ -1,0 +1,328 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "vram_gb": 39.49,
+  "exp1_cloze": {
+    "BILGEM-AI/Bilge-9B-base": {
+      "model": "BILGEM-AI/Bilge-9B-base",
+      "total": 900,
+      "acc_raw_pct": 22.89,
+      "acc_char_norm_pct": 24.44,
+      "acc_tok_norm_pct": 26.33,
+      "elapsed_s": 60.9,
+      "by_subject": {
+        "Biology": {
+          "total": 100,
+          "acc_raw_pct": 19.0,
+          "acc_char_norm_pct": 23.0,
+          "acc_tok_norm_pct": 26.0
+        },
+        "Chemistry": {
+          "total": 100,
+          "acc_raw_pct": 21.0,
+          "acc_char_norm_pct": 19.0,
+          "acc_tok_norm_pct": 19.0
+        },
+        "Geography": {
+          "total": 100,
+          "acc_raw_pct": 30.0,
+          "acc_char_norm_pct": 22.0,
+          "acc_tok_norm_pct": 33.0
+        },
+        "History": {
+          "total": 100,
+          "acc_raw_pct": 25.0,
+          "acc_char_norm_pct": 27.0,
+          "acc_tok_norm_pct": 26.0
+        },
+        "Mathematics": {
+          "total": 100,
+          "acc_raw_pct": 15.0,
+          "acc_char_norm_pct": 22.0,
+          "acc_tok_norm_pct": 22.0
+        },
+        "Philosophy": {
+          "total": 100,
+          "acc_raw_pct": 24.0,
+          "acc_char_norm_pct": 31.0,
+          "acc_tok_norm_pct": 34.0
+        },
+        "Physics": {
+          "total": 100,
+          "acc_raw_pct": 20.0,
+          "acc_char_norm_pct": 29.0,
+          "acc_tok_norm_pct": 29.0
+        },
+        "Religion and Ethics": {
+          "total": 100,
+          "acc_raw_pct": 25.0,
+          "acc_char_norm_pct": 21.0,
+          "acc_tok_norm_pct": 22.0
+        },
+        "Turkish Language and Literature": {
+          "total": 100,
+          "acc_raw_pct": 27.0,
+          "acc_char_norm_pct": 26.0,
+          "acc_tok_norm_pct": 26.0
+        }
+      }
+    },
+    "Qwen/Qwen3-8B-Base": {
+      "model": "Qwen/Qwen3-8B-Base",
+      "total": 900,
+      "acc_raw_pct": 32.89,
+      "acc_char_norm_pct": 35.89,
+      "acc_tok_norm_pct": 34.67,
+      "elapsed_s": 53.2,
+      "by_subject": {
+        "Biology": {
+          "total": 100,
+          "acc_raw_pct": 43.0,
+          "acc_char_norm_pct": 46.0,
+          "acc_tok_norm_pct": 41.0
+        },
+        "Chemistry": {
+          "total": 100,
+          "acc_raw_pct": 42.0,
+          "acc_char_norm_pct": 38.0,
+          "acc_tok_norm_pct": 37.0
+        },
+        "Geography": {
+          "total": 100,
+          "acc_raw_pct": 37.0,
+          "acc_char_norm_pct": 38.0,
+          "acc_tok_norm_pct": 37.0
+        },
+        "History": {
+          "total": 100,
+          "acc_raw_pct": 25.0,
+          "acc_char_norm_pct": 32.0,
+          "acc_tok_norm_pct": 30.0
+        },
+        "Mathematics": {
+          "total": 100,
+          "acc_raw_pct": 33.0,
+          "acc_char_norm_pct": 36.0,
+          "acc_tok_norm_pct": 35.0
+        },
+        "Philosophy": {
+          "total": 100,
+          "acc_raw_pct": 28.0,
+          "acc_char_norm_pct": 36.0,
+          "acc_tok_norm_pct": 33.0
+        },
+        "Physics": {
+          "total": 100,
+          "acc_raw_pct": 40.0,
+          "acc_char_norm_pct": 42.0,
+          "acc_tok_norm_pct": 39.0
+        },
+        "Religion and Ethics": {
+          "total": 100,
+          "acc_raw_pct": 22.0,
+          "acc_char_norm_pct": 26.0,
+          "acc_tok_norm_pct": 30.0
+        },
+        "Turkish Language and Literature": {
+          "total": 100,
+          "acc_raw_pct": 26.0,
+          "acc_char_norm_pct": 29.0,
+          "acc_tok_norm_pct": 30.0
+        }
+      }
+    },
+    "zai-org/glm-4-9b-hf": {
+      "model": "zai-org/glm-4-9b-hf",
+      "total": 900,
+      "acc_raw_pct": 26.67,
+      "acc_char_norm_pct": 27.56,
+      "acc_tok_norm_pct": 28.89,
+      "elapsed_s": 73.3,
+      "by_subject": {
+        "Biology": {
+          "total": 100,
+          "acc_raw_pct": 32.0,
+          "acc_char_norm_pct": 30.0,
+          "acc_tok_norm_pct": 30.0
+        },
+        "Chemistry": {
+          "total": 100,
+          "acc_raw_pct": 20.0,
+          "acc_char_norm_pct": 24.0,
+          "acc_tok_norm_pct": 27.0
+        },
+        "Geography": {
+          "total": 100,
+          "acc_raw_pct": 34.0,
+          "acc_char_norm_pct": 27.0,
+          "acc_tok_norm_pct": 34.0
+        },
+        "History": {
+          "total": 100,
+          "acc_raw_pct": 29.0,
+          "acc_char_norm_pct": 30.0,
+          "acc_tok_norm_pct": 28.0
+        },
+        "Mathematics": {
+          "total": 100,
+          "acc_raw_pct": 22.0,
+          "acc_char_norm_pct": 25.0,
+          "acc_tok_norm_pct": 27.0
+        },
+        "Philosophy": {
+          "total": 100,
+          "acc_raw_pct": 24.0,
+          "acc_char_norm_pct": 29.0,
+          "acc_tok_norm_pct": 30.0
+        },
+        "Physics": {
+          "total": 100,
+          "acc_raw_pct": 25.0,
+          "acc_char_norm_pct": 30.0,
+          "acc_tok_norm_pct": 32.0
+        },
+        "Religion and Ethics": {
+          "total": 100,
+          "acc_raw_pct": 27.0,
+          "acc_char_norm_pct": 26.0,
+          "acc_tok_norm_pct": 27.0
+        },
+        "Turkish Language and Literature": {
+          "total": 100,
+          "acc_raw_pct": 27.0,
+          "acc_char_norm_pct": 27.0,
+          "acc_tok_norm_pct": 25.0
+        }
+      }
+    }
+  },
+  "exp2_permutation": {
+    "BILGEM-AI/Bilge-9B-base": {
+      "model": "BILGEM-AI/Bilge-9B-base",
+      "total_questions": 900,
+      "total_passes": 4500,
+      "raw_shift0_acc_pct": 40.89,
+      "shift_accs_pct": [
+        40.89,
+        38.78,
+        36.44,
+        37.22,
+        40.11
+      ],
+      "mean_shift_acc_pct": 38.69,
+      "debiased_cyclic_acc_pct": 44.78,
+      "cyclic_bias_lift_pts": 3.89,
+      "all5_consistent_content_pct": 14.78,
+      "all5_correct_pct": 12.22,
+      "predicted_letter_dist_pct": {
+        "A": 29.62,
+        "B": 21.91,
+        "C": 28.11,
+        "D": 11.53,
+        "E": 8.82
+      },
+      "elapsed_s": 106.2
+    },
+    "Qwen/Qwen3-8B-Base": {
+      "model": "Qwen/Qwen3-8B-Base",
+      "total_questions": 900,
+      "total_passes": 4500,
+      "raw_shift0_acc_pct": 60.22,
+      "shift_accs_pct": [
+        60.22,
+        60.11,
+        59.0,
+        59.33,
+        60.11
+      ],
+      "mean_shift_acc_pct": 59.75,
+      "debiased_cyclic_acc_pct": 64.67,
+      "cyclic_bias_lift_pts": 4.45,
+      "all5_consistent_content_pct": 46.78,
+      "all5_correct_pct": 40.78,
+      "predicted_letter_dist_pct": {
+        "A": 17.33,
+        "B": 15.82,
+        "C": 31.53,
+        "D": 19.87,
+        "E": 15.44
+      },
+      "elapsed_s": 100.1
+    }
+  },
+  "exp3_format_lora": {
+    "n_train_examples": 1200,
+    "n_disjoint_subjects": 21,
+    "optimizer_steps": 300,
+    "train_seconds": 1018.3,
+    "initial_loss_mean20": 1.0594,
+    "final_loss_mean20": 1.0261,
+    "turkishmmlu_after": {
+      "0shot": {
+        "overall_acc_pct": 48.78,
+        "by_subject": {
+          "Biology": 43.0,
+          "Chemistry": 37.0,
+          "Geography": 60.0,
+          "History": 49.0,
+          "Mathematics": 37.0,
+          "Philosophy": 65.0,
+          "Physics": 33.0,
+          "Religion and Ethics": 73.0,
+          "Turkish Language and Literature": 42.0
+        }
+      },
+      "5shot": {
+        "overall_acc_pct": 47.22,
+        "by_subject": {
+          "Biology": 44.0,
+          "Chemistry": 35.0,
+          "Geography": 50.0,
+          "History": 48.0,
+          "Mathematics": 32.0,
+          "Philosophy": 65.0,
+          "Physics": 36.0,
+          "Religion and Ethics": 68.0,
+          "Turkish Language and Literature": 47.0
+        }
+      }
+    },
+    "bilge_tr_after": {
+      "bilge_arc_challenge_tr": {
+        "name": "bilge_arc_challenge_tr",
+        "alias": "bilge_arc_challenge_tr",
+        "sample_len": 1172,
+        "acc,none": 0.4803754266211604,
+        "acc_stderr,none": 0.014600132075947018,
+        "acc_norm,none": 0.49658703071672355,
+        "acc_norm_stderr,none": 0.014611050403244159
+      },
+      "bilge_arc_challenge_tr_mc": {
+        "name": "bilge_arc_challenge_tr_mc",
+        "alias": "bilge_arc_challenge_tr_mc",
+        "sample_len": 1172,
+        "acc,none": 0.7602389078498294,
+        "acc_stderr,none": 0.012476304127453939,
+        "acc_norm,none": 0.7602389078498294,
+        "acc_norm_stderr,none": 0.012476304127453939
+      },
+      "bilge_hellaswag_tr": {
+        "name": "bilge_hellaswag_tr",
+        "alias": "bilge_hellaswag_tr",
+        "sample_len": 1554,
+        "acc,none": 0.5945945945945946,
+        "acc_stderr,none": 0.012458607904957968,
+        "acc_norm,none": 0.6705276705276705,
+        "acc_norm_stderr,none": 0.011927024123098455
+      },
+      "bilge_piqa_tr": {
+        "name": "bilge_piqa_tr",
+        "alias": "bilge_piqa_tr",
+        "sample_len": 1838,
+        "acc,none": 0.7328618063112078,
+        "acc_stderr,none": 0.010323440492612343,
+        "acc_norm,none": 0.7393906420021763,
+        "acc_norm_stderr,none": 0.010241826155811836
+      }
+    }
+  }
+}
