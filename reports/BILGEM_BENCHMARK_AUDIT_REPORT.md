@@ -149,5 +149,41 @@ Ortam: `NVIDIA A100-SXM4-40GB` · `do_sample=False`, `batch_size=32`, resmî mod
 
 ## 10. `BILGEM-AI/TURPAT-Logo-3K` Veri Bütünlüğü Denetimi
 
-`train` splitindeki 3.074 üçlünün tamamı (9.222 RGB görsel, 8.475 tekil piksel özeti) tarandı ([`reports/turpat_logo_3k_audit.json`](turpat_logo_3k_audit.json)): bozuk görsel `0`, `anchor_img == negative_img` `2` satır (`train[3063]`, `train[3065]`), birebir tekrar üçlü `3` çift (`(449,450)`, `(356,897)`, `(2798,2800)`), `anchor_img == positive_img` `37` satır.
+`train` splitindeki 3.074 üçlünün tamamı (9.222 RGB görsel, 8.475 tekil piksel özeti) tarandı ([`reports/turpat_logo_3k_audit.json`](turpat_logo_3k_audit.json)): bozuk görsel `0`, `anchor_img == negative_img` `2` satır (`train[3063]`, `train[3065]`), birebir tekrar üçlü `3` çift (`(449,450)`, `(356,897)`, `(2798,2800)`), `anchor_img == positive_img` `37` satır. Bütünlük denetimi ve isteğe bağlı `--exclude-degenerate` filtresi `tubitak-bilgem-yte/TURPAT-Logo-3K-Eval#1` ile eklendi.
+
+---
+
+## 11. `Bilge-9B-base` Bilgi ve Çoktan Seçmeli Format Ayrıştırması (`TurkishMMLU`, A100)
+
+`AYueksel/TurkishMMLU` üzerindeki ~20 puanlık farkın kaynaklarını ayrıştırmak için 3 kontrollü ölçüm yapıldı ([`scripts/colab_bilge9b_knowledge_vs_format.py`](../scripts/colab_bilge9b_knowledge_vs_format.py), [`reports/bilge9b_knowledge_vs_format.json`](bilge9b_knowledge_vs_format.json)):
+
+1. **Cloze puanlama (A–E harfleri olmadan tam şık metni, BF16):** `Bilge-9B-base` `22,89%` ham / `26,33%` token-norm; `glm-4-9b-hf` `26,67%` / `28,89%`; `Qwen3-8B-Base` `32,89%` / `34,67%`.
+2. **5 yönlü döngüsel şık permütasyonu (4.500 geçiş, BF16):** `Bilge-9B-base` tahmin dağılımı `A: %29,6`, `B: %21,9`, `C: %28,1`, `D: %11,5`, `E: %8,8`; 5 kaydırmada aynı içeriği seçme oranı `%14,78` (`Qwen3-8B-Base`: `%46,78`). Yalnızca döngüsel olasılık ortalaması `Bilge-9B-base` skorunu `%40,89 -> %44,78` (`+3,89` puan) yükseltti (`Qwen3-8B-Base`: `%60,22 -> %64,67`).
+3. **Sıfır konu çakışmalı format-odaklı QLoRA (`malhajar/mmlu_tr-v0.2` içindeki 21 ayrık üniversite/meslek konusundan 1.200 örnek, yalnızca cevap harfi kaybı, NF4):**
+   * `TurkishMMLU 0-shot`: `%39,89 -> %48,78` (`+8,89` puan; `5-shot`: `%47,22`) — en yüksek artışlar Din Kültürü (`+26`), Coğrafya (`+18`), Biyoloji (`+10`), Kimya (`+9`).
+   * `ARC-TR MC`: `%68,86 -> %76,02` (`+7,16` puan) · `ARC-TR Cloze`: `%44,62/%46,76 -> %48,04/%49,66`.
+   * `Hellaswag-TR`: `%59,33/%66,15 -> %59,46/%67,05` · `PIQA-TR`: `%71,71/%72,36 -> %73,29/%73,94` (unutma gözlenmedi).
+
+---
+
+## 12. Topluluk `Bilge-9B` İnce Ayarlı Modellerinin BF16 Karşılaştırması (5 Model · A100)
+
+5 açık `Bilge-9B-base` türevi aynı taban tamamlama protokolünde BF16 olarak ölçüldü ([`scripts/colab_bilge9b_community_eval.py`](../scripts/colab_bilge9b_community_eval.py), [`reports/bilge9b_community_finetunes_bf16.json`](bilge9b_community_finetunes_bf16.json)):
+
+| Model (BF16) | ARC-C (`acc / norm`) | ARC-MC | Hellaswag-TR (`acc / norm`) | PIQA-TR (`acc / norm`) | GSM8K-TR (`strict / flex`, 5s) | TurkishMMLU (`0s / 5s`) |
+|---|---:|---:|---:|---:|---:|---:|
+| `BILGEM-AI/Bilge-9B-base` *(taban)* | 44,62% / 46,76% | 68,86% | **59,33% / 66,15%** | 71,71% / 72,36% | 57,77% / 58,00% | 39,89% / 46,44% |
+| `merterbak/Kivilcim-Bilge-9B-Instruct-TR` | 45,99% / 46,67% | 73,38% | 52,45% / 58,43% | 73,12% / 73,12% | **64,14% / 64,22%** | **47,00%** / 46,78% |
+| `DenizDius/Bilge-9B-Talimat` | 44,37% / 46,76% | 70,48% | 54,76% / 61,07% | 72,42% / 73,07% | 60,05% / 61,18% | 46,11% / **48,33%** |
+| `AlperKTS/KTS-Bilge-9B-Reasoning` | 44,20% / 47,53% | 68,34% | 55,79% / 62,42% | 72,52% / 73,39% | 56,41% / 56,41% | 41,11% / 46,33% |
+| `AlperKTS/KTS-Bilge-9B-Sohbet` | **46,67% / 47,87%** | **73,46%** | 55,08% / 61,97% | 72,47% / **74,16%** | 60,80% / 60,73% | 45,33% / 47,89% |
+| `tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2` | 44,88% / 47,78% | 70,82% | 57,40% / 63,71% | 72,09% / 73,45% | 58,83% / 58,98% | 41,56% / 47,67% |
+
+*Not: Karşılaştırılabilirlik için tüm modeller `Bilge-9B-base` ile aynı taban tamamlama istemiyle (model-özel sohbet şablonu veya akıl yürütme etiketi uygulanmadan) ölçüldü.*
+
+---
+
+## 13. `BILGEM-AI/Bilge-embedding-1B` GGUF / `llama.cpp` Desteği
+
+`ggml-org/llama.cpp#35824` ile `conversion/llama.py` içinde çift yönlü `LlamaModel` (`is_causal: false`) embedding modellerinin `LLAMA_EMBED` olarak dönüştürülmesi, `rope_freqs.weight` eşleme hatasının giderilmesi ve `1_Pooling/config.json` havuzlama bilgisinin yazılması sağlandı. `macOS arm64 Metal` üzerinde `llama-embedding` çıktıları PyTorch FP32 `SentenceTransformer` referansıyla doğrulandı (`GGUF F16` en düşük kosinüs `1.000000`, `Q8_0` `0.999949`, `Q4_K_M` `0.993256`).
 
