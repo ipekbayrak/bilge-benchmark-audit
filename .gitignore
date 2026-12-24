@@ -1,0 +1,13 @@
+# Local dataset cache & outputs
+data_cache/
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+venv/
+.env
+*.tgz
+*.safetensors
+*.gguf
+*.bin
+tools/cloud/results/*/out/lm_eval_raw/**/samples_*.jsonl

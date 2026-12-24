@@ -1,0 +1,8 @@
+group: bilge_tr
+task:
+  - bilge_arc_challenge_tr
+  - bilge_hellaswag_tr
+  - bilge_piqa_tr
+  - bilge_gsm8k_tr
+metadata:
+  version: 1.0

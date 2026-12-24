@@ -1,0 +1,735 @@
+{
+  "gsm8k_test": {
+    "dataset": "BILGEM-AI/GSM8K-TR (test)",
+    "num_rows": 1319,
+    "hygiene": {
+      "raw_size_bytes": 2257571,
+      "clean_payload_bytes_est": 1596962,
+      "bloat_pct": 29.3,
+      "internal_metadata_columns": [
+        "__translation_attempts",
+        "__translation_fields",
+        "__translation_finished_at_utc",
+        "__translation_method",
+        "__translation_models",
+        "__translation_record_key",
+        "__translation_source_hash",
+        "__translation_source_line"
+      ],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": [
+        "answer translated",
+        "question translated"
+      ]
+    },
+    "issue_counts": {
+      "question_number_mismatch": 46
+    },
+    "issue_samples": {
+      "question_number_mismatch": [
+        {
+          "idx": 15,
+          "en_nums": {
+            "8": 1,
+            "3": 2,
+            "2": 2
+          },
+          "tr_nums": {
+            "8": 1,
+            "3": 2,
+            "2": 1
+          },
+          "q_en": "Billy sells DVDs. He has 8 customers on Tuesday. His first 3 customers buy one DVD each.  His next 2 customers buy 2 DVDs each.  His last 3 customers don't buy ",
+          "q_tr": "Billy DVD satıyor. Salı günü 8 müşterisi var. İlk 3 müşterisi birer DVD satın alıyor. Sonraki 2 müşterisi ikişer DVD satın alıyor. Son 3 müşterisi hiç DVD satın"
+        },
+        {
+          "idx": 109,
+          "en_nums": {
+            "75": 1,
+            "1": 1,
+            "4": 1,
+            "16": 1,
+            "2": 1
+          },
+          "tr_nums": {
+            "0": 1,
+            "75": 1,
+            "1": 1,
+            "4": 1,
+            "16": 1,
+            "2": 1
+          },
+          "q_en": "Christina is planning a birthday party and needs .75 gift bags per invited guest, because 1/4 of attendees don't show up. She invited 16 friends. Gift bags are ",
+          "q_tr": "Christina bir doğum günü partisi planlıyor ve davet edilen misafir başına 0,75 hediye çantasına ihtiyaç duyuyor, çünkü katılımcıların 1/4'ü gelmiyor. 16 arkadaş"
+        },
+        {
+          "idx": 135,
+          "en_nums": {
+            "3": 1,
+            "20": 1,
+            "10": 1
+          },
+          "tr_nums": {
+            "3": 1,
+            "0": 2,
+            "20": 1,
+            "10": 1
+          },
+          "q_en": "A local gas station is selling gas for $3.00 a gallon.  An app company is offering $.20 cashback per gallon if you fill up at this station.  If someone buys 10 ",
+          "q_tr": "Yerel bir benzin istasyonu, galonu 3,00$'a benzin satıyor. Bir uygulama şirketi, bu istasyonda depoyu doldurursanız galon başına 0,20$ nakit iade sunuyor. Biris"
+        },
+        {
+          "idx": 151,
+          "en_nums": {
+            "1500": 1,
+            "1090": 1,
+            "157": 1,
+            "74": 1,
+            "102": 1
+          },
+          "tr_nums": {
+            "30": 1,
+            "1500": 1,
+            "1090": 1,
+            "157": 1,
+            "74": 1,
+            "102": 1
+          },
+          "q_en": "For his 30th birthday, Elvira chose a new computer with many accessories as a gift. She has a budget of €1500 donated by her whole family and thinks that she wi",
+          "q_tr": "Elvira, 30. doğum günü için hediye olarak birçok aksesuarı olan yeni bir bilgisayar seçti. Tüm ailesi tarafından bağışlanan 1500 €'luk bir bütçesi var ve bir kı"
+        },
+        {
+          "idx": 194,
+          "en_nums": {
+            "4": 1,
+            "400": 4,
+            "55": 1,
+            "60": 1,
+            "3": 1
+          },
+          "tr_nums": {
+            "400": 3,
+            "55": 1,
+            "60": 1,
+            "3": 1
+          },
+          "q_en": "Two track teams are competing against each other in a 4 by 400 meter relay; a race where each competing team has four members that each run 400 meters, or one l",
+          "q_tr": "İki atletizm takımı 4x400 metre bayrak yarışında birbirine karşı yarışıyor; bu, her yarışan takımın standart bir pistte her biri 400 metre veya bir tur koşan dö"
+        },
+        {
+          "idx": 195,
+          "en_nums": {
+            "1": 1,
+            "5000": 1,
+            "5": 1,
+            "2000": 1
+          },
+          "tr_nums": {
+            "5000": 1,
+            "5": 1,
+            "2000": 1
+          },
+          "q_en": "John wins an award at work.  The award has a 1 time monetary reward of $5000 and a 5% raise in salary.  If he makes 2000 a week, every week of the year and he g",
+          "q_tr": "John iş yerinde bir ödül kazanıyor. Ödül, tek seferlik 5000$ tutarında parasal bir ödül ve maaşta %5 artış içeriyor. Eğer yılın her haftası haftada 2000 kazanıy"
+        },
+        {
+          "idx": 220,
+          "en_nums": {
+            "4": 1,
+            "6": 1
+          },
+          "tr_nums": {
+            "3": 1,
+            "4": 1,
+            "6": 1
+          },
+          "q_en": "Bill starts on the 3rd floor. He rides the elevator up to the floor that's equal to 4 times his starting floor plus 6. What floor is Bill on now?",
+          "q_tr": "Bill 3. katta başlıyor. Asansörle, başlangıç katının 4 katının 6 fazlasına eşit olan kata çıkıyor. Bill şu an hangi katta?"
+        },
+        {
+          "idx": 298,
+          "en_nums": {
+            "5": 1,
+            "2": 1,
+            "55": 1
+          },
+          "tr_nums": {
+            "5": 1,
+            "25": 1,
+            "2": 1,
+            "10": 1,
+            "55": 1
+          },
+          "q_en": "Kelly has 5 quarters and 2 dimes. If she buys a can of pop for 55 cents, how many cents will she have left?",
+          "q_tr": "Kelly'nin 5 tane 25 sentlik ve 2 tane 10 sentlik madeni parası var. 55 sente bir kutu gazoz alırsa, kaç senti kalır?"
+        },
+        {
+          "idx": 358,
+          "en_nums": {
+            "20": 1,
+            "50": 1,
+            "2": 1,
+            "5": 1
+          },
+          "tr_nums": {
+            "20": 1,
+            "50": 1,
+            "2": 2,
+            "5": 1
+          },
+          "q_en": "Solomon bought 20 marbles from his friend Johanna and added them to a store that had 50. If his father also gave him 2/5 times as many marbles as he bought from",
+          "q_tr": "Solomon, arkadaşı Johanna'dan 20 misket satın aldı ve bunları 50 tanesinin olduğu bir depoya ekledi. Eğer babası da ona Johanna'dan satın aldıklarının 2/5 katı "
+        },
+        {
+          "idx": 383,
+          "en_nums": {
+            "90": 1,
+            "1": 1,
+            "12": 1
+          },
+          "tr_nums": {
+            "90": 1,
+            "1": 1,
+            "3": 1,
+            "12": 1
+          },
+          "q_en": "Nancy is cleaning out her old woodshed. She saw 90 spiders, 1/3rd as many millipedes as spiders, and a number of stink bugs equal to twice the number of millipe",
+          "q_tr": "Nancy eski odunluğunu temizliyor. 90 örümcek, örümceklerin 1/3'ü kadar kırkayak ve kırkayak sayısının iki katının 12 eksiği kadar pis kokulu böcek gördü. Toplam"
+        }
+      ]
+    }
+  },
+  "gsm8k_train": {
+    "dataset": "BILGEM-AI/GSM8K-TR (train)",
+    "num_rows": 7473,
+    "hygiene": {
+      "raw_size_bytes": 12615586,
+      "clean_payload_bytes_est": 8867738,
+      "bloat_pct": 29.7,
+      "internal_metadata_columns": [
+        "__translation_attempts",
+        "__translation_fields",
+        "__translation_finished_at_utc",
+        "__translation_method",
+        "__translation_models",
+        "__translation_record_key",
+        "__translation_source_hash",
+        "__translation_source_line"
+      ],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": [
+        "answer translated",
+        "question translated"
+      ]
+    },
+    "issue_counts": {
+      "question_number_mismatch": 243,
+      "answer_tr_gold_mismatch": 3
+    },
+    "issue_samples": {
+      "question_number_mismatch": [
+        {
+          "idx": 32,
+          "en_nums": {
+            "4": 1,
+            "5": 1,
+            "8": 1,
+            "23": 1
+          },
+          "tr_nums": {
+            "4": 2,
+            "1": 1,
+            "5": 1,
+            "2": 1,
+            "8": 1,
+            "3": 2,
+            "23": 1
+          },
+          "q_en": "A car is driving through a tunnel with many turns. After a while, the car must travel through a ring that requires a total of 4 right-hand turns. After the 1st ",
+          "q_tr": "Bir araba, birçok virajlı bir tünelden geçiyor. Bir süre sonra, araba toplam 4 sağa dönüş gerektiren bir halkadan geçmek zorundadır. 1. dönüşten sonra 5 metre y"
+        },
+        {
+          "idx": 112,
+          "en_nums": {
+            "4": 3,
+            "20": 1,
+            "2": 1,
+            "40": 1
+          },
+          "tr_nums": {
+            "4": 3,
+            "11": 1,
+            "20": 1,
+            "2": 1,
+            "40": 1
+          },
+          "q_en": "Studying for her test, Mitchell had read ten chapters of a book before 4 o'clock. When it clocked 4, Mitchell had read 20 pages of the 11th chapter of the book ",
+          "q_tr": "Sınavına çalışan Mitchell, saat 4'ten önce bir kitabın on bölümünü okumuştu. Saat 4 olduğunda, Mitchell çalıştığı kitabın 11. bölümünün 20 sayfasını okumuştu. S"
+        },
+        {
+          "idx": 130,
+          "en_nums": {
+            "150": 1,
+            "12": 2
+          },
+          "tr_nums": {
+            "150": 1,
+            "12": 2,
+            "13": 1
+          },
+          "q_en": "Jerome is taking a 150-mile bicycle trip. He wants to ride 12 miles for 12 days. How long will he ride on the 13th day to finish his goal?",
+          "q_tr": "Jerome 150 millik bir bisiklet yolculuğuna çıkıyor. 12 gün boyunca günde 12 mil sürmek istiyor. Hedefini tamamlamak için 13. günde kaç mil sürmesi gerekir?"
+        },
+        {
+          "idx": 170,
+          "en_nums": {
+            "6": 1
+          },
+          "tr_nums": {
+            "6": 1,
+            "4": 1,
+            "2": 1
+          },
+          "q_en": "In 6 months Bella and Bob will be celebrating their 4th anniversary.  How many months ago did they celebrate their 2nd anniversary?",
+          "q_tr": "6 ay içinde Bella ve Bob 4. yıldönümlerini kutlayacaklar. 2. yıldönümlerini kaç ay önce kutladılar?"
+        },
+        {
+          "idx": 296,
+          "en_nums": {
+            "22": 1,
+            "36": 1,
+            "5": 1,
+            "1": 2
+          },
+          "tr_nums": {
+            "4": 1,
+            "22": 1,
+            "36": 1,
+            "5": 1,
+            "1": 1,
+            "0": 1
+          },
+          "q_en": "Jay & Gloria were hosting a 4th of July party at their house.  Jay invited 22 people and Gloria invited 36.  They wanted to buy small American flags for everyon",
+          "q_tr": "Jay ve Gloria, evlerinde 4 Temmuz partisi veriyorlardı. Jay 22 kişiyi, Gloria ise 36 kişiyi davet etti. Herkes için küçük Amerikan bayrakları almak istediler. E"
+        },
+        {
+          "idx": 385,
+          "en_nums": {
+            "20": 2,
+            "10": 1,
+            "2": 1,
+            "1": 1
+          },
+          "tr_nums": {
+            "20": 2,
+            "10": 1,
+            "2": 1,
+            "1": 1,
+            "3": 1
+          },
+          "q_en": "Karen is packing her backpack for a long-distance hike. She packs 20 pounds of water, 10 pounds of food, and 20 pounds of gear. During her hike, she drinks 2 po",
+          "q_tr": "Karen, uzun mesafeli bir yürüyüş için sırt çantasını hazırlıyor. Çantasına 20 pound su, 10 pound yiyecek ve 20 pound ekipman koyuyor. Yürüyüşü sırasında saatte "
+        },
+        {
+          "idx": 445,
+          "en_nums": {
+            "7": 2,
+            "10": 1,
+            "0": 1
+          },
+          "tr_nums": {
+            "7": 2,
+            "22": 1,
+            "10": 1,
+            "0": 1,
+            "5": 1
+          },
+          "q_en": "Jimmy is going to sell pizzas at the carnival to make some money. The carnival only gave him 7 hours to do so. He bought a 22kg sack of flour to make his pizzas",
+          "q_tr": "Jimmy, biraz para kazanmak için karnavalda pizza satacak. Karnaval ona bunun için sadece 7 saat süre verdi. Pizzalarını yapmak için 22 kg'lık bir un çuvalı aldı"
+        },
+        {
+          "idx": 461,
+          "en_nums": {
+            "2": 3,
+            "1": 1,
+            "12": 1,
+            "250": 1,
+            "3": 1
+          },
+          "tr_nums": {
+            "2": 3,
+            "250": 1,
+            "12": 1,
+            "3": 1
+          },
+          "q_en": "John drinks 2 energy drinks. 1 of them is a 12-ounce drink with 250 grams of caffeine.  The second drink is 3 times more caffeinated per ounce but only 2 ounces",
+          "q_tr": "John 2 enerji içeceği içer. Bunlardan biri, 250 gram kafein içeren 12 onsluk bir içecektir. İkinci içecek, ons başına 3 kat daha fazla kafein içeriyor ancak sad"
+        },
+        {
+          "idx": 473,
+          "en_nums": {
+            "2": 1,
+            "1": 1
+          },
+          "tr_nums": {
+            "2": 1
+          },
+          "q_en": "Hadley wore his cowboy boots everywhere.  He walked 2 miles to the grocery store in his boots.  Then he walked 1 less than two miles to the pet store in his boo",
+          "q_tr": "Hadley kovboy botlarını her yerde giyerdi.  Botlarıyla bakkala 2 mil yürüdü.  Sonra botlarıyla evcil hayvan dükkânına iki milden bir eksik yürüdü.  Sonra botlar"
+        },
+        {
+          "idx": 501,
+          "en_nums": {
+            "20": 1,
+            "8": 1
+          },
+          "tr_nums": {
+            "12": 1,
+            "20": 1,
+            "13": 1,
+            "8": 1
+          },
+          "q_en": "John received 20 gifts on his 12th birthday.  He received 8 fewer gifts on his 13th birthday.  How many total gifts did he receive between those two birthdays?",
+          "q_tr": "John 12. doğum gününde 20 hediye aldı. 13. doğum gününde 8 daha az hediye aldı. Bu iki doğum günü arasında toplam kaç hediye aldı?"
+        }
+      ],
+      "answer_tr_gold_mismatch": [
+        {
+          "idx": 1277,
+          "gold": "1035",
+          "tr_final_raw": "207.00",
+          "en_final_raw": "1035"
+        },
+        {
+          "idx": 3373,
+          "gold": "7200",
+          "tr_final_raw": "8600",
+          "en_final_raw": "7200"
+        },
+        {
+          "idx": 4929,
+          "gold": "50",
+          "tr_final_raw": "600",
+          "en_final_raw": "50"
+        }
+      ]
+    }
+  },
+  "gsm8k_train_test_overlap": 0,
+  "arc_test": {
+    "dataset": "BILGEM-AI/ARC-Challenge-TR (test)",
+    "num_rows": 1172,
+    "translation_status_counts": {
+      "ok": 1172
+    },
+    "hygiene": {
+      "raw_size_bytes": 13763576,
+      "clean_payload_bytes_est": 895786,
+      "bloat_pct": 93.5,
+      "internal_metadata_columns": [
+        "__translation_attempts",
+        "__translation_dataset",
+        "__translation_extra_body",
+        "__translation_fields",
+        "__translation_finished_at_utc",
+        "__translation_method",
+        "__translation_model",
+        "__translation_model_keys",
+        "__translation_model_specs",
+        "__translation_models",
+        "__translation_natural_ids",
+        "__translation_quality",
+        "__translation_record_key",
+        "__translation_source_hash",
+        "__translation_source_line",
+        "__translation_status",
+        "__translation_target_language"
+      ],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": [
+        "choices translated",
+        "question translated"
+      ]
+    },
+    "issue_counts": {
+      "untranslated_choice_text": 3,
+      "duplicate_question_tr": 1,
+      "duplicate_choices_within_question": 1
+    },
+    "issue_samples": {
+      "untranslated_choice_text": [
+        {
+          "idx": 36,
+          "id": "Mercury_402216",
+          "same": [
+            [
+              "2H_{2}O(l) -> 2H_{2}(g) + O_{2}(g)",
+              "2H_{2}O(l) -> 2H_{2}(g) + O_{2}(g)"
+            ],
+            [
+              "H_{2}O(l) -> 2H(g) + O(g)",
+              "H_{2}O(l) -> 2H(g) + O(g)"
+            ]
+          ]
+        },
+        {
+          "idx": 154,
+          "id": "Mercury_415093",
+          "same": [
+            [
+              "C_{2}H_{6} + 3O_{2} -> 2CO_{2} + 3H_{2}O",
+              "C_{2}H_{6} + 3O_{2} -> 2CO_{2} + 3H_{2}O"
+            ],
+            [
+              "C_{2}H_{6} + 5O_{2} -> 2CO_{2} + 3H_{2}O",
+              "C_{2}H_{6} + 5O_{2} -> 2CO_{2} + 3H_{2}O"
+            ]
+          ]
+        },
+        {
+          "idx": 257,
+          "id": "Mercury_404132",
+          "same": [
+            [
+              "Mg + HCl -> H_{2} + MgCl_{2}",
+              "Mg + HCl -> H_{2} + MgCl_{2}"
+            ],
+            [
+              "H_{2}O + CO_{2} -> H_{2}CO_{3}",
+              "H_{2}O + CO_{2} -> H_{2}CO_{3}"
+            ]
+          ]
+        }
+      ],
+      "duplicate_question_tr": [
+        {
+          "idx": 570,
+          "first_idx": 486,
+          "id": "Mercury_SC_LBS10597",
+          "q_tr": "Hangisi kimyasal bir değişimdir?"
+        }
+      ],
+      "duplicate_choices_within_question": [
+        {
+          "idx": 991,
+          "id": "Mercury_7238945",
+          "q_tr": "İnsanlarda dili yuvarlama yeteneği baskın R aleli tarafından kodlanır. Dili yuvarlayamama ise çekinik r aleli tarafından",
+          "tr_texts": [
+            "R",
+            "rr",
+            "Rr",
+            "RR"
+          ],
+          "en_texts": [
+            "R",
+            "rr",
+            "Rr",
+            "RR"
+          ]
+        }
+      ]
+    }
+  },
+  "hellaswag_val": {
+    "dataset": "BILGEM-AI/Hellaswag-TR (validation)",
+    "num_rows": 1554,
+    "source_distribution": {
+      "tr_swag/TR-swag": 1554
+    },
+    "answer_label_distribution": {
+      "B": 376,
+      "D": 388,
+      "C": 422,
+      "A": 368
+    },
+    "length_bias_stats": {
+      "gold_mean_chars": 131.6,
+      "distractor_mean_chars": 132.0,
+      "gold_median_chars": 122.0,
+      "distractor_median_chars": 115.0,
+      "gold_strictly_shortest_pct": 27.0,
+      "gold_strictly_longest_pct": 40.2
+    },
+    "hygiene": {
+      "raw_size_bytes": 3039812,
+      "clean_payload_bytes_est": 2719685,
+      "bloat_pct": 10.5,
+      "internal_metadata_columns": [],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": []
+    },
+    "issue_counts": {
+      "duplicate_choices_within_question": 3,
+      "duplicate_question": 15
+    },
+    "issue_samples": {
+      "duplicate_choices_within_question": [
+        {
+          "idx": 130,
+          "id": "tr_hellaswag-validation-0131",
+          "texts": [
+            "2 çorba kaşığı (30 ml) kozmetik bal mumu rendelemen yeterli. Ne kadar çok bal mumu kullanırsan dudak parlatıcın o kadar yoğun olacaktır.",
+            "2 çay kaşığı (30 ml) kozmetik bal mumu rendelemen yeterli. Ne kadar az bal mumu kullanırsan dudak parlatıcın o kadar yoğun olacaktır.",
+            "Yarım su bardağı (30 ml) pastil bal mumu rendelemeden ekle, bu sayede daha hızlı erir. Ne kadar çok bal mumu koyarsan kıvamı daha akışkan olur.",
+            "2 çay kaşığı (30 ml) kozmetik bal mumu rendelemen yeterli. Ne kadar az bal mumu kullanırsan dudak parlatıcın o kadar yoğun olacaktır."
+          ]
+        },
+        {
+          "idx": 507,
+          "id": "tr_hellaswag-validation-0508",
+          "texts": [
+            "Bal tüketerek boğazdaki tahrişi azaltmak. Tavuk suyu çorbası içmek boğazı rahatlatır.",
+            "Sıcak süt ile bal karışımı içmek iyi gelir. Soğuk su tüketimi boğazı korur.",
+            "Bal tüketerek boğazdaki tahrişi azaltmak. Tavuk suyu çorbası içmek boğazı rahatlatır.",
+            "Boğaz pastilleri sürekli kullanılmalı. Tuzlu limon suyu doğrudan içilmeli."
+          ]
+        },
+        {
+          "idx": 1273,
+          "id": "tr_hellaswag-validation-1274",
+          "texts": [
+            "Son olarak kabakları küp küp doğrayıp ilave ettikten sonra 5 dakika kavuruyoruz. Tuz , şeker, salça ve su ilave edip 30 dakika pişiriyoruz.",
+            "Kabakları ince kıyıp hemen kaynamış suya ekliyoruz. Beş dakika sonra havuçları ekleyerek pişiriyoruz.",
+            "Havuçları rendeleyip soğana ekledikten sonra kabakları doğradık. Zeytinyağını sonradan eklemek daha sağlıklı olur.",
+            "Kabakları ince kıyıp hemen kaynamış suya ekliyoruz. Beş dakika sonra havuçları ekleyerek pişiriyoruz."
+          ]
+        }
+      ],
+      "duplicate_question": [
+        {
+          "idx": 440,
+          "first_idx": 3,
+          "id": "tr_hellaswag-validation-0441",
+          "q": "[başlık] Âdet Dönemindeyken Nasıl Duş Alınır?: 11 Adım  (Resimlerle) [bölüm] Duş almadan önce pedini, tamponunu veya reg"
+        },
+        {
+          "idx": 446,
+          "first_idx": 4,
+          "id": "tr_hellaswag-validation-0447",
+          "q": "[başlık] Çekim Yasası Nasıl Uygulanır [bölüm] Hayallerinin gerçekleştiğini gözünde canlandır. [adım] Gözlerini kapat ve "
+        },
+        {
+          "idx": 453,
+          "first_idx": 8,
+          "id": "tr_hellaswag-validation-0454",
+          "q": "[başlık] Öksürükten Nasıl Çabuk Kurtulunur?  (Resimlerle) [bölüm] Bal kullan. [adım] Bal, öksürüğü bastırmak ve boğaz ağ"
+        },
+        {
+          "idx": 454,
+          "first_idx": 9,
+          "id": "tr_hellaswag-validation-0455",
+          "q": "[başlık] Ölmek Üzere Olan Aloe Vera Bitkisi Nasıl Canlandırılır [bölüm] Yaprakları incele. [adım] Aloe vera bitkisi suku"
+        },
+        {
+          "idx": 527,
+          "first_idx": 481,
+          "id": "tr_hellaswag-validation-0528",
+          "q": "[başlık] Iphone çift uygulama nasıl yapılır? [bölüm]  [adım] Aynı anda birden çok görev gerçekleştirmeye başlayınBir uyg"
+        },
+        {
+          "idx": 620,
+          "first_idx": 488,
+          "id": "tr_hellaswag-validation-0621",
+          "q": "[başlık] Kuru meyve evde nasıl kurutulur? [bölüm]  [adım] Arzunuza uygun incelikte doğrayın. dilimleri bal, tarçın gibi "
+        },
+        {
+          "idx": 737,
+          "first_idx": 593,
+          "id": "tr_hellaswag-validation-0738",
+          "q": "[başlık] iPhone yan tuşlar ne işe yarar? [bölüm]  [adım] iPhone 6 ve sonraki modeller ile iPhone SE (2. nesil) ve sonrak"
+        },
+        {
+          "idx": 1250,
+          "first_idx": 886,
+          "id": "tr_hellaswag-validation-1251",
+          "q": "[başlık] Cennetin 8 kapısından kimler girecek? [bölüm]  [adım] (Receb ayında 7 gün oruç tutana, Cehennem kapıları kapanı"
+        },
+        {
+          "idx": 1316,
+          "first_idx": 1161,
+          "id": "tr_hellaswag-validation-1317",
+          "q": "[başlık] Istanbul yeni Havalimanı otobüsleri nereden kalkıyor? [bölüm]  [adım] İstanbul Uluslararası Havalimanı'nda Otob"
+        },
+        {
+          "idx": 1420,
+          "first_idx": 979,
+          "id": "tr_hellaswag-validation-1421",
+          "q": "[başlık] Caramel Latte nasil? [bölüm]  [adım] HazırlanışıFincanın iç kenarları karamel sos ile süslenir. Fincanın dibine"
+        }
+      ]
+    }
+  },
+  "piqa": {
+    "dataset": "BILGEM-AI/PIQA-TR",
+    "train": {
+      "num_rows": 150,
+      "label_types": {
+        "int": 150
+      },
+      "label_distribution": {
+        "1": 75,
+        "0": 75
+      },
+      "gold_mean_chars": 98.6,
+      "wrong_mean_chars": 98.4,
+      "issue_counts": {},
+      "issue_samples": {}
+    },
+    "validation": {
+      "num_rows": 1838,
+      "label_types": {
+        "int": 1838
+      },
+      "label_distribution": {
+        "0": 910,
+        "1": 928
+      },
+      "gold_mean_chars": 105.0,
+      "wrong_mean_chars": 105.0,
+      "issue_counts": {
+        "identical_sol1_sol2_tr": 1
+      },
+      "issue_samples": {
+        "identical_sol1_sol2_tr": [
+          {
+            "idx": 875,
+            "g_tr": "Dikiş makinesi kullanırken ipliği sabitlemek.",
+            "sol_tr": "Diktiğiniz çizgilerin başında ve sonunda ipliği sabitlemek için ters dikiş atmayı unutmayın.",
+            "s1_en": "Remember to back stitch at the start and end of your sewn lines to secure the ya",
+            "s2_en": "Remember to back stitch at the start and end of your sewn lines to secure the th"
+          }
+        ]
+      }
+    },
+    "root_piqa_json_rows": 150,
+    "train_val_goal_overlap_count": 2,
+    "hygiene": {
+      "raw_size_bytes": 1111741,
+      "clean_payload_bytes_est": 1113579,
+      "bloat_pct": -0.2,
+      "internal_metadata_columns": [],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": []
+    }
+  },
+  "eamt_val": {
+    "dataset": "BILGEM-AI/EA-MT-Benchmark-1375 (validation)",
+    "num_rows": 1375,
+    "hygiene": {
+      "raw_size_bytes": 477770,
+      "clean_payload_bytes_est": 479145,
+      "bloat_pct": -0.3,
+      "internal_metadata_columns": [],
+      "internal_urls_found": {},
+      "stringified_structured_columns": {},
+      "columns_with_spaces": []
+    },
+    "issue_counts": {},
+    "issue_samples": {}
+  }
+}

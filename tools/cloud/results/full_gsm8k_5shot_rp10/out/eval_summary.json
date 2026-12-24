@@ -1,0 +1,31 @@
+{
+  "model": "BILGEM-AI/Bilge-9B-base",
+  "tasks": "bilge_gsm8k_tr",
+  "num_fewshot": 5,
+  "limit": null,
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "elapsed_seconds": 10585.3,
+  "results": {
+    "bilge_gsm8k_tr": {
+      "name": "bilge_gsm8k_tr",
+      "alias": "bilge_gsm8k_tr",
+      "sample_len": 1319,
+      "exact_match,strict-match": 0.577710386656558,
+      "exact_match_stderr,strict-match": 0.013605126449611872,
+      "exact_match,flexible-extract": 0.5799848369977255,
+      "exact_match_stderr,flexible-extract": 0.013595121688520473
+    }
+  },
+  "audit_impact": {},
+  "versions": {
+    "bilge_gsm8k_tr": 1.0
+  },
+  "n_samples": {
+    "bilge_gsm8k_tr": {
+      "original": 1319,
+      "effective": 1319
+    }
+  }
+}

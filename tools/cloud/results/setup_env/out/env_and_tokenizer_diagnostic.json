@@ -1,0 +1,81 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "vram_gb": 22.03,
+    "bf16": true
+  },
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.16.0+cu132",
+    "transformers": "5.27.1",
+    "lm_eval": "0.4.13"
+  },
+  "model": {
+    "id": "BILGEM-AI/Bilge-9B-base",
+    "sha": "e7579703dd60b6ad3b97630560cc4840f7ba755b"
+  },
+  "tokenizer": {
+    "class": "TokenizersBackend",
+    "vocab_size": 144000,
+    "bos_token": "<|im_start|>",
+    "bos_token_id": 0,
+    "eos_token": "<|im_end|>",
+    "eos_token_id": 1,
+    "pad_token": "<|pad|>",
+    "pad_token_id": 2,
+    "add_special_tokens_true_sample": [
+      0,
+      20512,
+      5964
+    ],
+    "double_bos_risk": true,
+    "samples": [
+      {
+        "text": "Türkiye Cumhuriyetinin başkenti Ankaradır ve İstanbul en kalabalık şehridir.",
+        "words": 9,
+        "tokens": 11,
+        "tokens_per_word": 1.222,
+        "chars_per_token": 6.909,
+        "exact_roundtrip": true
+      },
+      {
+        "text": "Çekoslovakyalılaştıramadıklarımızdan mısınız? Iğdır, Şanlıurfa, Ağrı, Ödemiş, Ürgüp.",
+        "words": 7,
+        "tokens": 19,
+        "tokens_per_word": 2.714,
+        "chars_per_token": 4.421,
+        "exact_roundtrip": true
+      },
+      {
+        "text": "6502 sayılı Tüketicinin Korunması Hakkında Kanun uyarınca cayma hakkı on dört gündür.",
+        "words": 12,
+        "tokens": 14,
+        "tokens_per_word": 1.167,
+        "chars_per_token": 6.071,
+        "exact_roundtrip": true
+      },
+      {
+        "text": "Bir sepette 12,5 kg elma ve 3.450 gram armut varsa toplam ağırlık kaç gramdır?",
+        "words": 14,
+        "tokens": 23,
+        "tokens_per_word": 1.643,
+        "chars_per_token": 3.391,
+        "exact_roundtrip": true
+      },
+      {
+        "text": "Yapay zekâ destekli açık ağırlıklı dil modelleri kurumların veri egemenliğini güçlendirir.",
+        "words": 11,
+        "tokens": 12,
+        "tokens_per_word": 1.091,
+        "chars_per_token": 7.5,
+        "exact_roundtrip": true
+      }
+    ]
+  },
+  "generation_config": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.9,
+    "repetition_penalty": 1.1
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "model": "BILGEM-AI/Bilge-9B-base",
+  "tasks": "bilge_arc_challenge_tr,bilge_hellaswag_tr,bilge_piqa_tr",
+  "num_fewshot": 0,
+  "limit": null,
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "elapsed_seconds": 387.0,
+  "results": {
+    "bilge_arc_challenge_tr": {
+      "name": "bilge_arc_challenge_tr",
+      "alias": "bilge_arc_challenge_tr",
+      "sample_len": 1172,
+      "acc,none": 0.4462457337883959,
+      "acc_stderr,none": 0.014526705548539947,
+      "acc_norm,none": 0.46757679180887374,
+      "acc_norm_stderr,none": 0.014580637569995414
+    },
+    "bilge_hellaswag_tr": {
+      "name": "bilge_hellaswag_tr",
+      "alias": "bilge_hellaswag_tr",
+      "sample_len": 1554,
+      "acc,none": 0.5933075933075933,
+      "acc_stderr,none": 0.012464855760297136,
+      "acc_norm,none": 0.6615186615186616,
+      "acc_norm_stderr,none": 0.012007502537182238
+    },
+    "bilge_piqa_tr": {
+      "name": "bilge_piqa_tr",
+      "alias": "bilge_piqa_tr",
+      "sample_len": 1838,
+      "acc,none": 0.7170837867247007,
+      "acc_stderr,none": 0.010508949177489615,
+      "acc_norm,none": 0.7236126224156693,
+      "acc_norm_stderr,none": 0.010434162388275511
+    }
+  },
+  "audit_impact": {
+    "bilge_hellaswag_tr": {
+      "raw_n": 1554,
+      "raw_acc": 59.33,
+      "raw_acc_norm": 66.15,
+      "length_norm_gap_pts": 6.82,
+      "clean_n": 1540,
+      "clean_acc": 59.29,
+      "clean_acc_norm": 66.1,
+      "row_0508_gold_collision": {
+        "acc": 0.0,
+        "acc_norm": 0.0
+      }
+    },
+    "bilge_piqa_tr": {
+      "raw_n": 1838,
+      "raw_acc": 71.71,
+      "raw_acc_norm": 72.36,
+      "clean_n": 1837,
+      "clean_acc": 71.75,
+      "clean_acc_norm": 72.4,
+      "row_875_identical_options": {
+        "acc": 0.0,
+        "acc_norm": 0.0
+      }
+    }
+  },
+  "versions": {
+    "bilge_arc_challenge_tr": 1.0,
+    "bilge_hellaswag_tr": 1.0,
+    "bilge_piqa_tr": 1.0
+  },
+  "n_samples": {
+    "bilge_arc_challenge_tr": {
+      "original": 1172,
+      "effective": 1172
+    },
+    "bilge_hellaswag_tr": {
+      "original": 1554,
+      "effective": 1554
+    },
+    "bilge_piqa_tr": {
+      "original": 1838,
+      "effective": 1838
+    }
+  }
+}

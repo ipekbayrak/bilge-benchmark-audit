@@ -1,0 +1,142 @@
+{
+  "results": {
+    "bilge_arc_challenge_tr_mc": {
+      "name": "bilge_arc_challenge_tr_mc",
+      "alias": "bilge_arc_challenge_tr_mc",
+      "sample_len": 1172,
+      "acc,none": 0.6885665529010239,
+      "acc_stderr,none": 0.01353247209985083,
+      "acc_norm,none": 0.6885665529010239,
+      "acc_norm_stderr,none": 0.01353247209985083
+    }
+  },
+  "group_subtasks": {},
+  "configs": {
+    "bilge_arc_challenge_tr_mc": {
+      "task": "bilge_arc_challenge_tr_mc",
+      "dataset_path": "BILGEM-AI/ARC-Challenge-TR",
+      "dataset_name": "default",
+      "test_split": "test",
+      "process_docs": "def process_arc_challenge_tr_mc(dataset: datasets.Dataset) -> datasets.Dataset:\n    \"\"\"Multiple-choice label-scoring formulation for BILGEM-AI/ARC-Challenge-TR.\n\n    Presents the Turkish question together with all labeled Turkish options\n    (A/B/C/D or 1/2/3/4) and scores the option labels directly.\n    \"\"\"\n    def _process_doc(doc: dict[str, Any]) -> dict[str, Any]:\n        choices_obj = _parse_structured(doc[\"choices translated\"])\n        texts = [str(t).strip() for t in choices_obj[\"text\"]]\n        labels = [str(l).strip() for l in choices_obj[\"label\"]]\n        answer_key = str(doc[\"answerKey\"]).strip()\n        if answer_key not in labels:\n            raise ValueError(\n                f\"ARC-Challenge-TR id={doc.get('id')}: answerKey={answer_key!r} not in labels={labels!r}\"\n            )\n        gold_idx = labels.index(answer_key)\n        opts_block = \"\\n\".join(f\"{lbl}. {txt}\" for lbl, txt in zip(labels, texts))\n        prompt = f\"Soru: {str(doc['question translated']).strip()}\\n{opts_block}\\nCevap:\"\n        return {\n            \"id\": str(doc.get(\"id\", \"\")),\n            \"prompt\": prompt,\n            \"choices\": labels,\n            \"gold\": gold_idx,\n        }\n\n    return dataset.map(_process_doc, remove_columns=dataset.column_names)\n",
+      "doc_to_text": "{{prompt}}",
+      "doc_to_target": "gold",
+      "unsafe_code": false,
+      "doc_to_choice": "choices",
+      "description": "",
+      "target_delimiter": " ",
+      "fewshot_delimiter": "\n\n",
+      "fewshot_config": {
+        "sampler": "default",
+        "split": null,
+        "process_docs": "<function process_arc_challenge_tr_mc at 0x7e551064c2c0>",
+        "fewshot_indices": null,
+        "samples": null,
+        "doc_to_text": "{{prompt}}",
+        "doc_to_choice": "choices",
+        "doc_to_target": "gold",
+        "gen_prefix": null,
+        "fewshot_delimiter": "\n\n",
+        "target_delimiter": " "
+      },
+      "num_fewshot": 0,
+      "metric_list": [
+        {
+          "metric": "acc",
+          "aggregation": "mean",
+          "higher_is_better": true
+        },
+        {
+          "metric": "acc_norm",
+          "aggregation": "mean",
+          "higher_is_better": true
+        }
+      ],
+      "output_type": "multiple_choice",
+      "repeats": 1,
+      "should_decontaminate": false,
+      "metadata": {
+        "version": 1.0,
+        "source": "BILGEM-AI/ARC-Challenge-TR",
+        "pretrained": "BILGEM-AI/Bilge-9B-base",
+        "dtype": "bfloat16",
+        "trust_remote_code": false,
+        "config_source": "/content/work/lm_eval_tasks/bilge_tr/bilge_arc_challenge_tr_mc.yaml"
+      }
+    }
+  },
+  "versions": {
+    "bilge_arc_challenge_tr_mc": 1.0
+  },
+  "n-shot": {
+    "bilge_arc_challenge_tr_mc": 0
+  },
+  "higher_is_better": {
+    "bilge_arc_challenge_tr_mc": {
+      "acc": true,
+      "acc_norm": true
+    }
+  },
+  "n-samples": {
+    "bilge_arc_challenge_tr_mc": {
+      "original": 1172,
+      "effective": 1172
+    }
+  },
+  "config": {
+    "model": "hf",
+    "model_args": {
+      "pretrained": "BILGEM-AI/Bilge-9B-base",
+      "dtype": "bfloat16",
+      "trust_remote_code": false
+    },
+    "model_num_parameters": 9031693312,
+    "model_dtype": "torch.bfloat16",
+    "model_revision": "main",
+    "model_sha": "e7579703dd60b6ad3b97630560cc4840f7ba755b",
+    "batch_size": "auto",
+    "batch_sizes": [
+      28
+    ],
+    "device": "cuda:0",
+    "use_cache": null,
+    "limit": null,
+    "bootstrap_iters": 100000,
+    "gen_kwargs": {},
+    "random_seed": 0,
+    "numpy_seed": 1234,
+    "torch_seed": 1234,
+    "fewshot_seed": 1234
+  },
+  "git_hash": null,
+  "date": 1798066034.6531696,
+  "pretty_env_info": "PyTorch version: 2.16.0+cu132\nIs debug build: False\nCUDA used to build PyTorch: 13.2\nROCm SDK used to build PyTorch: N/A\nHIP used to build PyTorch: N/A\n\nOS: Ubuntu 24.04.5 LTS (x86_64)\nGCC version: (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nClang version: Could not collect\nCMake version: version 3.31.10\nLibc version: glibc-2.39\n\nPython version: 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0] (64-bit runtime)\nPython platform: Linux-6.6.159+-x86_64-with-glibc2.39\nIs CUDA available: True\nCUDA runtime version: 13.0.88\nCUDA_MODULE_LOADING set to: \nGPU models and configuration: GPU 0: NVIDIA L4\nNvidia driver version: 580.82.07\ncuDNN version: Probably one of the following:\n/usr/lib/x86_64-linux-gnu/libcudnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_adv.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_cnn.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_precompiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_engines_runtime_compiled.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_graph.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_heuristic.so.9.14.0\n/usr/lib/x86_64-linux-gnu/libcudnn_ops.so.9.14.0\nIs XPU available: False\nHIP runtime version: N/A\nMIOpen runtime version: N/A\nIs XNNPACK available: False\nCaching allocator config: N/A\n\nCPU:\nArchitecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) CPU @ 2.20GHz\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                7\nBogoMIPS:                                4400.29\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512_vnni md_clear arch_capabilities\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                6 MiB (6 instances)\nL3 cache:                                38.5 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Vulnerable\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Vulnerable\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Vulnerable; BHI: Vulnerable\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Vulnerable\nVulnerability Vmscape:                   Not affected\n\nVersions of relevant libraries:\n[pip3] intel-cmplr-lib-ur==2025.3.3\n[pip3] intel-openmp==2025.3.3\n[pip3] mkl==2025.3.1\n[pip3] numpy==2.5.5\n[pip3] nvidia-cublas==13.4.3.11\n[pip3] nvidia-cuda-cupti==13.2.86\n[pip3] nvidia-cuda-nvrtc==13.2.86\n[pip3] nvidia-cuda-runtime==13.2.86\n[pip3] nvidia-cudnn-cu13==9.28.1.4\n[pip3] nvidia-cufft==12.2.0.57\n[pip3] nvidia-curand==10.4.0.35\n[pip3] nvidia-cusolver==12.2.0.11\n[pip3] nvidia-cusparse==12.7.10.12\n[pip3] nvidia-cusparselt-cu13==0.8.1.post1\n[pip3] nvidia-nccl-cu13==2.32.3\n[pip3] nvidia-nvjitlink==13.5.79\n[pip3] nvidia-nvtx==13.2.86\n[pip3] nvtx==0.2.17\n[pip3] onemkl-license==2025.3.1\n[pip3] optree==0.20.0\n[pip3] tbb==2022.3.1\n[pip3] tcmlib==1.6.0\n[pip3] torch==2.16.0\n[pip3] torchao==0.10.0\n[pip3] torchaudio==2.11.0+cu130\n[pip3] torchcodec==0.17.0+cu130\n[pip3] torchdata==0.11.0\n[pip3] torchsummary==1.5.1\n[pip3] torchtune==0.6.1\n[pip3] torchvision==0.29.1+cu130\n[pip3] triton==3.9.0\n[pip3] umf==1.0.3\n[conda] Could not collect",
+  "transformers_version": "5.27.1",
+  "lm_eval_version": "0.4.13",
+  "upper_git_hash": null,
+  "tokenizer_pad_token": [
+    "<|pad|>",
+    "2"
+  ],
+  "tokenizer_eos_token": [
+    "<|im_end|>",
+    "1"
+  ],
+  "tokenizer_bos_token": [
+    "<|im_start|>",
+    "0"
+  ],
+  "eot_token_id": 1,
+  "max_length": 40960,
+  "task_hashes": {
+    "bilge_arc_challenge_tr_mc": "8a86460beff00d676b5e72c3ee0c84d446ef9bc38dd65876478f1fa797ffb664"
+  },
+  "model_source": "hf",
+  "model_name": "BILGEM-AI/Bilge-9B-base",
+  "model_name_sanitized": "BILGEM-AI__Bilge-9B-base",
+  "system_instruction": null,
+  "system_instruction_sha": null,
+  "fewshot_as_multiturn": null,
+  "chat_template": null,
+  "chat_template_sha": null,
+  "total_evaluation_time_seconds": "93.996331822"
+}

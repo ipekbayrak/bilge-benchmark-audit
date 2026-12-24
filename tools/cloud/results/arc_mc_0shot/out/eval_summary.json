@@ -1,0 +1,31 @@
+{
+  "model": "BILGEM-AI/Bilge-9B-base",
+  "tasks": "bilge_arc_challenge_tr_mc",
+  "num_fewshot": 0,
+  "limit": null,
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "elapsed_seconds": 96.8,
+  "results": {
+    "bilge_arc_challenge_tr_mc": {
+      "name": "bilge_arc_challenge_tr_mc",
+      "alias": "bilge_arc_challenge_tr_mc",
+      "sample_len": 1172,
+      "acc,none": 0.6885665529010239,
+      "acc_stderr,none": 0.01353247209985083,
+      "acc_norm,none": 0.6885665529010239,
+      "acc_norm_stderr,none": 0.01353247209985083
+    }
+  },
+  "audit_impact": {},
+  "versions": {
+    "bilge_arc_challenge_tr_mc": 1.0
+  },
+  "n_samples": {
+    "bilge_arc_challenge_tr_mc": {
+      "original": 1172,
+      "effective": 1172
+    }
+  }
+}
