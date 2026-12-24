@@ -38,6 +38,15 @@ Ortam: `NVIDIA L4 (22 GB VRAM, BF16)` · `transformers 5.27.1` · `lm_eval 0.4.1
 | Varsayılan `generation_config.json` (`repetition_penalty=1.1`) | 0,00% (0/20) | 0,00% (0/20) |
 | `repetition_penalty=1.0` | 75,00% (15/20) | 75,00% (15/20) |
 
+### 3 Model Kontrollü BF16 Karşılaştırması (Aynı `lm-eval` Görevleri · L4 BF16 · 0-shot)
+
+| Görev (`n`) | `Bilge-9B-base` | `glm-4-9b-hf` | `Qwen3-8B-Base` |
+|---|---:|---:|---:|
+| `bilge_arc_challenge_tr` (Cloze, `acc` / `acc_norm`, 1.172) | 44,62% / 46,76% | 41,13% / 44,45% | 42,58% / 44,20% |
+| `bilge_arc_challenge_tr_mc` (A/B/C/D, `acc`, 1.172) | 68,86% | 79,52% | 83,53% |
+| `bilge_hellaswag_tr` (`acc` / `acc_norm`, 1.554) | 59,33% / 66,15% | 57,59% / 63,96% | 51,22% / 59,20% |
+| `bilge_piqa_tr` (`acc` / `acc_norm`, 1.838) | 71,71% / 72,36% | 66,05% / 66,05% | 62,89% / 62,84% |
+
 ---
 
 ## 3. 4,1 Milyonluk Açık Eğitim Veri Setleri Sızıntı (Contamination) Taraması

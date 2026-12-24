@@ -28,6 +28,15 @@ Evaluated on `NVIDIA L4 (22 GB VRAM, BF16)` with `transformers 5.27.1` and `lm-e
 
 With the default `generation_config.json` (`repetition_penalty=1.1`), 5-shot greedy `GSM8K-TR` (`n=20`) scored `0.00%` (0/20); overriding `repetition_penalty=1.0` scored `75.00%` (15/20) on the same 20 items and `57.77%` (762/1,319) on the full test split.
 
+### Controlled 3-Model BF16 Comparison (0-shot, Identical Tasks, `NVIDIA L4`)
+
+| Task (`n`) | `Bilge-9B-base` | `glm-4-9b-hf` | `Qwen3-8B-Base` |
+|---|---:|---:|---:|
+| `bilge_arc_challenge_tr` (`acc` / `acc_norm`, 1,172) | 44.62% / 46.76% | 41.13% / 44.45% | 42.58% / 44.20% |
+| `bilge_arc_challenge_tr_mc` (`acc`, 1,172) | 68.86% | 79.52% | 83.53% |
+| `bilge_hellaswag_tr` (`acc` / `acc_norm`, 1,554) | 59.33% / 66.15% | 57.59% / 63.96% | 51.22% / 59.20% |
+| `bilge_piqa_tr` (`acc` / `acc_norm`, 1,838) | 71.71% / 72.36% | 66.05% / 66.05% | 62.89% / 62.84% |
+
 ## 4.1M Pre-Training Corpus Contamination Scan
 
 All 4,105,891 documents across the five open `BILGEM-AI` training datasets were scanned against all five official evaluation splits (`scripts/colab_audit_corpora.py`):

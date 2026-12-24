@@ -1,0 +1,34 @@
+{
+  "hardware": "NVIDIA L4 (22.5 GB VRAM, bfloat16)",
+  "versions": {
+    "transformers": "5.27.1",
+    "lm_eval": "0.4.13"
+  },
+  "protocol": "0-shot, identical open lm-evaluation-harness YAML tasks (lm_eval_tasks/bilge_tr)",
+  "models": {
+    "BILGEM-AI/Bilge-9B-base": {
+      "revision": "e7579703dd60",
+      "tokenizer_tok_per_word_5883": 1.52,
+      "bilge_arc_challenge_tr": {"acc": 44.62, "acc_norm": 46.76},
+      "bilge_arc_challenge_tr_mc": {"acc": 68.86, "acc_norm": 68.86},
+      "bilge_hellaswag_tr": {"acc": 59.33, "acc_norm": 66.15},
+      "bilge_piqa_tr": {"acc": 71.71, "acc_norm": 72.36}
+    },
+    "zai-org/glm-4-9b-hf": {
+      "revision": "b44e98fcc8df",
+      "tokenizer_tok_per_word_5883": 2.53,
+      "bilge_arc_challenge_tr": {"acc": 41.13, "acc_norm": 44.45},
+      "bilge_arc_challenge_tr_mc": {"acc": 79.52, "acc_norm": 79.52},
+      "bilge_hellaswag_tr": {"acc": 57.59, "acc_norm": 63.96},
+      "bilge_piqa_tr": {"acc": 66.05, "acc_norm": 66.05}
+    },
+    "Qwen/Qwen3-8B-Base": {
+      "revision": "49e3418fbbbc",
+      "tokenizer_tok_per_word_5883": 2.55,
+      "bilge_arc_challenge_tr": {"acc": 42.58, "acc_norm": 44.20},
+      "bilge_arc_challenge_tr_mc": {"acc": 83.53, "acc_norm": 83.53},
+      "bilge_hellaswag_tr": {"acc": 51.22, "acc_norm": 59.20},
+      "bilge_piqa_tr": {"acc": 62.89, "acc_norm": 62.84}
+    }
+  }
+}
