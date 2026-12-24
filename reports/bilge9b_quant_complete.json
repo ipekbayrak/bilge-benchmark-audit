@@ -1,0 +1,175 @@
+{
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "transformers_version": "5.27.1",
+  "lm_eval_version": "0.4.13",
+  "variants": {
+    "bilge9b_gptq_w4w8": {
+      "label": "kanklc/KanKilic-9B-GPTQ-w4w8-hizli (compressed-tensors w4/w8)",
+      "results": {
+        "bilge_arc_challenge_tr": {
+          "name": "bilge_arc_challenge_tr",
+          "alias": "bilge_arc_challenge_tr",
+          "sample_len": 1172,
+          "acc,none": 0.4334470989761092,
+          "acc_stderr,none": 0.014481376224558896,
+          "acc_norm,none": 0.4726962457337884,
+          "acc_norm_stderr,none": 0.01458958910198608
+        },
+        "bilge_arc_challenge_tr_mc": {
+          "name": "bilge_arc_challenge_tr_mc",
+          "alias": "bilge_arc_challenge_tr_mc",
+          "sample_len": 1172,
+          "acc,none": 0.6732081911262798,
+          "acc_stderr,none": 0.01370666597558725,
+          "acc_norm,none": 0.6732081911262798,
+          "acc_norm_stderr,none": 0.01370666597558725
+        },
+        "bilge_hellaswag_tr": {
+          "name": "bilge_hellaswag_tr",
+          "alias": "bilge_hellaswag_tr",
+          "sample_len": 1554,
+          "acc,none": 0.5900900900900901,
+          "acc_stderr,none": 0.01248008782772539,
+          "acc_norm,none": 0.6685971685971686,
+          "acc_norm_stderr,none": 0.01194468348061345
+        },
+        "bilge_piqa_tr": {
+          "name": "bilge_piqa_tr",
+          "alias": "bilge_piqa_tr",
+          "sample_len": 1838,
+          "acc,none": 0.7138193688792165,
+          "acc_stderr,none": 0.010545318576106678,
+          "acc_norm,none": 0.733949945593036,
+          "acc_norm_stderr,none": 0.010310039263352765
+        },
+        "bilge_gsm8k_tr": {
+          "name": "bilge_gsm8k_tr",
+          "alias": "bilge_gsm8k_tr",
+          "sample_len": 1319,
+          "exact_match,strict-match": 0.5526914329037149,
+          "exact_match_stderr,strict-match": 0.013695795709089898,
+          "exact_match,flexible-extract": 0.5519332827899924,
+          "exact_match_stderr,flexible-extract": 0.013697992668274525
+        }
+      },
+      "mc_elapsed_s": 406.2,
+      "status": "ok",
+      "model_mem_gb": 6.72,
+      "gsm8k_elapsed_s": 4930.8,
+      "gsm8k_peak_vram_gb": 19.37
+    },
+    "bilge9b_int8": {
+      "label": "Bilge-9B-base (bitsandbytes 8-bit LLM.int8)",
+      "results": {
+        "bilge_arc_challenge_tr": {
+          "name": "bilge_arc_challenge_tr",
+          "alias": "bilge_arc_challenge_tr",
+          "sample_len": 1172,
+          "acc,none": 0.4402730375426621,
+          "acc_stderr,none": 0.014506769524804264,
+          "acc_norm,none": 0.46075085324232085,
+          "acc_norm_stderr,none": 0.014566303676636534
+        },
+        "bilge_arc_challenge_tr_mc": {
+          "name": "bilge_arc_challenge_tr_mc",
+          "alias": "bilge_arc_challenge_tr_mc",
+          "sample_len": 1172,
+          "acc,none": 0.6783276450511946,
+          "acc_stderr,none": 0.013650488084494075,
+          "acc_norm,none": 0.6783276450511946,
+          "acc_norm_stderr,none": 0.013650488084494075
+        },
+        "bilge_hellaswag_tr": {
+          "name": "bilge_hellaswag_tr",
+          "alias": "bilge_hellaswag_tr",
+          "sample_len": 1554,
+          "acc,none": 0.5907335907335908,
+          "acc_stderr,none": 0.012477085642816485,
+          "acc_norm,none": 0.6647361647361647,
+          "acc_norm_stderr,none": 0.011979323139889952
+        },
+        "bilge_piqa_tr": {
+          "name": "bilge_piqa_tr",
+          "alias": "bilge_piqa_tr",
+          "sample_len": 1838,
+          "acc,none": 0.7138193688792165,
+          "acc_stderr,none": 0.010545318576106678,
+          "acc_norm,none": 0.7252448313384113,
+          "acc_norm_stderr,none": 0.010415033676676165
+        },
+        "bilge_gsm8k_tr": {
+          "name": "bilge_gsm8k_tr",
+          "alias": "bilge_gsm8k_tr",
+          "sample_len": 1319,
+          "exact_match,strict-match": 0.5708870356330553,
+          "exact_match_stderr,strict-match": 0.013633369425647248,
+          "exact_match,flexible-extract": 0.5724033358605004,
+          "exact_match_stderr,flexible-extract": 0.013627322286986817
+        }
+      },
+      "model_mem_gb": 9.52,
+      "mc_elapsed_s": 670.6,
+      "mc_peak_vram_gb": 10.86,
+      "gsm8k_elapsed_s": 9884.2,
+      "gsm8k_peak_vram_gb": 12.51,
+      "status": "ok"
+    },
+    "bilge9b_nf4": {
+      "label": "Bilge-9B-base (bitsandbytes 4-bit NF4 double-quant)",
+      "results": {
+        "bilge_arc_challenge_tr": {
+          "name": "bilge_arc_challenge_tr",
+          "alias": "bilge_arc_challenge_tr",
+          "sample_len": 1172,
+          "acc,none": 0.43686006825938567,
+          "acc_stderr,none": 0.01449442158425651,
+          "acc_norm,none": 0.45307167235494883,
+          "acc_norm_stderr,none": 0.014546892052005678
+        },
+        "bilge_arc_challenge_tr_mc": {
+          "name": "bilge_arc_challenge_tr_mc",
+          "alias": "bilge_arc_challenge_tr_mc",
+          "sample_len": 1172,
+          "acc,none": 0.7005119453924915,
+          "acc_stderr,none": 0.013385021637313723,
+          "acc_norm,none": 0.7005119453924915,
+          "acc_norm_stderr,none": 0.013385021637313723
+        },
+        "bilge_hellaswag_tr": {
+          "name": "bilge_hellaswag_tr",
+          "alias": "bilge_hellaswag_tr",
+          "sample_len": 1554,
+          "acc,none": 0.5785070785070785,
+          "acc_stderr,none": 0.01253036591424232,
+          "acc_norm,none": 0.657014157014157,
+          "acc_norm_stderr,none": 0.012045913305538187
+        },
+        "bilge_piqa_tr": {
+          "name": "bilge_piqa_tr",
+          "alias": "bilge_piqa_tr",
+          "sample_len": 1838,
+          "acc,none": 0.7127312295973884,
+          "acc_stderr,none": 0.010557291761528712,
+          "acc_norm,none": 0.7225244831338411,
+          "acc_norm_stderr,none": 0.010446818281039905
+        },
+        "bilge_gsm8k_tr": {
+          "name": "bilge_gsm8k_tr",
+          "alias": "bilge_gsm8k_tr",
+          "sample_len": 1319,
+          "exact_match,strict-match": 0.5473843821076573,
+          "exact_match_stderr,strict-match": 0.013710499070935134,
+          "exact_match,flexible-extract": 0.5481425322213799,
+          "exact_match_stderr,flexible-extract": 0.013708494995677634
+        }
+      },
+      "model_mem_gb": 5.97,
+      "mc_elapsed_s": 541.5,
+      "mc_peak_vram_gb": 7.31,
+      "gsm8k_elapsed_s": 4368.1,
+      "gsm8k_peak_vram_gb": 8.4,
+      "status": "ok"
+    }
+  }
+}

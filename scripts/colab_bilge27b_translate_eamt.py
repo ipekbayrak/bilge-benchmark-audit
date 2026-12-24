@@ -25,8 +25,35 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 MODEL_ID = "BILGEM-AI/Bilge-gemma3-27b-translate"
 DATASET_ID = "BILGEM-AI/EA-MT-Benchmark-1375"
 BATCH_SIZE = int(os.environ.get("EAMT_BATCH_SIZE", "32"))
-MAX_NEW_TOKENS = int(os.environ.get("EAMT_MAX_NEW_TOKENS", "256"))
+MAX_NEW_TOKENS = int(os.environ.get("EAMT_MAX_NEW_TOKENS", "160"))
 LIMIT = int(os.environ.get("EAMT_LIMIT", "0"))  # 0 = full 1,375
+ARTIFACT_REPO = os.environ.get("ARTIFACT_REPO", "ipekbayrak/bilge-eval-artifacts")
+
+
+def upload_eamt_bundle(tok: str | None, tag: str = "eamt_27b_results.tar.gz") -> None:
+    if not tok:
+        return
+    try:
+        import tarfile
+        from huggingface_hub import HfApi
+
+        tar_path = OUT_DIR / tag
+        with tarfile.open(tar_path, "w:gz") as tar:
+            for p in sorted(OUT_DIR.glob("*.json")):
+                tar.add(p, arcname=p.name)
+            for p in sorted(OUT_DIR.glob("preds_*.jsonl")):
+                tar.add(p, arcname=p.name)
+        api = HfApi(token=tok)
+        api.create_repo(repo_id=ARTIFACT_REPO, repo_type="dataset", private=True, exist_ok=True)
+        api.upload_file(
+            path_or_fileobj=str(tar_path),
+            path_in_repo=tag,
+            repo_id=ARTIFACT_REPO,
+            repo_type="dataset",
+        )
+        print(f"Uploaded {tag} to private HF dataset {ARTIFACT_REPO}", flush=True)
+    except Exception as e:
+        print(f"Artifact upload warning: {e}", flush=True)
 
 
 def ensure_packages() -> None:
@@ -364,12 +391,19 @@ def main() -> None:
         tokenizer.pad_token_id = 0
 
     modes = ["bf16", "int8", "nf4"]
+    if vram_gb < 58.0:
+        print(f"WARNING: GPU VRAM ({vram_gb} GB) < 58 GB; BF16 27B may offload to CPU. Proceeding only if ALLOW_OFFLOAD=1, else skipping bf16.", flush=True)
+        if os.environ.get("ALLOW_OFFLOAD", "0") != "1":
+            modes = ["int8", "nf4"]
+
     mode_infos = {}
     preds_by_mode = {}
+    tok = os.environ.get("HF_TOKEN")
     for m in modes:
         info = generate_for_mode(m, rows, tokenizer)
         preds_by_mode[m] = info.pop("_preds")
         mode_infos[m] = info
+        upload_eamt_bundle(tok)
 
     # Compute M-ETA and sacreBLEU
     meta_per_id = {}
@@ -381,46 +415,38 @@ def main() -> None:
         mode_infos[m]["chrf_pp"] = sb_res["chrf_pp"]
         mode_infos[m]["bleu"] = sb_res["bleu"]
 
-    # Compute COMET-DA (Unbabel/wmt22-comet-da, exact SapienzaNLP max-over-references)
-    try:
-        ensure_comet()
-        comet_scores = compute_comet_all(rows, preds_by_mode)
-        for m in modes:
-            mode_infos[m]["comet_wmt22_da"] = comet_scores[m]
-    except Exception as e:
-        print(f"COMET scoring warning: {e}", flush=True)
-
-    # Agreement / regression analysis vs BF16
-    bf16_preds = preds_by_mode["bf16"]
-    bf16_hits = meta_per_id["bf16"]
+    # Agreement / regression analysis vs BF16 (when BF16 ran)
     diffs = {}
-    for m in ["int8", "nf4"]:
-        exact_same = sum(1 for r in rows if preds_by_mode[m][r["id"]] == bf16_preds[r["id"]])
-        bf16_win_m_lose = []
-        bf16_lose_m_win = []
-        for r in rows:
-            rid = r["id"]
-            if bf16_hits[rid] and not meta_per_id[m][rid]:
-                bf16_win_m_lose.append(
-                    {
-                        "id": rid,
-                        "entity_types": r["entity_types"],
-                        "source": r["source"],
-                        "mentions": list({t["mention"] for t in r["targets"]}),
-                        "bf16": bf16_preds[rid],
-                        m: preds_by_mode[m][rid],
-                    }
-                )
-            elif not bf16_hits[rid] and meta_per_id[m][rid]:
-                bf16_lose_m_win.append(rid)
-        diffs[m] = {
-            "exact_string_agreement_with_bf16": exact_same,
-            "exact_string_agreement_pct": round(100.0 * exact_same / len(rows), 2),
-            "bf16_pass_quant_fail_count": len(bf16_win_m_lose),
-            "bf16_fail_quant_pass_count": len(bf16_lose_m_win),
-            "net_m_eta_delta_items": len(bf16_lose_m_win) - len(bf16_win_m_lose),
-            "sample_regressions": bf16_win_m_lose[:8],
-        }
+    if "bf16" in preds_by_mode:
+        bf16_preds = preds_by_mode["bf16"]
+        bf16_hits = meta_per_id["bf16"]
+        for m in [x for x in modes if x != "bf16"]:
+            exact_same = sum(1 for r in rows if preds_by_mode[m][r["id"]] == bf16_preds[r["id"]])
+            bf16_win_m_lose = []
+            bf16_lose_m_win = []
+            for r in rows:
+                rid = r["id"]
+                if bf16_hits[rid] and not meta_per_id[m][rid]:
+                    bf16_win_m_lose.append(
+                        {
+                            "id": rid,
+                            "entity_types": r["entity_types"],
+                            "source": r["source"],
+                            "mentions": list({t["mention"] for t in r["targets"]}),
+                            "bf16": bf16_preds[rid],
+                            m: preds_by_mode[m][rid],
+                        }
+                    )
+                elif not bf16_hits[rid] and meta_per_id[m][rid]:
+                    bf16_lose_m_win.append(rid)
+            diffs[m] = {
+                "exact_string_agreement_with_bf16": exact_same,
+                "exact_string_agreement_pct": round(100.0 * exact_same / len(rows), 2),
+                "bf16_pass_quant_fail_count": len(bf16_win_m_lose),
+                "bf16_fail_quant_pass_count": len(bf16_lose_m_win),
+                "net_m_eta_delta_items": len(bf16_lose_m_win) - len(bf16_win_m_lose),
+                "sample_regressions": bf16_win_m_lose[:8],
+            }
 
     summary = {
         "model": MODEL_ID,
@@ -434,39 +460,20 @@ def main() -> None:
     }
     out_path = OUT_DIR / "eamt_27b_summary.json"
     out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    upload_eamt_bundle(tok)
 
-    # Upload compact results bundle to private HF dataset for reliable retrieval
-    tok = os.environ.get("HF_TOKEN")
-    if tok:
-        try:
-            import tarfile
-            from huggingface_hub import HfApi
-
-            tar_path = OUT_DIR / "eamt_27b_results.tar.gz"
-            with tarfile.open(tar_path, "w:gz") as tar:
-                for p in OUT_DIR.glob("*.json"):
-                    tar.add(p, arcname=p.name)
-                for p in OUT_DIR.glob("preds_*.jsonl"):
-                    tar.add(p, arcname=p.name)
-            api = HfApi(token=tok)
-            api.create_repo(
-                repo_id="ipekbayrak/bilge-eval-artifacts",
-                repo_type="dataset",
-                private=True,
-                exist_ok=True,
-            )
-            api.upload_file(
-                path_or_fileobj=str(tar_path),
-                path_in_repo="eamt_27b_results.tar.gz",
-                repo_id="ipekbayrak/bilge-eval-artifacts",
-                repo_type="dataset",
-            )
-            print("Uploaded eamt_27b_results.tar.gz to private HF dataset", flush=True)
-        except Exception as e:
-            print(f"Artifact upload warning: {e}", flush=True)
+    # Compute COMET-DA (Unbabel/wmt22-comet-da, exact SapienzaNLP max-over-references)
+    try:
+        ensure_comet()
+        comet_scores = compute_comet_all(rows, preds_by_mode)
+        for m in modes:
+            mode_infos[m]["comet_wmt22_da"] = comet_scores[m]
+        out_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+        upload_eamt_bundle(tok)
+    except Exception as e:
+        print(f"COMET scoring warning: {e}", flush=True)
 
     print("\n=== EAMT 27B SUMMARY ===", flush=True)
-    # Compact print without giant per-entity tables if long, then full path
     compact = {
         "gpu": gpu_name,
         "n_items": len(rows),
@@ -485,7 +492,7 @@ def main() -> None:
         },
         "vs_bf16": {
             m: {k: v for k, v in diffs[m].items() if k != "sample_regressions"}
-            for m in ["int8", "nf4"]
+            for m in diffs
         },
     }
     print(json.dumps(compact, ensure_ascii=False, indent=2), flush=True)

@@ -1,0 +1,343 @@
+{
+  "dataset": "AYueksel/TurkishMMLU",
+  "gpu": "NVIDIA L4",
+  "vram_gb": 22.03,
+  "models": {
+    "BILGEM-AI/Bilge-9B-base": {
+      "model": "BILGEM-AI/Bilge-9B-base",
+      "dtype": "bfloat16",
+      "single_token_choices": true,
+      "0shot": {
+        "overall_correct": 359,
+        "overall_total": 900,
+        "overall_acc_pct": 39.89,
+        "elapsed_s": 94.4,
+        "by_subject": {
+          "Biology": {
+            "correct": 33,
+            "total": 100,
+            "acc_pct": 33.0
+          },
+          "Chemistry": {
+            "correct": 28,
+            "total": 100,
+            "acc_pct": 28.0
+          },
+          "Geography": {
+            "correct": 42,
+            "total": 100,
+            "acc_pct": 42.0
+          },
+          "History": {
+            "correct": 43,
+            "total": 100,
+            "acc_pct": 43.0
+          },
+          "Mathematics": {
+            "correct": 33,
+            "total": 100,
+            "acc_pct": 33.0
+          },
+          "Philosophy": {
+            "correct": 58,
+            "total": 100,
+            "acc_pct": 58.0
+          },
+          "Physics": {
+            "correct": 33,
+            "total": 100,
+            "acc_pct": 33.0
+          },
+          "Religion and Ethics": {
+            "correct": 47,
+            "total": 100,
+            "acc_pct": 47.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 42,
+            "total": 100,
+            "acc_pct": 42.0
+          }
+        }
+      },
+      "5shot": {
+        "overall_correct": 418,
+        "overall_total": 900,
+        "overall_acc_pct": 46.44,
+        "elapsed_s": 371.7,
+        "by_subject": {
+          "Biology": {
+            "correct": 47,
+            "total": 100,
+            "acc_pct": 47.0
+          },
+          "Chemistry": {
+            "correct": 29,
+            "total": 100,
+            "acc_pct": 29.0
+          },
+          "Geography": {
+            "correct": 49,
+            "total": 100,
+            "acc_pct": 49.0
+          },
+          "History": {
+            "correct": 49,
+            "total": 100,
+            "acc_pct": 49.0
+          },
+          "Mathematics": {
+            "correct": 31,
+            "total": 100,
+            "acc_pct": 31.0
+          },
+          "Philosophy": {
+            "correct": 65,
+            "total": 100,
+            "acc_pct": 65.0
+          },
+          "Physics": {
+            "correct": 43,
+            "total": 100,
+            "acc_pct": 43.0
+          },
+          "Religion and Ethics": {
+            "correct": 64,
+            "total": 100,
+            "acc_pct": 64.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 41,
+            "total": 100,
+            "acc_pct": 41.0
+          }
+        }
+      },
+      "total_elapsed_s": 541.3
+    },
+    "Qwen/Qwen3-8B-Base": {
+      "model": "Qwen/Qwen3-8B-Base",
+      "dtype": "bfloat16",
+      "single_token_choices": true,
+      "0shot": {
+        "overall_correct": 539,
+        "overall_total": 900,
+        "overall_acc_pct": 59.89,
+        "elapsed_s": 82.4,
+        "by_subject": {
+          "Biology": {
+            "correct": 61,
+            "total": 100,
+            "acc_pct": 61.0
+          },
+          "Chemistry": {
+            "correct": 52,
+            "total": 100,
+            "acc_pct": 52.0
+          },
+          "Geography": {
+            "correct": 75,
+            "total": 100,
+            "acc_pct": 75.0
+          },
+          "History": {
+            "correct": 68,
+            "total": 100,
+            "acc_pct": 68.0
+          },
+          "Mathematics": {
+            "correct": 26,
+            "total": 100,
+            "acc_pct": 26.0
+          },
+          "Philosophy": {
+            "correct": 86,
+            "total": 100,
+            "acc_pct": 86.0
+          },
+          "Physics": {
+            "correct": 53,
+            "total": 100,
+            "acc_pct": 53.0
+          },
+          "Religion and Ethics": {
+            "correct": 74,
+            "total": 100,
+            "acc_pct": 74.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 44,
+            "total": 100,
+            "acc_pct": 44.0
+          }
+        }
+      },
+      "5shot": {
+        "overall_correct": 594,
+        "overall_total": 900,
+        "overall_acc_pct": 66.0,
+        "elapsed_s": 333.6,
+        "by_subject": {
+          "Biology": {
+            "correct": 68,
+            "total": 100,
+            "acc_pct": 68.0
+          },
+          "Chemistry": {
+            "correct": 58,
+            "total": 100,
+            "acc_pct": 58.0
+          },
+          "Geography": {
+            "correct": 73,
+            "total": 100,
+            "acc_pct": 73.0
+          },
+          "History": {
+            "correct": 72,
+            "total": 100,
+            "acc_pct": 72.0
+          },
+          "Mathematics": {
+            "correct": 46,
+            "total": 100,
+            "acc_pct": 46.0
+          },
+          "Philosophy": {
+            "correct": 87,
+            "total": 100,
+            "acc_pct": 87.0
+          },
+          "Physics": {
+            "correct": 64,
+            "total": 100,
+            "acc_pct": 64.0
+          },
+          "Religion and Ethics": {
+            "correct": 77,
+            "total": 100,
+            "acc_pct": 77.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 49,
+            "total": 100,
+            "acc_pct": 49.0
+          }
+        }
+      },
+      "total_elapsed_s": 479.9
+    },
+    "zai-org/glm-4-9b-hf": {
+      "model": "zai-org/glm-4-9b-hf",
+      "dtype": "bfloat16",
+      "single_token_choices": true,
+      "0shot": {
+        "overall_correct": 490,
+        "overall_total": 900,
+        "overall_acc_pct": 54.44,
+        "elapsed_s": 131.4,
+        "by_subject": {
+          "Biology": {
+            "correct": 49,
+            "total": 100,
+            "acc_pct": 49.0
+          },
+          "Chemistry": {
+            "correct": 49,
+            "total": 100,
+            "acc_pct": 49.0
+          },
+          "Geography": {
+            "correct": 57,
+            "total": 100,
+            "acc_pct": 57.0
+          },
+          "History": {
+            "correct": 66,
+            "total": 100,
+            "acc_pct": 66.0
+          },
+          "Mathematics": {
+            "correct": 32,
+            "total": 100,
+            "acc_pct": 32.0
+          },
+          "Philosophy": {
+            "correct": 75,
+            "total": 100,
+            "acc_pct": 75.0
+          },
+          "Physics": {
+            "correct": 42,
+            "total": 100,
+            "acc_pct": 42.0
+          },
+          "Religion and Ethics": {
+            "correct": 76,
+            "total": 100,
+            "acc_pct": 76.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 44,
+            "total": 100,
+            "acc_pct": 44.0
+          }
+        }
+      },
+      "5shot": {
+        "overall_correct": 518,
+        "overall_total": 900,
+        "overall_acc_pct": 57.56,
+        "elapsed_s": 521.5,
+        "by_subject": {
+          "Biology": {
+            "correct": 52,
+            "total": 100,
+            "acc_pct": 52.0
+          },
+          "Chemistry": {
+            "correct": 47,
+            "total": 100,
+            "acc_pct": 47.0
+          },
+          "Geography": {
+            "correct": 69,
+            "total": 100,
+            "acc_pct": 69.0
+          },
+          "History": {
+            "correct": 63,
+            "total": 100,
+            "acc_pct": 63.0
+          },
+          "Mathematics": {
+            "correct": 38,
+            "total": 100,
+            "acc_pct": 38.0
+          },
+          "Philosophy": {
+            "correct": 78,
+            "total": 100,
+            "acc_pct": 78.0
+          },
+          "Physics": {
+            "correct": 52,
+            "total": 100,
+            "acc_pct": 52.0
+          },
+          "Religion and Ethics": {
+            "correct": 76,
+            "total": 100,
+            "acc_pct": 76.0
+          },
+          "Turkish Language and Literature": {
+            "correct": 43,
+            "total": 100,
+            "acc_pct": 43.0
+          }
+        }
+      },
+      "total_elapsed_s": 726.1
+    }
+  }
+}

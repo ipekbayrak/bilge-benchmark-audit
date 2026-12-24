@@ -1,0 +1,247 @@
+{
+  "model": "BILGEM-AI/Bilge-embedding-1B",
+  "revision": "6bbb99d95649c27e6787f6fb1e54c2d059a3c41c",
+  "gpu": "NVIDIA L4 (22.03 GB VRAM)",
+  "dtype": "bfloat16",
+  "total_tasks": 23,
+  "mean_task_pct": 73.11,
+  "mean_task_type_pct": 73.59,
+  "by_task_type_pct": {
+    "BitextMining": 93.54,
+    "Classification": 68.41,
+    "Clustering": 54.66,
+    "PairClassification": 83.19,
+    "Retrieval": 66.96,
+    "STS": 74.81
+  },
+  "mmteb_v2_2_turkish_10": {
+    "n_tasks": 10,
+    "mean_task_pct": 82.53,
+    "mean_task_type_pct": 78.32,
+    "by_task_type_pct": {
+      "BitextMining": 93.54,
+      "Classification": 70.93,
+      "Clustering": 55.6,
+      "PairClassification": 82.53,
+      "Retrieval": 92.48,
+      "STS": 74.81
+    }
+  },
+  "tasks": [
+    {
+      "task": "BibleNLPBitextMining",
+      "type": "BitextMining",
+      "main_score_pct": 78.47,
+      "subset_scores_pct": {
+        "train:eng_Latn-tur_Latn": 79.75,
+        "train:tur_Latn-eng_Latn": 77.18
+      },
+      "elapsed_s": 8.0
+    },
+    {
+      "task": "FloresBitextMining",
+      "type": "BitextMining",
+      "main_score_pct": 100.0,
+      "subset_scores_pct": {
+        "devtest:tur_Latn-eng_Latn": 100.0,
+        "devtest:eng_Latn-tur_Latn": 100.0
+      },
+      "elapsed_s": 20.6
+    },
+    {
+      "task": "NTREXBitextMining",
+      "type": "BitextMining",
+      "main_score_pct": 98.33,
+      "subset_scores_pct": {
+        "test:eng_Latn-tur_Latn": 98.21,
+        "test:tur_Latn-eng_Latn": 98.44
+      },
+      "elapsed_s": 16.2
+    },
+    {
+      "task": "Tatoeba",
+      "type": "BitextMining",
+      "main_score_pct": 97.35,
+      "subset_scores_pct": {
+        "test:tur-eng": 97.35
+      },
+      "elapsed_s": 20.7
+    },
+    {
+      "task": "MassiveIntentClassification",
+      "type": "Classification",
+      "main_score_pct": 70.93,
+      "subset_scores_pct": {
+        "validation:tr": 71.08,
+        "test:tr": 70.79
+      },
+      "elapsed_s": 71.9
+    },
+    {
+      "task": "MassiveScenarioClassification",
+      "type": "Classification",
+      "main_score_pct": 74.57,
+      "subset_scores_pct": {
+        "validation:tr": 74.48,
+        "test:tr": 74.65
+      },
+      "elapsed_s": 57.7
+    },
+    {
+      "task": "MultilingualSentimentClassification",
+      "type": "Classification",
+      "main_score_pct": 83.36,
+      "subset_scores_pct": {
+        "test:tur": 83.36
+      },
+      "elapsed_s": 20.0
+    },
+    {
+      "task": "SIB200Classification.v3",
+      "type": "Classification",
+      "main_score_pct": 55.59,
+      "subset_scores_pct": {
+        "test:tur_Latn": 55.59
+      },
+      "elapsed_s": 16.8
+    },
+    {
+      "task": "TurkishConstitutionalCourtViolation",
+      "type": "Classification",
+      "main_score_pct": 48.95,
+      "subset_scores_pct": {
+        "test:default": 48.95
+      },
+      "elapsed_s": 36.0
+    },
+    {
+      "task": "TurkishMovieSentimentClassification.v2",
+      "type": "Classification",
+      "main_score_pct": 85.68,
+      "subset_scores_pct": {
+        "test:default": 85.68
+      },
+      "elapsed_s": 14.1
+    },
+    {
+      "task": "TurkishOffensiveLanguageClassification",
+      "type": "Classification",
+      "main_score_pct": 57.6,
+      "subset_scores_pct": {
+        "test:default": 57.6
+      },
+      "elapsed_s": 13.9
+    },
+    {
+      "task": "TurkishProductSentimentClassification.v2",
+      "type": "Classification",
+      "main_score_pct": 70.6,
+      "subset_scores_pct": {
+        "test:default": 70.6
+      },
+      "elapsed_s": 12.0
+    },
+    {
+      "task": "SIB200ClusteringS2S",
+      "type": "Clustering",
+      "main_score_pct": 55.6,
+      "subset_scores_pct": {
+        "test:tur_Latn": 55.6
+      },
+      "elapsed_s": 13.8
+    },
+    {
+      "task": "SIB200ClusteringS2S.v2",
+      "type": "Clustering",
+      "main_score_pct": 53.73,
+      "subset_scores_pct": {
+        "test:tur_Latn": 53.73
+      },
+      "elapsed_s": 8.3
+    },
+    {
+      "task": "XNLI",
+      "type": "PairClassification",
+      "main_score_pct": 82.53,
+      "subset_scores_pct": {
+        "test:tr": 81.91,
+        "validation:tr": 83.15
+      },
+      "elapsed_s": 27.5
+    },
+    {
+      "task": "XNLIV2",
+      "type": "PairClassification",
+      "main_score_pct": 83.85,
+      "subset_scores_pct": {
+        "test:turkish": 83.85
+      },
+      "elapsed_s": 9.7
+    },
+    {
+      "task": "BelebeleRetrieval",
+      "type": "Retrieval",
+      "main_score_pct": 92.48,
+      "subset_scores_pct": {
+        "test:tur_Latn-tur_Latn": 93.47,
+        "test:tur_Latn-eng_Latn": 92.5,
+        "test:eng_Latn-tur_Latn": 91.48
+      },
+      "elapsed_s": 24.1
+    },
+    {
+      "task": "MKQARetrieval",
+      "type": "Retrieval",
+      "main_score_pct": 12.14,
+      "subset_scores_pct": {
+        "train:tr": 12.14
+      },
+      "elapsed_s": 41.6
+    },
+    {
+      "task": "TurHistQuadRetrieval",
+      "type": "Retrieval",
+      "main_score_pct": 50.07,
+      "subset_scores_pct": {
+        "test:default": 50.07
+      },
+      "elapsed_s": 30.9
+    },
+    {
+      "task": "TurkishRAGEvalRetrieval",
+      "type": "Retrieval",
+      "main_score_pct": 85.35,
+      "subset_scores_pct": {
+        "test:passages": 85.35
+      },
+      "elapsed_s": 30.5
+    },
+    {
+      "task": "XQuADRetrieval",
+      "type": "Retrieval",
+      "main_score_pct": 94.74,
+      "subset_scores_pct": {
+        "validation:tr": 94.74
+      },
+      "elapsed_s": 21.3
+    },
+    {
+      "task": "STS17",
+      "type": "STS",
+      "main_score_pct": 81.22,
+      "subset_scores_pct": {
+        "test:en-tr": 81.22
+      },
+      "elapsed_s": 20.4
+    },
+    {
+      "task": "STS22.v2",
+      "type": "STS",
+      "main_score_pct": 68.4,
+      "subset_scores_pct": {
+        "test:tr": 68.4
+      },
+      "elapsed_s": 39.4
+    }
+  ]
+}
