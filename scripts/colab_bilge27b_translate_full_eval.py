@@ -341,7 +341,7 @@ def translate_chat_model(model, tokenizer, kind: str, texts: list[str], tgt_lang
         chunk_idx = order[pos : pos + bs]
         chunk_prompts = [prompts[i] for i in chunk_idx]
         try:
-            enc = tokenizer(chunk_prompts, padding=True, truncation=True, max_length=2048, return_tensors="pt").to(model.device)
+            enc = tokenizer(chunk_prompts, padding=True, truncation=True, max_length=2048, add_special_tokens=False, return_tensors="pt").to(model.device)
             in_len = enc["input_ids"].shape[1]
             with torch.inference_mode():
                 gen = model.generate(
@@ -452,8 +452,13 @@ def main() -> None:
                 dtype_label = "bfloat16"
                 model = AutoModelForSeq2SeqLM.from_pretrained(mid, dtype=torch.bfloat16, device_map="auto")
             elif spec["is_27b"] and not full_bf16_27b:
-                dtype_label = "8bit_llm_int8"
-                qcfg = BitsAndBytesConfig(load_in_8bit=True)
+                dtype_label = "4bit_nf4_dq"
+                qcfg = BitsAndBytesConfig(
+                    load_in_4bit=True,
+                    bnb_4bit_quant_type="nf4",
+                    bnb_4bit_use_double_quant=True,
+                    bnb_4bit_compute_dtype=torch.bfloat16,
+                )
                 model = AutoModelForCausalLM.from_pretrained(mid, quantization_config=qcfg, device_map="auto")
             else:
                 dtype_label = "bfloat16"
@@ -468,17 +473,20 @@ def main() -> None:
             loaded_vram = round(torch.cuda.memory_allocated() / (1024**3), 2)
             print(f"  Loaded {mid} ({dtype_label}, {loaded_vram} GB)", flush=True)
 
-            preds_all = {}
-            splits_res = {}
+            preds_all = json.loads(pred_file.read_text(encoding="utf-8")) if pred_file.exists() else {}
+            splits_res = dict(out["models"].get(mid, {}).get("splits", {}))
             if spec["kind"] == "nllb":
                 base_bs = 64
             elif spec["is_27b"]:
-                base_bs = 32 if full_bf16_27b else 24
+                base_bs = 48 if not full_bf16_27b else 32
             else:
-                base_bs = 32
+                base_bs = 48
 
             for bname, bdata in benches.items():
-                bs = max(4, base_bs // 4) if "longpara" in bname else base_bs
+                if bname in splits_res and bname in preds_all:
+                    print(f"  [Skip split] {bname}", flush=True)
+                    continue
+                bs = max(8, base_bs // 3) if "longpara" in bname else base_bs
                 if spec["kind"] == "nllb":
                     hyps, dt = translate_nllb(model, tokenizer, bdata["src"], bdata["src_lang"], bdata["tgt_lang"], bdata["max_new_tokens"], bs)
                 else:
@@ -503,6 +511,19 @@ def main() -> None:
                     f"over={sp_res['overgen_or_chatter_pct']}% | {sp_res['sent_per_sec']} s/s",
                     flush=True,
                 )
+                # Checkpoint after every split so live progress is always visible and resumable
+                pred_file.write_text(json.dumps(preds_all, ensure_ascii=False), encoding="utf-8")
+                out["models"][mid] = {
+                    "model": mid,
+                    "slug": slug,
+                    "dtype": dtype_label,
+                    "loaded_vram_gb": loaded_vram,
+                    "peak_vram_gb": round(torch.cuda.max_memory_allocated() / (1024**3), 2),
+                    "gen_status": "in_progress",
+                    "splits": splits_res,
+                }
+                OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+                upload_json(OUT_JSON, "bilge27b_translate_full_eval.json", tok)
 
             peak_vram = round(torch.cuda.max_memory_allocated() / (1024**3), 2)
             pred_file.write_text(json.dumps(preds_all, ensure_ascii=False), encoding="utf-8")

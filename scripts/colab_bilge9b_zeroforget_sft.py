@@ -433,7 +433,7 @@ def eval_ifeval_tr(model, tokenizer, ifeval_rows: list[dict], batch_size: int = 
         cidx = order[pos : pos + bs]
         cp = [prompts[i] for i in cidx]
         try:
-            enc = tokenizer(cp, padding=True, truncation=True, max_length=2048, return_tensors="pt").to(model.device)
+            enc = tokenizer(cp, padding=True, truncation=True, max_length=2048, add_special_tokens=False, return_tensors="pt").to(model.device)
             in_len = enc["input_ids"].shape[1]
             with torch.inference_mode():
                 gen = model.generate(
