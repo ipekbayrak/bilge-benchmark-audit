@@ -181,14 +181,17 @@ Full pixel SHA-256 scan of all 3,074 triplets (9,222 RGB images, 8,475 unique im
 - `embeddings-benchmark/results` PR #965: https://github.com/embeddings-benchmark/results/pull/965
 - `tubitak-bilgem-yte/TURPAT-Logo-3K-Eval` PR #1: https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1
 - `ggml-org/llama.cpp` PR #35824 (`Bilge-embedding-1B` GGUF support): https://github.com/ggml-org/llama.cpp/pull/35824
-- `BILGEM-AI/Bilge-embedding-1B` Discussion #10: https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/10
-- `BILGEM-AI/Bilge-gemma3-27b-translate` Discussion #5 comment: https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/5
+- `BILGEM-AI/Bilge-embedding-1B` Discussion #8 (`vLLM` `/v2/embed` note): https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/8
+- `BILGEM-AI/Bilge-embedding-1B` Discussion #10 (MTEB + llama.cpp): https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/10
+- `BILGEM-AI/Bilge-embedding-1B` Discussion #11 (Enterprise RAG compression & 512–16K long-context retrieval): https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/11
+- `BILGEM-AI/Bilge-gemma3-27b-translate` Discussion #5 comment (EA-MT quantization): https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/5
+- `BILGEM-AI/Bilge-gemma3-27b-translate` Discussion #6 (Bidirectional EN↔TR & long-paragraph audit): https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/6
 - `BILGEM-AI/Bilge-9B-base` PR #9 comment: https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/9
 - `BILGEM-AI/Bilge-9B-base` Discussion #25 (lm-eval + 3-model BF16 + tokenizer): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/25
 - `BILGEM-AI/Bilge-9B-base` Discussion #27 (2K–38K NIAH): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27
 - `BILGEM-AI/Bilge-9B-base` Discussion #29 (Quantization): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/29
 - `BILGEM-AI/Bilge-9B-base` Discussion #30 (TurkishMMLU + Knowledge vs. Format ablation): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30
-- `BILGEM-AI/Bilge-9B-base` Discussion #31 (5 community fine-tunes BF16 comparison): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31
+- `BILGEM-AI/Bilge-9B-base` Discussion #31 (7 community fine-tunes + IFEval_tr + 4-recipe Zero-Forgetting SFT): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
 - `BILGEM-AI/PIQA-TR` PR #2: https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2
 - `BILGEM-AI/Hellaswag-TR` Discussion #6: https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6

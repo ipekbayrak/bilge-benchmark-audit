@@ -18,5 +18,9 @@
   "turpat_eval_pr": "https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1",
   "llama_cpp_bilge_embed_pr": "https://github.com/ggml-org/llama.cpp/pull/35824",
   "bilge9b_knowledge_vs_format_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30",
-  "bilge9b_community_finetunes_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31"
+  "bilge9b_community_finetunes_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31",
+  "bilge_embedding_vllm_d8_comment": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/8",
+  "bilge_embedding_enterprise_rag_discussion": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/11",
+  "bilge27b_translate_bidirectional_discussion": "https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/6",
+  "bilge9b_zeroforget_d31_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31"
 }
