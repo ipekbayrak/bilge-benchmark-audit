@@ -1,0 +1,4320 @@
+{
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "vram_gb": 79.25,
+  "dtype": "bfloat16",
+  "part1_compression": {
+    "BILGEM-AI/Bilge-embedding-1B": {
+      "model": "BILGEM-AI/Bilge-embedding-1B",
+      "dim": 2048,
+      "max_ctx": 16384,
+      "loaded_vram_gb": 2.36,
+      "datasets": {
+        "TurkishRAGEval_Passages": {
+          "n_queries": 58,
+          "n_docs": 2103,
+          "docs_per_sec": 494.3,
+          "encode_sec": 5.72,
+          "peak_vram_gb": 2.92,
+          "tiers": {
+            "fp32_2048d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.44,
+              "mrr_at_10": 77.11,
+              "recall_at_10": 98.28,
+              "recall_at_1": 62.07,
+              "dim": 2048,
+              "bytes_per_vec": 8192,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2048d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.44,
+              "mrr_at_10": 77.11,
+              "recall_at_10": 98.28,
+              "recall_at_1": 62.07,
+              "dim": 2048,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2048d": {
+              "n_queries": 58,
+              "ndcg_at_10": 85.36,
+              "mrr_at_10": 81.11,
+              "recall_at_10": 98.28,
+              "recall_at_1": 70.69,
+              "dim": 2048,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2048d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.44,
+              "mrr_at_10": 77.11,
+              "recall_at_10": 98.28,
+              "recall_at_1": 62.07,
+              "dim": 2048,
+              "bytes_per_vec_ram_index": 256,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.19,
+              "mrr_at_10": 77.4,
+              "recall_at_10": 96.55,
+              "recall_at_1": 65.52,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.19,
+              "mrr_at_10": 77.4,
+              "recall_at_10": 96.55,
+              "recall_at_1": 65.52,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 78.96,
+              "mrr_at_10": 74.21,
+              "recall_at_10": 93.1,
+              "recall_at_1": 60.34,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.19,
+              "mrr_at_10": 77.4,
+              "recall_at_10": 96.55,
+              "recall_at_1": 65.52,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 81.82,
+              "mrr_at_10": 77.56,
+              "recall_at_10": 94.83,
+              "recall_at_1": 67.24,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 82.05,
+              "mrr_at_10": 77.85,
+              "recall_at_10": 94.83,
+              "recall_at_1": 67.24,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 70.61,
+              "mrr_at_10": 63.87,
+              "recall_at_10": 91.38,
+              "recall_at_1": 48.28,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 80.96,
+              "mrr_at_10": 76.99,
+              "recall_at_10": 93.1,
+              "recall_at_1": 67.24,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 77.19,
+              "mrr_at_10": 72.7,
+              "recall_at_10": 91.38,
+              "recall_at_1": 63.79,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 77.19,
+              "mrr_at_10": 72.7,
+              "recall_at_10": 91.38,
+              "recall_at_1": 63.79,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 58,
+              "ndcg_at_10": 69.21,
+              "mrr_at_10": 64.89,
+              "recall_at_10": 82.76,
+              "recall_at_1": 55.17,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "TurHistQuadRetrieval": {
+          "n_queries": 1024,
+          "n_docs": 1213,
+          "docs_per_sec": 516.4,
+          "encode_sec": 3.14,
+          "peak_vram_gb": 6.5,
+          "tiers": {
+            "fp32_2048d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.1,
+              "mrr_at_10": 62.75,
+              "recall_at_10": 58.5,
+              "recall_at_1": 51.17,
+              "dim": 2048,
+              "bytes_per_vec": 8192,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2048d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.07,
+              "mrr_at_10": 62.68,
+              "recall_at_10": 58.5,
+              "recall_at_1": 51.07,
+              "dim": 2048,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2048d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.26,
+              "mrr_at_10": 63.34,
+              "recall_at_10": 58.64,
+              "recall_at_1": 50.98,
+              "dim": 2048,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2048d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.2,
+              "mrr_at_10": 62.89,
+              "recall_at_10": 58.59,
+              "recall_at_1": 51.46,
+              "dim": 2048,
+              "bytes_per_vec_ram_index": 256,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.57,
+              "mrr_at_10": 64.25,
+              "recall_at_10": 57.81,
+              "recall_at_1": 52.83,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.53,
+              "mrr_at_10": 64.19,
+              "recall_at_10": 57.76,
+              "recall_at_1": 52.73,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.93,
+              "mrr_at_10": 60.96,
+              "recall_at_10": 55.37,
+              "recall_at_1": 48.93,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.62,
+              "mrr_at_10": 64.35,
+              "recall_at_10": 57.81,
+              "recall_at_1": 53.03,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 49.18,
+              "mrr_at_10": 62.67,
+              "recall_at_10": 56.3,
+              "recall_at_1": 51.07,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 49.11,
+              "mrr_at_10": 62.54,
+              "recall_at_10": 56.25,
+              "recall_at_1": 50.88,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.0,
+              "mrr_at_10": 56.46,
+              "recall_at_10": 50.73,
+              "recall_at_1": 44.92,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 49.33,
+              "mrr_at_10": 62.78,
+              "recall_at_10": 56.59,
+              "recall_at_1": 51.17,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 46.88,
+              "mrr_at_10": 59.67,
+              "recall_at_10": 54.39,
+              "recall_at_1": 47.95,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 46.88,
+              "mrr_at_10": 59.66,
+              "recall_at_10": 54.39,
+              "recall_at_1": 47.85,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 42.66,
+              "mrr_at_10": 55.36,
+              "recall_at_10": 49.12,
+              "recall_at_1": 45.12,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "BelebeleRetrieval_TR": {
+          "n_queries": 900,
+          "n_docs": 488,
+          "docs_per_sec": 544.1,
+          "encode_sec": 1.61,
+          "peak_vram_gb": 2.9,
+          "tiers": {
+            "fp32_2048d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.35,
+              "mrr_at_10": 91.91,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.56,
+              "dim": 2048,
+              "bytes_per_vec": 8192,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2048d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.35,
+              "mrr_at_10": 91.92,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.56,
+              "dim": 2048,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2048d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.15,
+              "mrr_at_10": 91.79,
+              "recall_at_10": 97.33,
+              "recall_at_1": 88.44,
+              "dim": 2048,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2048d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.35,
+              "mrr_at_10": 91.91,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.56,
+              "dim": 2048,
+              "bytes_per_vec_ram_index": 256,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.45,
+              "mrr_at_10": 92.05,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.89,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.45,
+              "mrr_at_10": 92.05,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.89,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.43,
+              "mrr_at_10": 89.58,
+              "recall_at_10": 97.22,
+              "recall_at_1": 85.67,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.45,
+              "mrr_at_10": 92.05,
+              "recall_at_10": 97.78,
+              "recall_at_1": 88.89,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.28,
+              "mrr_at_10": 90.92,
+              "recall_at_10": 96.44,
+              "recall_at_1": 87.56,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.28,
+              "mrr_at_10": 90.92,
+              "recall_at_10": 96.44,
+              "recall_at_1": 87.56,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 85.77,
+              "mrr_at_10": 83.27,
+              "recall_at_10": 93.56,
+              "recall_at_1": 77.89,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.36,
+              "mrr_at_10": 90.96,
+              "recall_at_10": 96.67,
+              "recall_at_1": 87.67,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 89.82,
+              "mrr_at_10": 87.84,
+              "recall_at_10": 95.89,
+              "recall_at_1": 83.11,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 89.86,
+              "mrr_at_10": 87.89,
+              "recall_at_10": 95.89,
+              "recall_at_1": 83.22,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 900,
+              "ndcg_at_10": 81.91,
+              "mrr_at_10": 78.8,
+              "recall_at_10": 91.67,
+              "recall_at_1": 72.22,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "XQuADRetrieval_TR": {
+          "n_queries": 1184,
+          "n_docs": 240,
+          "docs_per_sec": 303.7,
+          "encode_sec": 1.66,
+          "peak_vram_gb": 3.45,
+          "tiers": {
+            "fp32_2048d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.84,
+              "mrr_at_10": 93.4,
+              "recall_at_10": 99.16,
+              "recall_at_1": 89.61,
+              "dim": 2048,
+              "bytes_per_vec": 8192,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2048d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.84,
+              "mrr_at_10": 93.4,
+              "recall_at_10": 99.16,
+              "recall_at_1": 89.61,
+              "dim": 2048,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2048d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.6,
+              "mrr_at_10": 91.87,
+              "recall_at_10": 98.82,
+              "recall_at_1": 87.25,
+              "dim": 2048,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2048d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.84,
+              "mrr_at_10": 93.4,
+              "recall_at_10": 99.16,
+              "recall_at_1": 89.61,
+              "dim": 2048,
+              "bytes_per_vec_ram_index": 256,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.59,
+              "mrr_at_10": 93.14,
+              "recall_at_10": 98.9,
+              "recall_at_1": 89.1,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.59,
+              "mrr_at_10": 93.14,
+              "recall_at_10": 98.9,
+              "recall_at_1": 89.1,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 91.65,
+              "mrr_at_10": 89.47,
+              "recall_at_10": 98.23,
+              "recall_at_1": 83.95,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.62,
+              "mrr_at_10": 93.15,
+              "recall_at_10": 98.99,
+              "recall_at_1": 89.1,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.6,
+              "mrr_at_10": 91.94,
+              "recall_at_10": 98.56,
+              "recall_at_1": 87.42,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.6,
+              "mrr_at_10": 91.94,
+              "recall_at_10": 98.56,
+              "recall_at_1": 87.42,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 88.28,
+              "mrr_at_10": 85.54,
+              "recall_at_10": 96.62,
+              "recall_at_1": 78.8,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.57,
+              "mrr_at_10": 91.91,
+              "recall_at_10": 98.56,
+              "recall_at_1": 87.42,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 91.56,
+              "mrr_at_10": 89.56,
+              "recall_at_10": 97.64,
+              "recall_at_1": 84.46,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 91.59,
+              "mrr_at_10": 89.55,
+              "recall_at_10": 97.8,
+              "recall_at_1": 84.38,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 84.15,
+              "mrr_at_10": 80.94,
+              "recall_at_10": 94.0,
+              "recall_at_1": 73.23,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        }
+      },
+      "macro_mean_4datasets": {
+        "fp32_2048d": {
+          "ndcg_at_10": 80.18,
+          "mrr_at_10": 81.29,
+          "recall_at_10": 88.43,
+          "recall_at_1": 72.85,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_2048d": {
+          "ndcg_at_10": 80.17,
+          "mrr_at_10": 81.28,
+          "recall_at_10": 88.43,
+          "recall_at_1": 72.83,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_2048d": {
+          "ndcg_at_10": 80.59,
+          "mrr_at_10": 82.03,
+          "recall_at_10": 88.27,
+          "recall_at_1": 74.34,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_2048d": {
+          "ndcg_at_10": 80.21,
+          "mrr_at_10": 81.33,
+          "recall_at_10": 88.45,
+          "recall_at_1": 72.92,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_1024d": {
+          "ndcg_at_10": 80.2,
+          "mrr_at_10": 81.71,
+          "recall_at_10": 87.76,
+          "recall_at_1": 74.09,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_1024d": {
+          "ndcg_at_10": 80.19,
+          "mrr_at_10": 81.69,
+          "recall_at_10": 87.75,
+          "recall_at_1": 74.06,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_1024d": {
+          "ndcg_at_10": 77.49,
+          "mrr_at_10": 78.56,
+          "recall_at_10": 85.98,
+          "recall_at_1": 69.72,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_1024d": {
+          "ndcg_at_10": 80.22,
+          "mrr_at_10": 81.74,
+          "recall_at_10": 87.78,
+          "recall_at_1": 74.13,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_512d": {
+          "ndcg_at_10": 79.22,
+          "mrr_at_10": 80.77,
+          "recall_at_10": 86.53,
+          "recall_at_1": 73.32,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_512d": {
+          "ndcg_at_10": 79.26,
+          "mrr_at_10": 80.81,
+          "recall_at_10": 86.52,
+          "recall_at_1": 73.28,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_512d": {
+          "ndcg_at_10": 72.16,
+          "mrr_at_10": 72.28,
+          "recall_at_10": 83.07,
+          "recall_at_1": 62.47,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_512d": {
+          "ndcg_at_10": 79.05,
+          "mrr_at_10": 80.66,
+          "recall_at_10": 86.23,
+          "recall_at_1": 73.38,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_256d": {
+          "ndcg_at_10": 76.36,
+          "mrr_at_10": 77.44,
+          "recall_at_10": 84.82,
+          "recall_at_1": 69.83,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_256d": {
+          "ndcg_at_10": 76.38,
+          "mrr_at_10": 77.45,
+          "recall_at_10": 84.86,
+          "recall_at_1": 69.81,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_128d": {
+          "ndcg_at_10": 69.48,
+          "mrr_at_10": 70.0,
+          "recall_at_10": 79.39,
+          "recall_at_1": 61.44,
+          "gb_per_1m_vecs": 0.0
+        }
+      },
+      "status": "ok"
+    },
+    "BAAI/bge-m3": {
+      "model": "BAAI/bge-m3",
+      "dim": 1024,
+      "max_ctx": 8192,
+      "loaded_vram_gb": 1.07,
+      "datasets": {
+        "TurkishRAGEval_Passages": {
+          "n_queries": 58,
+          "n_docs": 2103,
+          "docs_per_sec": 997.0,
+          "encode_sec": 2.28,
+          "peak_vram_gb": 1.31,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 76.82,
+              "mrr_at_10": 72.61,
+              "recall_at_10": 89.66,
+              "recall_at_1": 62.07,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 76.82,
+              "mrr_at_10": 72.61,
+              "recall_at_10": 89.66,
+              "recall_at_1": 62.07,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 71.58,
+              "mrr_at_10": 65.84,
+              "recall_at_10": 89.66,
+              "recall_at_1": 53.45,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 76.82,
+              "mrr_at_10": 72.61,
+              "recall_at_10": 89.66,
+              "recall_at_1": 62.07,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 69.99,
+              "mrr_at_10": 64.74,
+              "recall_at_10": 86.21,
+              "recall_at_1": 53.45,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 70.07,
+              "mrr_at_10": 64.83,
+              "recall_at_10": 86.21,
+              "recall_at_1": 53.45,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 57.79,
+              "mrr_at_10": 50.37,
+              "recall_at_10": 81.03,
+              "recall_at_1": 34.48,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 70.56,
+              "mrr_at_10": 64.98,
+              "recall_at_10": 87.93,
+              "recall_at_1": 53.45,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 67.33,
+              "mrr_at_10": 61.28,
+              "recall_at_10": 86.21,
+              "recall_at_1": 48.28,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 67.33,
+              "mrr_at_10": 61.28,
+              "recall_at_10": 86.21,
+              "recall_at_1": 48.28,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 58,
+              "ndcg_at_10": 60.84,
+              "mrr_at_10": 55.52,
+              "recall_at_10": 77.59,
+              "recall_at_1": 44.83,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "TurHistQuadRetrieval": {
+          "n_queries": 1024,
+          "n_docs": 1213,
+          "docs_per_sec": 925.7,
+          "encode_sec": 2.02,
+          "peak_vram_gb": 2.57,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.99,
+              "mrr_at_10": 64.17,
+              "recall_at_10": 54.39,
+              "recall_at_1": 49.51,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.98,
+              "mrr_at_10": 64.19,
+              "recall_at_10": 54.35,
+              "recall_at_1": 49.51,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.97,
+              "mrr_at_10": 60.13,
+              "recall_at_10": 51.56,
+              "recall_at_1": 45.31,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 48.05,
+              "mrr_at_10": 64.27,
+              "recall_at_10": 54.44,
+              "recall_at_1": 49.71,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.57,
+              "mrr_at_10": 64.61,
+              "recall_at_10": 52.93,
+              "recall_at_1": 50.39,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.56,
+              "mrr_at_10": 64.63,
+              "recall_at_10": 52.93,
+              "recall_at_1": 50.39,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 43.32,
+              "mrr_at_10": 59.25,
+              "recall_at_10": 48.73,
+              "recall_at_1": 46.19,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.37,
+              "mrr_at_10": 64.64,
+              "recall_at_10": 52.34,
+              "recall_at_1": 50.68,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 45.81,
+              "mrr_at_10": 62.13,
+              "recall_at_10": 51.03,
+              "recall_at_1": 48.83,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 45.83,
+              "mrr_at_10": 62.18,
+              "recall_at_10": 51.03,
+              "recall_at_1": 48.93,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.57,
+              "mrr_at_10": 56.26,
+              "recall_at_10": 46.58,
+              "recall_at_1": 43.16,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "BelebeleRetrieval_TR": {
+          "n_queries": 900,
+          "n_docs": 488,
+          "docs_per_sec": 993.1,
+          "encode_sec": 1.12,
+          "peak_vram_gb": 1.3,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.35,
+              "mrr_at_10": 91.82,
+              "recall_at_10": 98.0,
+              "recall_at_1": 88.11,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.31,
+              "mrr_at_10": 91.77,
+              "recall_at_10": 98.0,
+              "recall_at_1": 88.0,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 90.68,
+              "mrr_at_10": 88.9,
+              "recall_at_10": 96.11,
+              "recall_at_1": 84.67,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.39,
+              "mrr_at_10": 91.84,
+              "recall_at_10": 98.11,
+              "recall_at_1": 88.11,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.31,
+              "mrr_at_10": 89.54,
+              "recall_at_10": 96.78,
+              "recall_at_1": 85.67,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.26,
+              "mrr_at_10": 89.48,
+              "recall_at_10": 96.78,
+              "recall_at_1": 85.56,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 83.8,
+              "mrr_at_10": 80.78,
+              "recall_at_10": 93.33,
+              "recall_at_1": 74.44,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.22,
+              "mrr_at_10": 89.46,
+              "recall_at_10": 96.67,
+              "recall_at_1": 85.56,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 87.54,
+              "mrr_at_10": 85.31,
+              "recall_at_10": 94.44,
+              "recall_at_1": 80.22,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 87.52,
+              "mrr_at_10": 85.29,
+              "recall_at_10": 94.44,
+              "recall_at_1": 80.22,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 900,
+              "ndcg_at_10": 77.06,
+              "mrr_at_10": 73.77,
+              "recall_at_10": 87.44,
+              "recall_at_1": 67.22,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "XQuADRetrieval_TR": {
+          "n_queries": 1184,
+          "n_docs": 240,
+          "docs_per_sec": 608.1,
+          "encode_sec": 1.18,
+          "peak_vram_gb": 1.56,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 96.07,
+              "mrr_at_10": 94.95,
+              "recall_at_10": 99.41,
+              "recall_at_1": 91.72,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 96.07,
+              "mrr_at_10": 94.95,
+              "recall_at_10": 99.41,
+              "recall_at_1": 91.72,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.15,
+              "mrr_at_10": 92.51,
+              "recall_at_10": 99.07,
+              "recall_at_1": 88.01,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.99,
+              "mrr_at_10": 94.9,
+              "recall_at_10": 99.24,
+              "recall_at_1": 91.72,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.21,
+              "mrr_at_10": 93.9,
+              "recall_at_10": 99.16,
+              "recall_at_1": 90.54,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.18,
+              "mrr_at_10": 93.86,
+              "recall_at_10": 99.16,
+              "recall_at_1": 90.46,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 89.7,
+              "mrr_at_10": 87.1,
+              "recall_at_10": 97.55,
+              "recall_at_1": 80.32,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.19,
+              "mrr_at_10": 93.9,
+              "recall_at_10": 99.07,
+              "recall_at_1": 90.54,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.75,
+              "mrr_at_10": 90.97,
+              "recall_at_10": 98.14,
+              "recall_at_1": 86.4,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.72,
+              "mrr_at_10": 90.93,
+              "recall_at_10": 98.14,
+              "recall_at_1": 86.32,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 86.74,
+              "mrr_at_10": 83.86,
+              "recall_at_10": 95.52,
+              "recall_at_1": 76.86,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        }
+      },
+      "macro_mean_4datasets": {
+        "fp32_1024d": {
+          "ndcg_at_10": 78.56,
+          "mrr_at_10": 80.89,
+          "recall_at_10": 85.37,
+          "recall_at_1": 72.85,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_1024d": {
+          "ndcg_at_10": 78.54,
+          "mrr_at_10": 80.88,
+          "recall_at_10": 85.35,
+          "recall_at_1": 72.82,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_1024d": {
+          "ndcg_at_10": 75.34,
+          "mrr_at_10": 76.84,
+          "recall_at_10": 84.1,
+          "recall_at_1": 67.86,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_1024d": {
+          "ndcg_at_10": 78.56,
+          "mrr_at_10": 80.91,
+          "recall_at_10": 85.36,
+          "recall_at_1": 72.9,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_512d": {
+          "ndcg_at_10": 76.02,
+          "mrr_at_10": 78.2,
+          "recall_at_10": 83.77,
+          "recall_at_1": 70.01,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_512d": {
+          "ndcg_at_10": 76.02,
+          "mrr_at_10": 78.2,
+          "recall_at_10": 83.77,
+          "recall_at_1": 69.97,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_512d": {
+          "ndcg_at_10": 68.65,
+          "mrr_at_10": 69.38,
+          "recall_at_10": 80.16,
+          "recall_at_1": 58.86,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_512d": {
+          "ndcg_at_10": 76.09,
+          "mrr_at_10": 78.25,
+          "recall_at_10": 84.0,
+          "recall_at_1": 70.06,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_256d": {
+          "ndcg_at_10": 73.36,
+          "mrr_at_10": 74.92,
+          "recall_at_10": 82.45,
+          "recall_at_1": 65.93,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_256d": {
+          "ndcg_at_10": 73.35,
+          "mrr_at_10": 74.92,
+          "recall_at_10": 82.45,
+          "recall_at_1": 65.94,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_128d": {
+          "ndcg_at_10": 66.55,
+          "mrr_at_10": 67.35,
+          "recall_at_10": 76.78,
+          "recall_at_1": 58.02,
+          "gb_per_1m_vecs": 0.0
+        }
+      },
+      "status": "ok"
+    },
+    "intfloat/multilingual-e5-large-instruct": {
+      "model": "intfloat/multilingual-e5-large-instruct",
+      "dim": 1024,
+      "max_ctx": 512,
+      "loaded_vram_gb": 1.05,
+      "datasets": {
+        "TurkishRAGEval_Passages": {
+          "n_queries": 58,
+          "n_docs": 2103,
+          "docs_per_sec": 1004.3,
+          "encode_sec": 2.15,
+          "peak_vram_gb": 1.29,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 79.9,
+              "mrr_at_10": 76.13,
+              "recall_at_10": 91.38,
+              "recall_at_1": 65.52,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 80.54,
+              "mrr_at_10": 76.99,
+              "recall_at_10": 91.38,
+              "recall_at_1": 67.24,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 47.76,
+              "mrr_at_10": 41.72,
+              "recall_at_10": 67.24,
+              "recall_at_1": 31.03,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 74.75,
+              "mrr_at_10": 71.53,
+              "recall_at_10": 84.48,
+              "recall_at_1": 62.07,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 78.37,
+              "mrr_at_10": 74.6,
+              "recall_at_10": 89.66,
+              "recall_at_1": 63.79,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 77.73,
+              "mrr_at_10": 73.74,
+              "recall_at_10": 89.66,
+              "recall_at_1": 62.07,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 33.65,
+              "mrr_at_10": 29.58,
+              "recall_at_10": 46.55,
+              "recall_at_1": 22.41,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 64.81,
+              "mrr_at_10": 62.28,
+              "recall_at_10": 72.41,
+              "recall_at_1": 55.17,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 67.26,
+              "mrr_at_10": 61.2,
+              "recall_at_10": 86.21,
+              "recall_at_1": 48.28,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 67.26,
+              "mrr_at_10": 61.2,
+              "recall_at_10": 86.21,
+              "recall_at_1": 48.28,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 58,
+              "ndcg_at_10": 60.78,
+              "mrr_at_10": 54.41,
+              "recall_at_10": 81.03,
+              "recall_at_1": 43.1,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "TurHistQuadRetrieval": {
+          "n_queries": 1024,
+          "n_docs": 1213,
+          "docs_per_sec": 1296.7,
+          "encode_sec": 1.69,
+          "peak_vram_gb": 1.4,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.9,
+              "mrr_at_10": 67.47,
+              "recall_at_10": 50.68,
+              "recall_at_1": 56.05,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.9,
+              "mrr_at_10": 67.42,
+              "recall_at_10": 50.73,
+              "recall_at_1": 55.96,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 33.91,
+              "mrr_at_10": 45.96,
+              "recall_at_10": 37.79,
+              "recall_at_1": 36.13,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 43.13,
+              "mrr_at_10": 61.15,
+              "recall_at_10": 43.99,
+              "recall_at_1": 53.12,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.18,
+              "mrr_at_10": 66.63,
+              "recall_at_10": 49.66,
+              "recall_at_1": 54.98,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.21,
+              "mrr_at_10": 66.7,
+              "recall_at_10": 49.71,
+              "recall_at_1": 55.08,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 26.99,
+              "mrr_at_10": 37.5,
+              "recall_at_10": 29.74,
+              "recall_at_1": 30.37,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 38.96,
+              "mrr_at_10": 55.78,
+              "recall_at_10": 39.11,
+              "recall_at_1": 48.54,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.45,
+              "mrr_at_10": 62.22,
+              "recall_at_10": 47.66,
+              "recall_at_1": 50.59,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.37,
+              "mrr_at_10": 62.08,
+              "recall_at_10": 47.56,
+              "recall_at_1": 50.39,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 40.83,
+              "mrr_at_10": 56.73,
+              "recall_at_10": 44.63,
+              "recall_at_1": 45.41,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "BelebeleRetrieval_TR": {
+          "n_queries": 900,
+          "n_docs": 488,
+          "docs_per_sec": 1024.0,
+          "encode_sec": 1.14,
+          "peak_vram_gb": 1.28,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.0,
+              "mrr_at_10": 91.55,
+              "recall_at_10": 97.44,
+              "recall_at_1": 88.0,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.05,
+              "mrr_at_10": 91.58,
+              "recall_at_10": 97.56,
+              "recall_at_1": 88.0,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 69.11,
+              "mrr_at_10": 65.17,
+              "recall_at_10": 81.56,
+              "recall_at_1": 57.56,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 90.01,
+              "mrr_at_10": 88.97,
+              "recall_at_10": 93.11,
+              "recall_at_1": 86.22,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.24,
+              "mrr_at_10": 89.46,
+              "recall_at_10": 96.78,
+              "recall_at_1": 85.44,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.19,
+              "mrr_at_10": 89.39,
+              "recall_at_10": 96.78,
+              "recall_at_1": 85.33,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 49.07,
+              "mrr_at_10": 44.42,
+              "recall_at_10": 64.0,
+              "recall_at_1": 35.89,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 81.5,
+              "mrr_at_10": 80.44,
+              "recall_at_10": 84.67,
+              "recall_at_1": 77.67,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 86.75,
+              "mrr_at_10": 84.26,
+              "recall_at_10": 94.56,
+              "recall_at_1": 79.22,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 86.71,
+              "mrr_at_10": 84.24,
+              "recall_at_10": 94.44,
+              "recall_at_1": 79.22,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 900,
+              "ndcg_at_10": 76.94,
+              "mrr_at_10": 73.5,
+              "recall_at_10": 87.78,
+              "recall_at_1": 66.44,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "XQuADRetrieval_TR": {
+          "n_queries": 1184,
+          "n_docs": 240,
+          "docs_per_sec": 667.3,
+          "encode_sec": 1.21,
+          "peak_vram_gb": 1.4,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 96.2,
+              "mrr_at_10": 95.04,
+              "recall_at_10": 99.66,
+              "recall_at_1": 91.72,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 96.2,
+              "mrr_at_10": 95.04,
+              "recall_at_10": 99.66,
+              "recall_at_1": 91.72,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 85.39,
+              "mrr_at_10": 82.53,
+              "recall_at_10": 94.17,
+              "recall_at_1": 75.68,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.25,
+              "mrr_at_10": 94.23,
+              "recall_at_10": 98.23,
+              "recall_at_1": 91.22,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.97,
+              "mrr_at_10": 93.49,
+              "recall_at_10": 99.41,
+              "recall_at_1": 89.61,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.95,
+              "mrr_at_10": 93.48,
+              "recall_at_10": 99.41,
+              "recall_at_1": 89.61,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 71.8,
+              "mrr_at_10": 66.93,
+              "recall_at_10": 86.99,
+              "recall_at_1": 56.42,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.97,
+              "mrr_at_10": 91.87,
+              "recall_at_10": 96.2,
+              "recall_at_1": 88.6,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.45,
+              "mrr_at_10": 91.82,
+              "recall_at_10": 98.31,
+              "recall_at_1": 87.08,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 93.48,
+              "mrr_at_10": 91.86,
+              "recall_at_10": 98.31,
+              "recall_at_1": 87.16,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 88.19,
+              "mrr_at_10": 85.8,
+              "recall_at_10": 95.61,
+              "recall_at_1": 80.24,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        }
+      },
+      "macro_mean_4datasets": {
+        "fp32_1024d": {
+          "ndcg_at_10": 79.25,
+          "mrr_at_10": 82.55,
+          "recall_at_10": 84.79,
+          "recall_at_1": 75.32,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_1024d": {
+          "ndcg_at_10": 79.42,
+          "mrr_at_10": 82.76,
+          "recall_at_10": 84.83,
+          "recall_at_1": 75.73,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_1024d": {
+          "ndcg_at_10": 59.04,
+          "mrr_at_10": 58.85,
+          "recall_at_10": 70.19,
+          "recall_at_1": 50.1,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_1024d": {
+          "ndcg_at_10": 75.78,
+          "mrr_at_10": 78.97,
+          "recall_at_10": 79.95,
+          "recall_at_1": 73.16,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_512d": {
+          "ndcg_at_10": 77.94,
+          "mrr_at_10": 81.05,
+          "recall_at_10": 83.88,
+          "recall_at_1": 73.45,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_512d": {
+          "ndcg_at_10": 77.77,
+          "mrr_at_10": 80.83,
+          "recall_at_10": 83.89,
+          "recall_at_1": 73.02,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_512d": {
+          "ndcg_at_10": 45.38,
+          "mrr_at_10": 44.61,
+          "recall_at_10": 56.82,
+          "recall_at_1": 36.27,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_512d": {
+          "ndcg_at_10": 69.56,
+          "mrr_at_10": 72.59,
+          "recall_at_10": 73.1,
+          "recall_at_1": 67.5,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_256d": {
+          "ndcg_at_10": 72.98,
+          "mrr_at_10": 74.88,
+          "recall_at_10": 81.69,
+          "recall_at_1": 66.29,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_256d": {
+          "ndcg_at_10": 72.95,
+          "mrr_at_10": 74.84,
+          "recall_at_10": 81.63,
+          "recall_at_1": 66.26,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_128d": {
+          "ndcg_at_10": 66.69,
+          "mrr_at_10": 67.61,
+          "recall_at_10": 77.26,
+          "recall_at_1": 58.8,
+          "gb_per_1m_vecs": 0.0
+        }
+      },
+      "status": "ok"
+    },
+    "Qwen/Qwen3-Embedding-0.6B": {
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "dim": 1024,
+      "max_ctx": 16384,
+      "loaded_vram_gb": 1.12,
+      "datasets": {
+        "TurkishRAGEval_Passages": {
+          "n_queries": 58,
+          "n_docs": 2103,
+          "docs_per_sec": 315.1,
+          "encode_sec": 6.81,
+          "peak_vram_gb": 3.14,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 57.93,
+              "mrr_at_10": 52.85,
+              "recall_at_10": 74.14,
+              "recall_at_1": 43.1,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 57.93,
+              "mrr_at_10": 52.85,
+              "recall_at_10": 74.14,
+              "recall_at_1": 43.1,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 56.64,
+              "mrr_at_10": 50.72,
+              "recall_at_10": 75.86,
+              "recall_at_1": 41.38,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 57.43,
+              "mrr_at_10": 52.68,
+              "recall_at_10": 72.41,
+              "recall_at_1": 43.1,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 58.79,
+              "mrr_at_10": 53.94,
+              "recall_at_10": 74.14,
+              "recall_at_1": 44.83,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 58.15,
+              "mrr_at_10": 53.08,
+              "recall_at_10": 74.14,
+              "recall_at_1": 43.1,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 51.17,
+              "mrr_at_10": 46.23,
+              "recall_at_10": 67.24,
+              "recall_at_1": 37.93,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 58.25,
+              "mrr_at_10": 53.73,
+              "recall_at_10": 72.41,
+              "recall_at_1": 44.83,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 52.88,
+              "mrr_at_10": 47.67,
+              "recall_at_10": 68.97,
+              "recall_at_1": 37.93,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 52.88,
+              "mrr_at_10": 47.67,
+              "recall_at_10": 68.97,
+              "recall_at_1": 37.93,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 58,
+              "ndcg_at_10": 47.52,
+              "mrr_at_10": 40.71,
+              "recall_at_10": 68.97,
+              "recall_at_1": 27.59,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "TurHistQuadRetrieval": {
+          "n_queries": 1024,
+          "n_docs": 1213,
+          "docs_per_sec": 364.1,
+          "encode_sec": 4.97,
+          "peak_vram_gb": 9.87,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.47,
+              "mrr_at_10": 57.97,
+              "recall_at_10": 45.36,
+              "recall_at_1": 46.09,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.49,
+              "mrr_at_10": 58.03,
+              "recall_at_10": 45.36,
+              "recall_at_1": 46.19,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 39.8,
+              "mrr_at_10": 56.32,
+              "recall_at_10": 43.07,
+              "recall_at_1": 44.73,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.51,
+              "mrr_at_10": 58.09,
+              "recall_at_10": 45.31,
+              "recall_at_1": 46.39,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.81,
+              "mrr_at_10": 59.09,
+              "recall_at_10": 44.97,
+              "recall_at_1": 47.85,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.79,
+              "mrr_at_10": 59.04,
+              "recall_at_10": 44.97,
+              "recall_at_1": 47.75,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 39.26,
+              "mrr_at_10": 55.69,
+              "recall_at_10": 42.43,
+              "recall_at_1": 44.43,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.83,
+              "mrr_at_10": 59.13,
+              "recall_at_10": 44.92,
+              "recall_at_1": 47.95,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 40.96,
+              "mrr_at_10": 58.09,
+              "recall_at_10": 44.14,
+              "recall_at_1": 46.29,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 41.03,
+              "mrr_at_10": 58.21,
+              "recall_at_10": 44.19,
+              "recall_at_1": 46.48,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 40.17,
+              "mrr_at_10": 57.6,
+              "recall_at_10": 42.82,
+              "recall_at_1": 45.9,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "BelebeleRetrieval_TR": {
+          "n_queries": 900,
+          "n_docs": 488,
+          "docs_per_sec": 335.5,
+          "encode_sec": 2.96,
+          "peak_vram_gb": 3.15,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 87.51,
+              "mrr_at_10": 85.11,
+              "recall_at_10": 95.0,
+              "recall_at_1": 79.89,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 87.5,
+              "mrr_at_10": 85.11,
+              "recall_at_10": 95.0,
+              "recall_at_1": 79.89,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 83.34,
+              "mrr_at_10": 80.49,
+              "recall_at_10": 92.33,
+              "recall_at_1": 74.89,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 87.44,
+              "mrr_at_10": 85.09,
+              "recall_at_10": 94.78,
+              "recall_at_1": 79.89,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 85.56,
+              "mrr_at_10": 82.84,
+              "recall_at_10": 94.11,
+              "recall_at_1": 77.44,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 85.52,
+              "mrr_at_10": 82.83,
+              "recall_at_10": 94.0,
+              "recall_at_1": 77.44,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 79.3,
+              "mrr_at_10": 76.35,
+              "recall_at_10": 88.56,
+              "recall_at_1": 70.11,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 85.41,
+              "mrr_at_10": 82.72,
+              "recall_at_10": 93.89,
+              "recall_at_1": 77.33,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 82.64,
+              "mrr_at_10": 79.7,
+              "recall_at_10": 91.89,
+              "recall_at_1": 73.67,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 82.7,
+              "mrr_at_10": 79.79,
+              "recall_at_10": 91.89,
+              "recall_at_1": 73.89,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 900,
+              "ndcg_at_10": 79.2,
+              "mrr_at_10": 76.06,
+              "recall_at_10": 89.11,
+              "recall_at_1": 69.67,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "XQuADRetrieval_TR": {
+          "n_queries": 1184,
+          "n_docs": 240,
+          "docs_per_sec": 173.9,
+          "encode_sec": 3.25,
+          "peak_vram_gb": 5.5,
+          "tiers": {
+            "fp32_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 90.2,
+              "mrr_at_10": 87.73,
+              "recall_at_10": 97.8,
+              "recall_at_1": 81.84,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 90.24,
+              "mrr_at_10": 87.78,
+              "recall_at_10": 97.8,
+              "recall_at_1": 81.93,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 87.11,
+              "mrr_at_10": 84.22,
+              "recall_at_10": 95.86,
+              "recall_at_1": 76.77,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 90.13,
+              "mrr_at_10": 87.69,
+              "recall_at_10": 97.64,
+              "recall_at_1": 81.84,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 89.56,
+              "mrr_at_10": 87.17,
+              "recall_at_10": 96.88,
+              "recall_at_1": 81.33,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 89.55,
+              "mrr_at_10": 87.17,
+              "recall_at_10": 96.88,
+              "recall_at_1": 81.33,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 84.47,
+              "mrr_at_10": 81.37,
+              "recall_at_10": 94.0,
+              "recall_at_1": 74.07,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 89.53,
+              "mrr_at_10": 87.16,
+              "recall_at_10": 96.79,
+              "recall_at_1": 81.33,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 87.44,
+              "mrr_at_10": 84.64,
+              "recall_at_10": 96.03,
+              "recall_at_1": 77.96,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 87.41,
+              "mrr_at_10": 84.63,
+              "recall_at_10": 95.95,
+              "recall_at_1": 77.96,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 84.84,
+              "mrr_at_10": 81.56,
+              "recall_at_10": 94.85,
+              "recall_at_1": 73.48,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        }
+      },
+      "macro_mean_4datasets": {
+        "fp32_1024d": {
+          "ndcg_at_10": 69.28,
+          "mrr_at_10": 70.92,
+          "recall_at_10": 78.08,
+          "recall_at_1": 62.73,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_1024d": {
+          "ndcg_at_10": 69.29,
+          "mrr_at_10": 70.94,
+          "recall_at_10": 78.08,
+          "recall_at_1": 62.78,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_1024d": {
+          "ndcg_at_10": 66.72,
+          "mrr_at_10": 67.94,
+          "recall_at_10": 76.78,
+          "recall_at_1": 59.44,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_1024d": {
+          "ndcg_at_10": 69.13,
+          "mrr_at_10": 70.89,
+          "recall_at_10": 77.53,
+          "recall_at_1": 62.8,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_512d": {
+          "ndcg_at_10": 68.93,
+          "mrr_at_10": 70.76,
+          "recall_at_10": 77.53,
+          "recall_at_1": 62.86,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_512d": {
+          "ndcg_at_10": 68.75,
+          "mrr_at_10": 70.53,
+          "recall_at_10": 77.5,
+          "recall_at_1": 62.41,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_512d": {
+          "ndcg_at_10": 63.55,
+          "mrr_at_10": 64.91,
+          "recall_at_10": 73.06,
+          "recall_at_1": 56.63,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_512d": {
+          "ndcg_at_10": 68.75,
+          "mrr_at_10": 70.69,
+          "recall_at_10": 77.0,
+          "recall_at_1": 62.86,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_256d": {
+          "ndcg_at_10": 65.98,
+          "mrr_at_10": 67.53,
+          "recall_at_10": 75.26,
+          "recall_at_1": 58.96,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_256d": {
+          "ndcg_at_10": 66.0,
+          "mrr_at_10": 67.58,
+          "recall_at_10": 75.25,
+          "recall_at_1": 59.06,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_128d": {
+          "ndcg_at_10": 62.93,
+          "mrr_at_10": 63.98,
+          "recall_at_10": 73.94,
+          "recall_at_1": 54.16,
+          "gb_per_1m_vecs": 0.0
+        }
+      },
+      "status": "ok"
+    },
+    "Qwen/Qwen3-Embedding-4B": {
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "dim": 2560,
+      "max_ctx": 16384,
+      "loaded_vram_gb": 7.55,
+      "datasets": {
+        "TurkishRAGEval_Passages": {
+          "n_queries": 58,
+          "n_docs": 2103,
+          "docs_per_sec": 86.5,
+          "encode_sec": 24.57,
+          "peak_vram_gb": 9.16,
+          "tiers": {
+            "fp32_2560d": {
+              "n_queries": 58,
+              "ndcg_at_10": 86.91,
+              "mrr_at_10": 83.72,
+              "recall_at_10": 96.55,
+              "recall_at_1": 75.86,
+              "dim": 2560,
+              "bytes_per_vec": 10240,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2560d": {
+              "n_queries": 58,
+              "ndcg_at_10": 86.91,
+              "mrr_at_10": 83.72,
+              "recall_at_10": 96.55,
+              "recall_at_1": 75.86,
+              "dim": 2560,
+              "bytes_per_vec": 2560,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2560d": {
+              "n_queries": 58,
+              "ndcg_at_10": 85.62,
+              "mrr_at_10": 82.06,
+              "recall_at_10": 96.55,
+              "recall_at_1": 74.14,
+              "dim": 2560,
+              "bytes_per_vec": 320,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2560d": {
+              "n_queries": 58,
+              "ndcg_at_10": 86.91,
+              "mrr_at_10": 83.72,
+              "recall_at_10": 96.55,
+              "recall_at_1": 75.86,
+              "dim": 2560,
+              "bytes_per_vec_ram_index": 320,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 85.45,
+              "mrr_at_10": 81.8,
+              "recall_at_10": 96.55,
+              "recall_at_1": 72.41,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 85.45,
+              "mrr_at_10": 81.8,
+              "recall_at_10": 96.55,
+              "recall_at_1": 72.41,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 74.64,
+              "mrr_at_10": 69.08,
+              "recall_at_10": 91.38,
+              "recall_at_1": 55.17,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 58,
+              "ndcg_at_10": 85.45,
+              "mrr_at_10": 81.8,
+              "recall_at_10": 96.55,
+              "recall_at_1": 72.41,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 81.99,
+              "mrr_at_10": 77.64,
+              "recall_at_10": 94.83,
+              "recall_at_1": 65.52,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 81.99,
+              "mrr_at_10": 77.64,
+              "recall_at_10": 94.83,
+              "recall_at_1": 65.52,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 66.51,
+              "mrr_at_10": 59.57,
+              "recall_at_10": 87.93,
+              "recall_at_1": 43.1,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 58,
+              "ndcg_at_10": 81.12,
+              "mrr_at_10": 77.07,
+              "recall_at_10": 93.1,
+              "recall_at_1": 65.52,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 77.29,
+              "mrr_at_10": 71.59,
+              "recall_at_10": 94.83,
+              "recall_at_1": 56.9,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 58,
+              "ndcg_at_10": 78.34,
+              "mrr_at_10": 73.03,
+              "recall_at_10": 94.83,
+              "recall_at_1": 60.34,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 58,
+              "ndcg_at_10": 73.21,
+              "mrr_at_10": 66.92,
+              "recall_at_10": 93.1,
+              "recall_at_1": 55.17,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "TurHistQuadRetrieval": {
+          "n_queries": 1024,
+          "n_docs": 1213,
+          "docs_per_sec": 136.0,
+          "encode_sec": 13.4,
+          "peak_vram_gb": 14.52,
+          "tiers": {
+            "fp32_2560d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.09,
+              "mrr_at_10": 69.35,
+              "recall_at_10": 54.79,
+              "recall_at_1": 56.64,
+              "dim": 2560,
+              "bytes_per_vec": 10240,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2560d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.11,
+              "mrr_at_10": 69.48,
+              "recall_at_10": 54.69,
+              "recall_at_1": 56.93,
+              "dim": 2560,
+              "bytes_per_vec": 2560,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2560d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 48.81,
+              "mrr_at_10": 68.19,
+              "recall_at_10": 52.49,
+              "recall_at_1": 56.25,
+              "dim": 2560,
+              "bytes_per_vec": 320,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2560d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.12,
+              "mrr_at_10": 69.49,
+              "recall_at_10": 54.69,
+              "recall_at_1": 56.93,
+              "dim": 2560,
+              "bytes_per_vec_ram_index": 320,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.09,
+              "mrr_at_10": 69.53,
+              "recall_at_10": 54.44,
+              "recall_at_1": 56.84,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.11,
+              "mrr_at_10": 69.57,
+              "recall_at_10": 54.44,
+              "recall_at_1": 56.93,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 47.47,
+              "mrr_at_10": 65.91,
+              "recall_at_10": 51.66,
+              "recall_at_1": 53.91,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 50.14,
+              "mrr_at_10": 69.61,
+              "recall_at_10": 54.49,
+              "recall_at_1": 56.93,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 48.76,
+              "mrr_at_10": 67.98,
+              "recall_at_10": 52.64,
+              "recall_at_1": 56.15,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 48.71,
+              "mrr_at_10": 67.82,
+              "recall_at_10": 52.73,
+              "recall_at_1": 55.76,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.72,
+              "mrr_at_10": 62.45,
+              "recall_at_10": 48.49,
+              "recall_at_1": 50.0,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 48.6,
+              "mrr_at_10": 68.0,
+              "recall_at_10": 52.25,
+              "recall_at_1": 56.15,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 46.68,
+              "mrr_at_10": 65.83,
+              "recall_at_10": 49.8,
+              "recall_at_1": 54.1,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 46.59,
+              "mrr_at_10": 65.68,
+              "recall_at_10": 49.76,
+              "recall_at_1": 53.81,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1024,
+              "ndcg_at_10": 44.58,
+              "mrr_at_10": 63.18,
+              "recall_at_10": 47.56,
+              "recall_at_1": 51.56,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "BelebeleRetrieval_TR": {
+          "n_queries": 900,
+          "n_docs": 488,
+          "docs_per_sec": 96.0,
+          "encode_sec": 8.75,
+          "peak_vram_gb": 9.17,
+          "tiers": {
+            "fp32_2560d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.64,
+              "mrr_at_10": 92.2,
+              "recall_at_10": 98.11,
+              "recall_at_1": 89.0,
+              "dim": 2560,
+              "bytes_per_vec": 10240,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2560d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.64,
+              "mrr_at_10": 92.2,
+              "recall_at_10": 98.11,
+              "recall_at_1": 89.0,
+              "dim": 2560,
+              "bytes_per_vec": 2560,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2560d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.32,
+              "mrr_at_10": 91.92,
+              "recall_at_10": 97.67,
+              "recall_at_1": 88.56,
+              "dim": 2560,
+              "bytes_per_vec": 320,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2560d": {
+              "n_queries": 900,
+              "ndcg_at_10": 93.64,
+              "mrr_at_10": 92.2,
+              "recall_at_10": 98.11,
+              "recall_at_1": 89.0,
+              "dim": 2560,
+              "bytes_per_vec_ram_index": 320,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.84,
+              "mrr_at_10": 91.35,
+              "recall_at_10": 97.44,
+              "recall_at_1": 87.89,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.81,
+              "mrr_at_10": 91.3,
+              "recall_at_10": 97.44,
+              "recall_at_1": 87.78,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.77,
+              "mrr_at_10": 90.24,
+              "recall_at_10": 96.44,
+              "recall_at_1": 86.56,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 900,
+              "ndcg_at_10": 92.79,
+              "mrr_at_10": 91.35,
+              "recall_at_10": 97.22,
+              "recall_at_1": 87.89,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.78,
+              "mrr_at_10": 90.2,
+              "recall_at_10": 96.67,
+              "recall_at_1": 86.67,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.78,
+              "mrr_at_10": 90.2,
+              "recall_at_10": 96.67,
+              "recall_at_1": 86.67,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 88.45,
+              "mrr_at_10": 86.51,
+              "recall_at_10": 94.44,
+              "recall_at_1": 82.11,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.78,
+              "mrr_at_10": 90.27,
+              "recall_at_10": 96.44,
+              "recall_at_1": 86.78,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.21,
+              "mrr_at_10": 89.59,
+              "recall_at_10": 96.11,
+              "recall_at_1": 85.56,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 900,
+              "ndcg_at_10": 91.16,
+              "mrr_at_10": 89.53,
+              "recall_at_10": 96.11,
+              "recall_at_1": 85.44,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 900,
+              "ndcg_at_10": 88.36,
+              "mrr_at_10": 86.19,
+              "recall_at_10": 95.11,
+              "recall_at_1": 81.33,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        },
+        "XQuADRetrieval_TR": {
+          "n_queries": 1184,
+          "n_docs": 240,
+          "docs_per_sec": 53.4,
+          "encode_sec": 9.21,
+          "peak_vram_gb": 11.05,
+          "tiers": {
+            "fp32_2560d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.48,
+              "mrr_at_10": 94.18,
+              "recall_at_10": 99.41,
+              "recall_at_1": 90.79,
+              "dim": 2560,
+              "bytes_per_vec": 10240,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_2560d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.51,
+              "mrr_at_10": 94.22,
+              "recall_at_10": 99.41,
+              "recall_at_1": 90.88,
+              "dim": 2560,
+              "bytes_per_vec": 2560,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_2560d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.42,
+              "mrr_at_10": 92.89,
+              "recall_at_10": 98.99,
+              "recall_at_1": 88.77,
+              "dim": 2560,
+              "bytes_per_vec": 320,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_2560d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 95.48,
+              "mrr_at_10": 94.18,
+              "recall_at_10": 99.41,
+              "recall_at_1": 90.79,
+              "dim": 2560,
+              "bytes_per_vec_ram_index": 320,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.62,
+              "mrr_at_10": 93.12,
+              "recall_at_10": 99.16,
+              "recall_at_1": 89.02,
+              "dim": 1024,
+              "bytes_per_vec": 4096,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.64,
+              "mrr_at_10": 93.11,
+              "recall_at_10": 99.24,
+              "recall_at_1": 89.02,
+              "dim": 1024,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.48,
+              "mrr_at_10": 90.62,
+              "recall_at_10": 98.06,
+              "recall_at_1": 85.73,
+              "dim": 1024,
+              "bytes_per_vec": 128,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_1024d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.62,
+              "mrr_at_10": 93.12,
+              "recall_at_10": 99.16,
+              "recall_at_1": 89.02,
+              "dim": 1024,
+              "bytes_per_vec_ram_index": 128,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.09,
+              "mrr_at_10": 92.56,
+              "recall_at_10": 98.65,
+              "recall_at_1": 88.18,
+              "dim": 512,
+              "bytes_per_vec": 2048,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.09,
+              "mrr_at_10": 92.56,
+              "recall_at_10": 98.65,
+              "recall_at_1": 88.18,
+              "dim": 512,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 90.56,
+              "mrr_at_10": 88.25,
+              "recall_at_10": 97.55,
+              "recall_at_1": 82.43,
+              "dim": 512,
+              "bytes_per_vec": 64,
+              "gb_per_1m_vecs": 0.0
+            },
+            "binary_top50_rescore_512d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 94.02,
+              "mrr_at_10": 92.51,
+              "recall_at_10": 98.48,
+              "recall_at_1": 88.18,
+              "dim": 512,
+              "bytes_per_vec_ram_index": 64,
+              "gb_per_1m_vecs_ram_index": 0.0
+            },
+            "fp32_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.6,
+              "mrr_at_10": 90.69,
+              "recall_at_10": 98.4,
+              "recall_at_1": 85.98,
+              "dim": 256,
+              "bytes_per_vec": 1024,
+              "gb_per_1m_vecs": 0.0
+            },
+            "int8_256d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 92.6,
+              "mrr_at_10": 90.69,
+              "recall_at_10": 98.4,
+              "recall_at_1": 85.98,
+              "dim": 256,
+              "bytes_per_vec": 256,
+              "gb_per_1m_vecs": 0.0
+            },
+            "fp32_128d": {
+              "n_queries": 1184,
+              "ndcg_at_10": 89.47,
+              "mrr_at_10": 86.8,
+              "recall_at_10": 97.55,
+              "recall_at_1": 80.07,
+              "dim": 128,
+              "bytes_per_vec": 512,
+              "gb_per_1m_vecs": 0.0
+            }
+          }
+        }
+      },
+      "macro_mean_4datasets": {
+        "fp32_2560d": {
+          "ndcg_at_10": 81.53,
+          "mrr_at_10": 84.86,
+          "recall_at_10": 87.22,
+          "recall_at_1": 78.07,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_2560d": {
+          "ndcg_at_10": 81.54,
+          "mrr_at_10": 84.91,
+          "recall_at_10": 87.19,
+          "recall_at_1": 78.17,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_2560d": {
+          "ndcg_at_10": 80.54,
+          "mrr_at_10": 83.77,
+          "recall_at_10": 86.42,
+          "recall_at_1": 76.93,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_2560d": {
+          "ndcg_at_10": 81.54,
+          "mrr_at_10": 84.9,
+          "recall_at_10": 87.19,
+          "recall_at_1": 78.14,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_1024d": {
+          "ndcg_at_10": 80.75,
+          "mrr_at_10": 83.95,
+          "recall_at_10": 86.9,
+          "recall_at_1": 76.54,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_1024d": {
+          "ndcg_at_10": 80.75,
+          "mrr_at_10": 83.95,
+          "recall_at_10": 86.92,
+          "recall_at_1": 76.53,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_1024d": {
+          "ndcg_at_10": 76.59,
+          "mrr_at_10": 78.96,
+          "recall_at_10": 84.38,
+          "recall_at_1": 70.34,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_1024d": {
+          "ndcg_at_10": 80.75,
+          "mrr_at_10": 83.97,
+          "recall_at_10": 86.85,
+          "recall_at_1": 76.56,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_512d": {
+          "ndcg_at_10": 79.16,
+          "mrr_at_10": 82.09,
+          "recall_at_10": 85.7,
+          "recall_at_1": 74.13,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_512d": {
+          "ndcg_at_10": 79.14,
+          "mrr_at_10": 82.05,
+          "recall_at_10": 85.72,
+          "recall_at_1": 74.03,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_512d": {
+          "ndcg_at_10": 72.56,
+          "mrr_at_10": 74.2,
+          "recall_at_10": 82.1,
+          "recall_at_1": 64.41,
+          "gb_per_1m_vecs": 0.0
+        },
+        "binary_top50_rescore_512d": {
+          "ndcg_at_10": 78.88,
+          "mrr_at_10": 81.96,
+          "recall_at_10": 85.07,
+          "recall_at_1": 74.16,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_256d": {
+          "ndcg_at_10": 76.94,
+          "mrr_at_10": 79.43,
+          "recall_at_10": 84.78,
+          "recall_at_1": 70.64,
+          "gb_per_1m_vecs": 0.0
+        },
+        "int8_256d": {
+          "ndcg_at_10": 77.17,
+          "mrr_at_10": 79.73,
+          "recall_at_10": 84.78,
+          "recall_at_1": 71.39,
+          "gb_per_1m_vecs": 0.0
+        },
+        "fp32_128d": {
+          "ndcg_at_10": 73.91,
+          "mrr_at_10": 75.77,
+          "recall_at_10": 83.33,
+          "recall_at_1": 67.03,
+          "gb_per_1m_vecs": 0.0
+        }
+      },
+      "status": "ok"
+    }
+  },
+  "part2_long_context": {
+    "BILGEM-AI/Bilge-embedding-1B": {
+      "model": "BILGEM-AI/Bilge-embedding-1B",
+      "max_ctx": 16384,
+      "lengths": {
+        "512": {
+          "effective_max_seq_len": 512,
+          "truncated": false,
+          "docs_per_sec": 138.39,
+          "peak_vram_gb": 2.9,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 16.11,
+            "mrr_at_10": 12.48,
+            "recall_at_10": 28.33,
+            "recall_at_1": 6.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 21.13,
+              "mrr_at_10": 17.0,
+              "recall_at_10": 35.0,
+              "recall_at_1": 10.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 15.11,
+              "mrr_at_10": 10.78,
+              "recall_at_10": 30.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 12.1,
+              "mrr_at_10": 9.67,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "1024": {
+          "effective_max_seq_len": 1024,
+          "truncated": false,
+          "docs_per_sec": 67.47,
+          "peak_vram_gb": 2.91,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 11.54,
+            "mrr_at_10": 10.05,
+            "recall_at_10": 16.67,
+            "recall_at_1": 8.33
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 18.11,
+              "mrr_at_10": 14.6,
+              "recall_at_10": 30.0,
+              "recall_at_1": 10.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.0,
+              "mrr_at_10": 5.0,
+              "recall_at_10": 5.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 11.51,
+              "mrr_at_10": 10.56,
+              "recall_at_10": 15.0,
+              "recall_at_1": 10.0
+            }
+          }
+        },
+        "2048": {
+          "effective_max_seq_len": 2048,
+          "truncated": false,
+          "docs_per_sec": 32.0,
+          "peak_vram_gb": 2.92,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 7.53,
+            "mrr_at_10": 6.32,
+            "recall_at_10": 11.67,
+            "recall_at_1": 5.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 16.16,
+              "mrr_at_10": 13.47,
+              "recall_at_10": 25.0,
+              "recall_at_1": 10.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.0,
+              "mrr_at_10": 5.0,
+              "recall_at_10": 5.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.45,
+              "mrr_at_10": 0.5,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "4096": {
+          "effective_max_seq_len": 4096,
+          "truncated": false,
+          "docs_per_sec": 13.49,
+          "peak_vram_gb": 2.93,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 8.22,
+            "mrr_at_10": 7.13,
+            "recall_at_10": 11.67,
+            "recall_at_1": 5.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 17.5,
+              "mrr_at_10": 16.67,
+              "recall_at_10": 20.0,
+              "recall_at_1": 15.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.66,
+              "mrr_at_10": 3.06,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 2.5,
+              "mrr_at_10": 1.67,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "8192": {
+          "effective_max_seq_len": 8192,
+          "truncated": false,
+          "docs_per_sec": 5.52,
+          "peak_vram_gb": 2.9,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 5.28,
+            "mrr_at_10": 3.89,
+            "recall_at_10": 10.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.6,
+              "mrr_at_10": 3.0,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 9.73,
+              "mrr_at_10": 8.12,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.51,
+              "mrr_at_10": 0.56,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "16384": {
+          "effective_max_seq_len": 16384,
+          "truncated": false,
+          "docs_per_sec": 2.19,
+          "peak_vram_gb": 3.44,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 4.2,
+            "mrr_at_10": 3.39,
+            "recall_at_10": 6.67,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 0.0,
+              "mrr_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 7.5,
+              "mrr_at_10": 6.67,
+              "recall_at_10": 10.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.09,
+              "mrr_at_10": 3.5,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        }
+      },
+      "status": "ok"
+    },
+    "BAAI/bge-m3": {
+      "model": "BAAI/bge-m3",
+      "max_ctx": 8192,
+      "lengths": {
+        "512": {
+          "effective_max_seq_len": 512,
+          "truncated": false,
+          "docs_per_sec": 314.22,
+          "peak_vram_gb": 1.26,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.64,
+            "mrr_at_10": 4.62,
+            "recall_at_10": 13.33,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 14.31,
+              "mrr_at_10": 10.97,
+              "recall_at_10": 25.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.95,
+              "mrr_at_10": 2.17,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.67,
+              "mrr_at_10": 0.71,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "1024": {
+          "effective_max_seq_len": 1024,
+          "truncated": false,
+          "docs_per_sec": 156.01,
+          "peak_vram_gb": 1.26,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 8.58,
+            "mrr_at_10": 5.64,
+            "recall_at_10": 18.33,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 7.68,
+              "mrr_at_10": 4.04,
+              "recall_at_10": 20.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 9.47,
+              "mrr_at_10": 6.13,
+              "recall_at_10": 20.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 8.6,
+              "mrr_at_10": 6.75,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "2048": {
+          "effective_max_seq_len": 2048,
+          "truncated": false,
+          "docs_per_sec": 66.71,
+          "peak_vram_gb": 1.27,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 7.99,
+            "mrr_at_10": 5.38,
+            "recall_at_10": 16.67,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 14.97,
+              "mrr_at_10": 11.81,
+              "recall_at_10": 25.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.24,
+              "mrr_at_10": 1.34,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.74,
+              "mrr_at_10": 3.01,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "4096": {
+          "effective_max_seq_len": 4096,
+          "truncated": false,
+          "docs_per_sec": 24.99,
+          "peak_vram_gb": 1.31,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 9.97,
+            "mrr_at_10": 7.94,
+            "recall_at_10": 16.67,
+            "recall_at_1": 5.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 13.15,
+              "mrr_at_10": 12.5,
+              "recall_at_10": 15.0,
+              "recall_at_1": 10.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 8.02,
+              "mrr_at_10": 6.13,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 8.73,
+              "mrr_at_10": 5.21,
+              "recall_at_10": 20.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "8192": {
+          "effective_max_seq_len": 8192,
+          "truncated": false,
+          "docs_per_sec": 9.42,
+          "peak_vram_gb": 1.25,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.86,
+            "mrr_at_10": 3.93,
+            "recall_at_10": 16.67,
+            "recall_at_1": 0.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.73,
+              "mrr_at_10": 3.12,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.11,
+              "mrr_at_10": 2.26,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.72,
+              "mrr_at_10": 6.39,
+              "recall_at_10": 25.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "16384": {
+          "effective_max_seq_len": 8192,
+          "truncated": true,
+          "docs_per_sec": 6.83,
+          "peak_vram_gb": 1.25,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 4.59,
+            "mrr_at_10": 3.04,
+            "recall_at_10": 10.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.6,
+              "mrr_at_10": 1.75,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 6.45,
+              "mrr_at_10": 5.5,
+              "recall_at_10": 10.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.73,
+              "mrr_at_10": 1.88,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        }
+      },
+      "status": "ok"
+    },
+    "intfloat/multilingual-e5-large-instruct": {
+      "model": "intfloat/multilingual-e5-large-instruct",
+      "max_ctx": 512,
+      "lengths": {
+        "512": {
+          "effective_max_seq_len": 512,
+          "truncated": false,
+          "docs_per_sec": 307.58,
+          "peak_vram_gb": 1.24,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 4.62,
+            "mrr_at_10": 3.06,
+            "recall_at_10": 10.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 9.94,
+              "mrr_at_10": 7.08,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.93,
+              "mrr_at_10": 2.08,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 0.0,
+              "mrr_at_10": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "1024": {
+          "effective_max_seq_len": 512,
+          "truncated": true,
+          "docs_per_sec": 238.39,
+          "peak_vram_gb": 1.15,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 8.38,
+            "mrr_at_10": 5.98,
+            "recall_at_10": 16.67,
+            "recall_at_1": 3.33
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.33,
+              "mrr_at_10": 5.99,
+              "recall_at_10": 25.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.0,
+              "mrr_at_10": 5.0,
+              "recall_at_10": 5.0,
+              "recall_at_1": 5.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 9.8,
+              "mrr_at_10": 6.96,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "2048": {
+          "effective_max_seq_len": 512,
+          "truncated": true,
+          "docs_per_sec": 131.9,
+          "peak_vram_gb": 1.1,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.3,
+            "mrr_at_10": 5.06,
+            "recall_at_10": 10.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.65,
+              "mrr_at_10": 9.17,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.15,
+              "mrr_at_10": 2.5,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.09,
+              "mrr_at_10": 3.5,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "4096": {
+          "effective_max_seq_len": 512,
+          "truncated": true,
+          "docs_per_sec": 51.73,
+          "peak_vram_gb": 1.07,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 11.69,
+            "mrr_at_10": 9.03,
+            "recall_at_10": 20.0,
+            "recall_at_1": 3.33
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 18.46,
+              "mrr_at_10": 14.58,
+              "recall_at_10": 30.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.15,
+              "mrr_at_10": 2.5,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 13.46,
+              "mrr_at_10": 10.0,
+              "recall_at_10": 25.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "8192": {
+          "effective_max_seq_len": 512,
+          "truncated": true,
+          "docs_per_sec": 18.78,
+          "peak_vram_gb": 1.07,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 5.43,
+            "mrr_at_10": 3.52,
+            "recall_at_10": 11.67,
+            "recall_at_1": 0.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 6.53,
+              "mrr_at_10": 4.0,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.44,
+              "mrr_at_10": 1.56,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 6.31,
+              "mrr_at_10": 5.0,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "16384": {
+          "effective_max_seq_len": 512,
+          "truncated": true,
+          "docs_per_sec": 10.75,
+          "peak_vram_gb": 1.07,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 4.45,
+            "mrr_at_10": 2.3,
+            "recall_at_10": 11.67,
+            "recall_at_1": 0.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 2.15,
+              "mrr_at_10": 1.25,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.67,
+              "mrr_at_10": 2.94,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.51,
+              "mrr_at_10": 2.71,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            }
+          }
+        }
+      },
+      "status": "ok"
+    },
+    "Qwen/Qwen3-Embedding-0.6B": {
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "max_ctx": 16384,
+      "lengths": {
+        "512": {
+          "effective_max_seq_len": 512,
+          "truncated": false,
+          "docs_per_sec": 134.62,
+          "peak_vram_gb": 2.21,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 7.1,
+            "mrr_at_10": 4.77,
+            "recall_at_10": 15.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 13.04,
+              "mrr_at_10": 9.56,
+              "recall_at_10": 25.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.33,
+              "mrr_at_10": 1.43,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.94,
+              "mrr_at_10": 3.33,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "1024": {
+          "effective_max_seq_len": 1024,
+          "truncated": false,
+          "docs_per_sec": 68.64,
+          "peak_vram_gb": 2.21,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 5.32,
+            "mrr_at_10": 3.44,
+            "recall_at_10": 11.67,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.51,
+              "mrr_at_10": 2.71,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.45,
+              "mrr_at_10": 2.63,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.0,
+              "mrr_at_10": 5.0,
+              "recall_at_10": 5.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "2048": {
+          "effective_max_seq_len": 2048,
+          "truncated": false,
+          "docs_per_sec": 31.99,
+          "peak_vram_gb": 2.21,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 5.79,
+            "mrr_at_10": 4.01,
+            "recall_at_10": 11.67,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 8.82,
+              "mrr_at_10": 5.38,
+              "recall_at_10": 20.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.78,
+              "mrr_at_10": 0.83,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 6.78,
+              "mrr_at_10": 5.83,
+              "recall_at_10": 10.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "4096": {
+          "effective_max_seq_len": 4096,
+          "truncated": false,
+          "docs_per_sec": 14.18,
+          "peak_vram_gb": 2.21,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 10.63,
+            "mrr_at_10": 7.85,
+            "recall_at_10": 20.0,
+            "recall_at_1": 5.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 9.65,
+              "mrr_at_10": 7.92,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.73,
+              "mrr_at_10": 1.88,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 18.51,
+              "mrr_at_10": 13.77,
+              "recall_at_10": 35.0,
+              "recall_at_1": 10.0
+            }
+          }
+        },
+        "8192": {
+          "effective_max_seq_len": 8192,
+          "truncated": false,
+          "docs_per_sec": 5.46,
+          "peak_vram_gb": 2.22,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.18,
+            "mrr_at_10": 4.08,
+            "recall_at_10": 13.33,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.58,
+              "mrr_at_10": 0.62,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.31,
+              "mrr_at_10": 2.5,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 11.67,
+              "mrr_at_10": 9.12,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "16384": {
+          "effective_max_seq_len": 16384,
+          "truncated": false,
+          "docs_per_sec": 2.32,
+          "peak_vram_gb": 3.31,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 4.18,
+            "mrr_at_10": 2.96,
+            "recall_at_10": 8.33,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 6.67,
+              "mrr_at_10": 5.71,
+              "recall_at_10": 10.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 1.93,
+              "mrr_at_10": 1.0,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.95,
+              "mrr_at_10": 2.17,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        }
+      },
+      "status": "ok"
+    },
+    "Qwen/Qwen3-Embedding-4B": {
+      "model": "Qwen/Qwen3-Embedding-4B",
+      "max_ctx": 16384,
+      "lengths": {
+        "512": {
+          "effective_max_seq_len": 512,
+          "truncated": false,
+          "docs_per_sec": 38.25,
+          "peak_vram_gb": 8.44,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.92,
+            "mrr_at_10": 6.0,
+            "recall_at_10": 10.0,
+            "recall_at_1": 5.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 8.6,
+              "mrr_at_10": 6.75,
+              "recall_at_10": 15.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 2.15,
+              "mrr_at_10": 1.25,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.0,
+              "mrr_at_10": 10.0,
+              "recall_at_10": 10.0,
+              "recall_at_1": 10.0
+            }
+          }
+        },
+        "1024": {
+          "effective_max_seq_len": 1024,
+          "truncated": false,
+          "docs_per_sec": 18.7,
+          "peak_vram_gb": 8.44,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 9.01,
+            "mrr_at_10": 6.28,
+            "recall_at_10": 18.33,
+            "recall_at_1": 3.33
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 12.62,
+              "mrr_at_10": 7.3,
+              "recall_at_10": 30.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.4,
+              "mrr_at_10": 1.56,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.0,
+              "mrr_at_10": 10.0,
+              "recall_at_10": 10.0,
+              "recall_at_1": 10.0
+            }
+          }
+        },
+        "2048": {
+          "effective_max_seq_len": 2048,
+          "truncated": false,
+          "docs_per_sec": 8.86,
+          "peak_vram_gb": 8.44,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 6.42,
+            "mrr_at_10": 4.34,
+            "recall_at_10": 13.33,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.29,
+              "mrr_at_10": 7.46,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.66,
+              "mrr_at_10": 3.06,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.31,
+              "mrr_at_10": 2.5,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "4096": {
+          "effective_max_seq_len": 4096,
+          "truncated": false,
+          "docs_per_sec": 4.01,
+          "peak_vram_gb": 8.44,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 9.87,
+            "mrr_at_10": 7.74,
+            "recall_at_10": 16.67,
+            "recall_at_1": 3.33
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 11.53,
+              "mrr_at_10": 9.0,
+              "recall_at_10": 20.0,
+              "recall_at_1": 5.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.15,
+              "mrr_at_10": 2.5,
+              "recall_at_10": 5.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 14.91,
+              "mrr_at_10": 11.71,
+              "recall_at_10": 25.0,
+              "recall_at_1": 5.0
+            }
+          }
+        },
+        "8192": {
+          "effective_max_seq_len": 8192,
+          "truncated": false,
+          "docs_per_sec": 1.87,
+          "peak_vram_gb": 9.32,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 7.1,
+            "mrr_at_10": 3.78,
+            "recall_at_10": 18.33,
+            "recall_at_1": 0.0
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.6,
+              "mrr_at_10": 3.0,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 10.76,
+              "mrr_at_10": 5.13,
+              "recall_at_10": 30.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 5.95,
+              "mrr_at_10": 3.21,
+              "recall_at_10": 15.0,
+              "recall_at_1": 0.0
+            }
+          }
+        },
+        "16384": {
+          "effective_max_seq_len": 16384,
+          "truncated": false,
+          "docs_per_sec": 0.8,
+          "peak_vram_gb": 11.09,
+          "overall": {
+            "n_queries": 60,
+            "ndcg_at_10": 5.23,
+            "mrr_at_10": 3.77,
+            "recall_at_10": 10.0,
+            "recall_at_1": 1.67
+          },
+          "by_depth": {
+            "start": {
+              "n_queries": 20,
+              "ndcg_at_10": 4.94,
+              "mrr_at_10": 3.33,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "middle": {
+              "n_queries": 20,
+              "ndcg_at_10": 3.6,
+              "mrr_at_10": 1.71,
+              "recall_at_10": 10.0,
+              "recall_at_1": 0.0
+            },
+            "end": {
+              "n_queries": 20,
+              "ndcg_at_10": 7.15,
+              "mrr_at_10": 6.25,
+              "recall_at_10": 10.0,
+              "recall_at_1": 5.0
+            }
+          }
+        }
+      },
+      "status": "ok"
+    }
+  }
+}

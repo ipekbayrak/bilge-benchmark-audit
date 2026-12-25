@@ -187,3 +187,35 @@ Ortam: `NVIDIA A100-SXM4-40GB` · `do_sample=False`, `batch_size=32`, resmî mod
 
 `ggml-org/llama.cpp#35824` ile `conversion/llama.py` içinde çift yönlü `LlamaModel` (`is_causal: false`) embedding modellerinin `LLAMA_EMBED` olarak dönüştürülmesi, `rope_freqs.weight` eşleme hatasının giderilmesi ve `1_Pooling/config.json` havuzlama bilgisinin yazılması sağlandı. `macOS arm64 Metal` üzerinde `llama-embedding` çıktıları PyTorch FP32 `SentenceTransformer` referansıyla doğrulandı (`GGUF F16` en düşük kosinüs `1.000000`, `Q8_0` `0.999949`, `Q4_K_M` `0.993256`).
 
+---
+
+## 14. `Bilge-embedding-1B` Kurumsal RAG Sıkıştırma ve 512–16K Uzun Belge Retrieval Analizi
+
+4 resmî Türkçe MTEB Retrieval görevinde (`TurkishRAGEval_Passages`, `TurHistQuadRetrieval`, `BelebeleRetrieval_TR`, `XQuADRetrieval_TR`) 5 model BF16 ile ölçüldü ([`bilge_embed_enterprise_rag.json`](bilge_embed_enterprise_rag.json), [`bilge_embed_longctx_v2.json`](bilge_embed_longctx_v2.json)):
+
+* **1-bit Binary sıkıştırma (32× daha az RAM):** `Bilge-embedding-1B` 1 milyon vektörde `8,19 GB -> 0,256 GB` bellekle `%80,59` nDCG@10 verdi (FP32 `%80,18`'in üzerinde; 3,2× büyük `Qwen3-Embedding-4B` binary `%80,54`'ü geçip `5,0×` hızlı: `465` vs `93 belge/sn`). Aynı 1-bit sıkıştırmada `multilingual-e5-large-instruct` `%79,25 -> %59,04` (`-20,2` puan) ve `bge-m3` `%78,56 -> %75,34` (`-3,2` puan) düştü.
+* **Matryoshka / Int8:** `1024d` FP32 `%80,20` (kayıpsız, 2× küçük), `512d` FP32 `%79,22` (`Qwen3-4B` `512d` `%79,16`'dan yüksek), `Int8` `%80,17`.
+* **Uzun belge (`Belebele_TR` paragrafı + Vikipedi samanlığı, 100 belge):** `Bilge-embedding-1B` paragraf–`2K` aralığında tüm modellerin önünde (`%99,4 -> %56,6 @ 512 -> %38,6 @ 1K -> %24,4 @ 2K`; 512 tokende `Qwen3-4B`'ye `+14,5` puan fark). `4K–16K`'da mean-pooling seyrelmesiyle tek-vektör retrieval düştüğünden (`%12,3 -> %10,7 -> %5,0`), `150–512` token parçalama + 1-bit Binary en verimli mimari olarak ölçüldü.
+
+---
+
+## 15. `Bilge-gemma3-27b-translate` Çift Yönlü (`EN↔TR`) ve Uzun Paragraf Denetimi (4 Model)
+
+`FLORES-200 devtest` (`1.012×2`), `NTREX-128` (`600×2`) ve 5 cümlelik haber paragraflarında (`100×2`) 4 model karşılaştırıldı ([`bilge27b_translate_full_eval.json`](bilge27b_translate_full_eval.json)):
+
+* **`TR->EN` liderliği:** `Bilge-gemma3-27b-translate` (`NF4`) model kartında yer almayan `TR->EN` yönünde taban `Gemma-3-27B-it`'i `FLORES`'ta `+2,32` BLEU (`40,53` vs `38,21`), `NTREX`'te `+4,71` BLEU (`36,51` vs `31,80`), uzun paragraflarda `+4,90` BLEU (`33,46` vs `28,56`) geçti.
+* **Uzun paragraf dayanıklılığı:** `NLLB-200-3.3B` 5 cümlelik paragraflarda `%31,0` ciddi atlama ve `%6,0` tekrar döngüsüyle `13,04 / 21,06` BLEU'ya çökerken, `Bilge-27B` `%0,0` atlama ve `%0,0` döngüyle `20,75 / 33,46` BLEU korudu.
+
+---
+
+## 16. `Bilge-9B-base` 7 Topluluk Modeli `IFEval_tr` ve 4 Kontrollü Sıfır-Unutmalı SFT Reçetesi
+
+`Kervan-Bilge-9B-Instruct` ve `Bitig-Bilge-9B-Instruct-Tools` eklenerek 7 topluluk modelinin tamamı BF16 + 350 soruluk deterministik Türkçe `IFEval_tr` üzerinde ölçüldü ([`bilge9b_zeroforget_sft.json`](bilge9b_zeroforget_sft.json)):
+
+* **7/7 topluluk modelinde unutma:** `Kervan` (`IFEval %64,0`, `GSM8K %66,79`, `TrMMLU %49,22/%49,44`, `HS %60,62`, `-5,53`), `Kivilcim` (`IFEval %56,9`, `HS %58,43`, `-7,72`), `Talimat` (`IFEval %44,0`, `HS %61,07`, `-5,08`), `RaceOfTech` (`%35,7`), `KTS-Reasoning` (`%35,4`), `Bitig` (`%34,6`), `KTS-Sohbet` (`%34,3`).
+* **4 kontrollü BF16 LoRA (`r=32`) SFT reçetesi:**
+  1. `Reçete A` (tam dizi kaybı, 3,2K temiz TR): `HS %67,12` (unutma yok) ama `TrMMLU 0s %36,44` (`-3,45`), `GSM8K %54,44` (`-3,33`), `IFEval %23,4`.
+  2. `Reçete B` (yalnız-asistan kaybı): `TrMMLU 0s %36,44 -> %42,44` (`+6,00` puan), `ARC-MC %71,42`, `PIQA %73,83`, `IFEval %25,4`, `HS %66,02`.
+  3. `Reçete C` (`+ %20 BILGE-Wiki-Tr-Plus` / `BILGE-Synthetic-Math` replay): `GSM8K %54,21 -> %57,16` (`+2,95` puan geri kazanım), `HS %66,99` (`+0,84`).
+  4. `Reçete D` (`WiSE-FT 0.7 × C + 0.3 × Taban`, ek eğitim `0 sn`): `IFEval %24,0 -> %30,6` (`+6,6` puan; inst-strict `%36,6`), `TrMMLU 0s %40,67`, `HS %66,22` (`+0,07`), `PIQA %73,07` (`+0,71`).
+

@@ -164,7 +164,8 @@ def build_chart2_embed_longctx() -> Path | None:
         ax.plot(xs, ys, color=col, linewidth=lw, marker=mk, markersize=6, label=lab)
         if "Bilge" in mid:
             for xi, yi in zip(xs, ys):
-                ax.text(xi, yi + 1.8, f"{yi:.1f}", ha="center", fontsize=8, fontweight="bold", color=col)
+                dy = -3.8 if yi < 10 else 2.2
+                ax.text(xi, yi + dy, f"{yi:.1f}", ha="center", fontsize=8.2, fontweight="bold", color=col)
 
     ax.set_xticks(xs)
     ax.set_xticklabels(xlabels)
@@ -217,11 +218,11 @@ def build_chart3_translate() -> Path | None:
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(slabels, fontsize=8.5)
-    ymin = 70 if has_comet else 40
-    ax1.set_ylim(ymin, 100 if has_comet else 80)
+    ymin = 70 if has_comet else 35
+    ax1.set_ylim(ymin, 100 if has_comet else 76)
     ax1.set_ylabel(metric_label)
     ax1.set_title(f"A. Çift Yönlü EN↔TR Çeviri Kalitesi ({metric_label})")
-    ax1.legend(loc="lower right", fontsize=8)
+    ax1.legend(loc="upper right", ncol=2, fontsize=8, frameon=True)
 
     # Right panel: Long-Paragraph BLEU & Severe Omission Failure Rate (NLLB collapse vs Bilge-27B stability)
     m_names = [short.get(m["model"], m["model"]) for m in valid]
@@ -263,61 +264,98 @@ def build_chart4_zeroforget() -> Path | None:
     if not any(v.get("status") == "ok" for v in recipes.values()):
         return None
 
-    fig, ax = plt.subplots(figsize=(10.2, 5.4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2), gridspec_kw={"width_ratios": [1.15, 1.15]})
 
-    # Base model reference
+    # Panel A: Hellaswag-TR acc_norm (Retention) vs IFEval_tr prompt-strict across 7 community models + 4 recipes
     base_hs = 66.15
-    base_avg_gain_bench = (39.89 + 68.86 + 57.77) / 3.0
-    ax.axvline(base_hs, color="#555555", linestyle="--", linewidth=1.2, alpha=0.7)
-    ax.scatter([base_hs], [base_avg_gain_bench], color="#222222", marker="*", s=220, zorder=6, label="Bilge-9B-base (Taban)")
-    ax.annotate("Bilge-9B-base\n(HS 66.2%)", (base_hs, base_avg_gain_bench), xytext=(base_hs - 2.3, base_avg_gain_bench - 1.6), fontsize=8.5, fontweight="bold")
+    ax1.axvline(base_hs, color="#444444", linestyle="--", linewidth=1.2, alpha=0.8)
+    ax1.text(base_hs - 0.15, 67.5, "Taban HS\n(%66.15)", ha="right", va="top", fontsize=7.8, color="#444444", fontweight="bold")
+    ax1.axvspan(57.5, base_hs, color="#FDECEA", alpha=0.35, zorder=0)
+    ax1.axvspan(base_hs, 68.2, color="#EBF7F2", alpha=0.45, zorder=0)
 
-    # 5 previous community models + 2 new community models
     comm_pts = []
+    prev_ife = zf.get("part1_prev_community_ifeval", {})
+    short_map = {
+        "merterbak/Kivilcim-Bilge-9B-Instruct-TR": ("Kivilcim", (0.2, -1.8)),
+        "DenizDius/Bilge-9B-Talimat": ("Talimat", (0.2, 0.8)),
+        "AlperKTS/KTS-Bilge-9B-Reasoning": ("KTS-Reason", (-1.5, 1.8)),
+        "AlperKTS/KTS-Bilge-9B-Sohbet": ("KTS-Sohbet", (-1.5, -2.8)),
+        "tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2": ("RaceOfTech", (0.2, 1.0)),
+        "mesutfelat/Kervan-Bilge-9B-Instruct": ("Kervan", (0.25, -0.5)),
+        "ardacik/Bitig-Bilge-9B-Instruct-Tools": ("Bitig-Tools", (0.2, -2.5)),
+    }
     for mid, m in comm.get("models", {}).items():
-        if m.get("status") == "ok":
-            r = m["results"]
-            hs = r["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
-            gain = (m["turkishmmlu"]["0shot"]["overall_acc_pct"] + r["bilge_arc_challenge_tr_mc"]["acc,none"] * 100.0 + r["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0) / 3.0
-            comm_pts.append((mid.split("/")[-1], hs, gain))
+        if m.get("status") == "ok" and mid in prev_ife and prev_ife[mid].get("status") == "ok":
+            hs = m["results"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
+            ife = prev_ife[mid]["prompt_strict_acc"]
+            comm_pts.append((mid, hs, ife))
     for mid, m in zf.get("part1_new_community_full", {}).items():
         if m.get("status") == "ok":
-            r = m["lm_eval"]
-            hs = r["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
-            gain = (m["turkishmmlu"]["0shot"]["overall_acc_pct"] + r["bilge_arc_challenge_tr_mc"]["acc,none"] * 100.0 + r["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0) / 3.0
-            comm_pts.append((mid.split("/")[-1], hs, gain))
+            hs = m["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
+            ife = m["ifeval_tr"]["prompt_strict_acc"]
+            comm_pts.append((mid, hs, ife))
 
-    if comm_pts:
-        ax.scatter([x[1] for x in comm_pts], [x[2] for x in comm_pts], color="#D95F02", s=85, zorder=5, label="Topluluk İnce Ayarlı Modeller (BF16)")
-        for name, hs, g in comm_pts:
-            short_n = name.replace("Bilge-9B-", "").replace("-Bilge-9B", "")
-            ax.annotate(short_n, (hs, g), xytext=(hs - 0.15, g + 0.45), fontsize=7.5, color="#B24A00")
+    ax1.scatter([x[1] for x in comm_pts], [x[2] for x in comm_pts], color="#D95F02", s=85, zorder=5, edgecolors="white", linewidth=0.8, label="7 Topluluk İnce Ayarı (BF16)")
+    for mid, hs, ife in comm_pts:
+        sname, (dx, dy) = short_map.get(mid, (mid.split("/")[-1], (0.2, 0.8)))
+        ax1.annotate(sname, (hs, ife), xytext=(hs + dx, ife + dy), fontsize=8, color="#A84300", fontweight="bold")
 
-    # Controlled recipes
-    rec_labels = {
-        "recipe_a_full_loss": "Reçete A: Standart SFT",
-        "recipe_b_assistant_only": "Reçete B: Yalnız-Asistan",
-        "recipe_c_assistant_plus_20pct_replay": "Reçete C: Asistan + %20 BİLGE Replay",
-        "recipe_d_recipe_c_wiseft_0.7": "Reçete D: Reçete C + WiSE-FT (0.7)",
-    }
+    rec_meta = [
+        ("recipe_a_full_loss", "Reçete A", (-0.85, -3.2)),
+        ("recipe_b_assistant_only", "Reçete B", (-1.5, 1.4)),
+        ("recipe_c_assistant_plus_20pct_replay", "Reçete C", (0.15, 1.3)),
+        ("recipe_d_recipe_c_wiseft_0.7", "Reçete D (WiSE-FT)", (-2.2, 1.8)),
+    ]
     r_pts = []
-    for rkey, rlabel in rec_labels.items():
+    for rkey, rlab, off in rec_meta:
         m = recipes.get(rkey, {})
-        if m.get("status") != "ok":
-            continue
-        r = m["lm_eval"]
-        hs = r["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
-        gain = (m["turkishmmlu"]["0shot"]["overall_acc_pct"] + r["bilge_arc_challenge_tr_mc"]["acc,none"] * 100.0 + r["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0) / 3.0
-        r_pts.append((rlabel, hs, gain))
-    if r_pts:
-        ax.scatter([x[1] for x in r_pts], [x[2] for x in r_pts], color="#0B6E4F", marker="D", s=110, zorder=7, edgecolors="white", linewidth=0.8, label="Kontrollü Açık SFT Reçeteleri (BF16 LoRA)")
-        for lab, hs, g in r_pts:
-            ax.annotate(lab, (hs, g), xytext=(hs + 0.2, g + 0.35), fontsize=8, fontweight="bold", color="#0B6E4F")
+        if m.get("status") == "ok":
+            hs = m["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0
+            ife = m["ifeval_tr"]["prompt_strict_acc"]
+            r_pts.append((rlab, hs, ife, off))
 
-    ax.set_xlabel("Hellaswag-TR acc_norm (%) — Sağda Unutma Yok (Taban = %66.15)")
-    ax.set_ylabel("Ortalama Kazanım Skoru: (TrMMLU 0s + ARC-MC + GSM8K-TR) / 3 (%)")
-    ax.set_title("Bilge-9B Post-Training Pareto Sınırı: Yetenek Kazanımı vs. Felaket Unutması")
-    ax.legend(loc="lower left", fontsize=8.5, frameon=True)
+    ax1.scatter([x[1] for x in r_pts], [x[2] for x in r_pts], color="#0B6E4F", marker="D", s=95, zorder=6, edgecolors="white", linewidth=0.8, label="Kontrollü Sıfır-Unutma Reçeteleri (LoRA)")
+    for rlab, hs, ife, (dx, dy) in r_pts:
+        ax1.annotate(rlab, (hs, ife), xytext=(hs + dx, ife + dy), fontsize=8, color="#0B6E4F", fontweight="bold")
+
+    ax1.set_xlim(57.8, 68.5)
+    ax1.set_ylim(17, 71)
+    ax1.set_xlabel("Hellaswag-TR acc_norm (%) — Sağda Unutma Yok")
+    ax1.set_ylabel("Türkçe IFEval_tr Prompt-Strict Doğruluk (%)")
+    ax1.set_title("A. 7 Topluluk Modeli vs. Sıfır-Unutma SFT Sınırı")
+    ax1.legend(loc="lower left", fontsize=8, frameon=True)
+
+    # Panel B: Step-by-step Controlled Ablation across 4 key metrics
+    stages = [
+        ("Taban\nBilge-9B", 66.15, 57.77, 39.89, 0.0),
+        ("Reçete A\nFull Loss", recipes["recipe_a_full_loss"]["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0, recipes["recipe_a_full_loss"]["lm_eval"]["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0, recipes["recipe_a_full_loss"]["turkishmmlu"]["0shot"]["overall_acc_pct"], recipes["recipe_a_full_loss"]["ifeval_tr"]["prompt_strict_acc"]),
+        ("Reçete B\nAsistan-Only", recipes["recipe_b_assistant_only"]["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0, recipes["recipe_b_assistant_only"]["lm_eval"]["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0, recipes["recipe_b_assistant_only"]["turkishmmlu"]["0shot"]["overall_acc_pct"], recipes["recipe_b_assistant_only"]["ifeval_tr"]["prompt_strict_acc"]),
+        ("Reçete C\n+%20 Replay", recipes["recipe_c_assistant_plus_20pct_replay"]["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0, recipes["recipe_c_assistant_plus_20pct_replay"]["lm_eval"]["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0, recipes["recipe_c_assistant_plus_20pct_replay"]["turkishmmlu"]["0shot"]["overall_acc_pct"], recipes["recipe_c_assistant_plus_20pct_replay"]["ifeval_tr"]["prompt_strict_acc"]),
+        ("Reçete D\nWiSE-FT 0.7", recipes["recipe_d_recipe_c_wiseft_0.7"]["lm_eval"]["bilge_hellaswag_tr"]["acc_norm,none"] * 100.0, recipes["recipe_d_recipe_c_wiseft_0.7"]["lm_eval"]["bilge_gsm8k_tr"]["exact_match,strict-match"] * 100.0, recipes["recipe_d_recipe_c_wiseft_0.7"]["turkishmmlu"]["0shot"]["overall_acc_pct"], recipes["recipe_d_recipe_c_wiseft_0.7"]["ifeval_tr"]["prompt_strict_acc"]),
+    ]
+    x = np.arange(len(stages))
+    w = 0.20
+    metrics = [
+        ("Hellaswag-TR (norm)", [s[1] for s in stages], "#0B6E4F"),
+        ("GSM8K-TR (5s)", [s[2] for s in stages], "#2B59C3"),
+        ("TurkishMMLU (0s)", [s[3] for s in stages], "#D95F02"),
+        ("IFEval_tr (strict)", [s[4] for s in stages], "#7570B3"),
+    ]
+    for idx, (mlab, vals, col) in enumerate(metrics):
+        off = (idx - 1.5) * w
+        bars = ax2.bar(x + off, vals, w, label=mlab, color=col, alpha=0.92)
+        for bi, b in enumerate(bars):
+            if b.get_height() > 0:
+                ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.8, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=6.6, rotation=0)
+
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([s[0] for s in stages], fontsize=8.2)
+    ax2.set_ylim(0, 79)
+    ax2.set_ylabel("Doğruluk (%)")
+    ax2.set_title("B. Kontrollü SFT Ablasyonu (Aynı 3.2K Veri, BF16 LoRA r=32)")
+    ax2.legend(loc="upper right", ncol=2, fontsize=7.6, frameon=True)
+
+    fig.suptitle("BILGEM-AI/Bilge-9B-base — 7 Topluluk Modeli İncelemesi ve Sıfır-Unutmalı SFT Reçete Ablasyonu", fontsize=11.5, fontweight="bold", y=1.01)
     fig.tight_layout()
     out = FIGS / "chart4_bilge9b_zeroforget_pareto.png"
     fig.savefig(out, bbox_inches="tight")

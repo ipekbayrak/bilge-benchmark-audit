@@ -97,31 +97,72 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 2. **5-way cyclic choice-order permutation (4,500 passes, BF16):** `Bilge-9B-base` shows strong `A/C` prior bias (`A: 29.6%`, `B: 21.9%`, `C: 28.1%`, `D: 11.5%`, `E: 8.8%`) and `14.78%` 5-shift content consistency (vs `Qwen3-8B-Base` `46.78%`). Cyclic log-prob debiasing alone lifts `Bilge-9B-base` from `40.89%` to `44.78%` (`+3.89` pts; `Qwen3-8B-Base` `60.22% -> 64.67%`).
 3. **Zero-overlap format-only QLoRA (1,200 examples from 21 disjoint `malhajar/mmlu_tr-v0.2` subjects, answer-token-only loss, NF4):** lifts `Bilge-9B-base` on `TurkishMMLU 0-shot` from `39.89%` to `48.78%` (`+8.89` pts; `5-shot: 47.22%`) and `ARC-TR MC` from `68.86%` to `76.02%` (`+7.16` pts) with no forgetting on `ARC-TR Cloze` (`48.04% / 49.66%`), `Hellaswag-TR` (`59.46% / 67.05%`), or `PIQA-TR` (`73.29% / 73.94%`).
 
-## Community `Bilge-9B-base` Fine-Tunes Comparison (BF16, `NVIDIA A100`)
+## Community `Bilge-9B-base` Fine-Tunes (7 Models) & Zero-Forgetting SFT Ablation (BF16, `NVIDIA A100`)
 
-5 public safetensors fine-tunes evaluated in BF16 under the identical base completion protocol (`scripts/colab_bilge9b_community_eval.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json)):
+7 public safetensors fine-tunes evaluated in BF16 on the identical 6-benchmark base completion protocol plus native-chat deterministic Turkish instruction following (`turkishai/IFEval_tr`, 350 verifiable prompts), alongside 4 controlled BF16 LoRA (`r=32`) post-training recipes (`scripts/colab_bilge9b_community_eval.py`, `scripts/colab_bilge9b_zeroforget_sft.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json), [`reports/bilge9b_zeroforget_sft.json`](reports/bilge9b_zeroforget_sft.json)):
 
-| Model (BF16) | ARC-C (`acc / norm`) | ARC-MC | Hellaswag-TR (`acc / norm`) | PIQA-TR (`acc / norm`) | GSM8K-TR (`strict / flex`, 5s) | TurkishMMLU (`0s / 5s`) |
-|---|---:|---:|---:|---:|---:|---:|
-| `BILGEM-AI/Bilge-9B-base` *(base)* | 44.62% / 46.76% | 68.86% | **59.33% / 66.15%** | 71.71% / 72.36% | 57.77% / 58.00% | 39.89% / 46.44% |
-| `merterbak/Kivilcim-Bilge-9B-Instruct-TR` | 45.99% / 46.67% | 73.38% | 52.45% / 58.43% | 73.12% / 73.12% | **64.14% / 64.22%** | **47.00%** / 46.78% |
-| `DenizDius/Bilge-9B-Talimat` | 44.37% / 46.76% | 70.48% | 54.76% / 61.07% | 72.42% / 73.07% | 60.05% / 61.18% | 46.11% / **48.33%** |
-| `AlperKTS/KTS-Bilge-9B-Reasoning` | 44.20% / 47.53% | 68.34% | 55.79% / 62.42% | 72.52% / 73.39% | 56.41% / 56.41% | 41.11% / 46.33% |
-| `AlperKTS/KTS-Bilge-9B-Sohbet` | **46.67% / 47.87%** | **73.46%** | 55.08% / 61.97% | 72.47% / **74.16%** | 60.80% / 60.73% | 45.33% / 47.89% |
-| `tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2` | 44.88% / 47.78% | 70.82% | 57.40% / 63.71% | 72.09% / 73.45% | 58.83% / 58.98% | 41.56% / 47.67% |
+![Bilge-9B 7 Community Models and Zero-Forgetting SFT Ablation](reports/figures/chart4_bilge9b_zeroforget_pareto.png)
 
-*Note: Evaluated with the base completion prompt (without model-specific chat templates or reasoning tags) for direct comparability against `Bilge-9B-base`.*
+| Model / Recipe (BF16) | ARC-C (`acc / norm`) | ARC-MC | Hellaswag-TR (`acc / norm`) | PIQA-TR (`acc / norm`) | GSM8K-TR (`strict`, 5s) | TurkishMMLU (`0s / 5s`) | `IFEval_tr` (`prompt / inst`) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `BILGEM-AI/Bilge-9B-base` *(base)* | 44.62% / 46.76% | 68.86% | 59.33% / **66.15%** | 71.71% / 72.36% | 57.77% | 39.89% / 46.44% | — |
+| `mesutfelat/Kervan-Bilge-9B-Instruct` | 45.22% / **48.04%** | 73.38% | 53.02% / 60.62% | 71.82% / 72.36% | **66.79%** | **49.22% / 49.44%** | **64.0% / 74.0%** |
+| `merterbak/Kivilcim-Bilge-9B-Instruct-TR` | 45.99% / 46.67% | 73.38% | 52.45% / 58.43% | 73.12% / 73.12% | 64.14% | 47.00% / 46.78% | 56.9% / 64.9% |
+| `DenizDius/Bilge-9B-Talimat` | 44.37% / 46.76% | 70.48% | 54.76% / 61.07% | 72.42% / 73.07% | 60.05% | 46.11% / 48.33% | 44.0% / 53.6% |
+| `tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2` | 44.88% / 47.78% | 70.82% | 57.40% / 63.71% | 72.09% / 73.45% | 58.83% | 41.56% / 47.67% | 35.7% / 44.3% |
+| `AlperKTS/KTS-Bilge-9B-Reasoning` | 44.20% / 47.53% | 68.34% | 55.79% / 62.42% | 72.52% / 73.39% | 56.41% | 41.11% / 46.33% | 35.4% / 45.6% |
+| `ardacik/Bitig-Bilge-9B-Instruct-Tools` | 44.97% / 47.27% | 71.08% | 56.37% / 62.74% | 72.63% / 73.23% | 54.89% | 44.44% / 45.00% | 34.6% / 44.4% |
+| `AlperKTS/KTS-Bilge-9B-Sohbet` | **46.67%** / 47.87% | **73.46%** | 55.08% / 61.97% | 72.47% / **74.16%** | 60.80% | 45.33% / 47.89% | 34.3% / 43.5% |
+| *Recipe A:* Full-sequence SFT (`3.2K` clean TR) | 44.28% / 47.61% | 70.56% | **59.65% / 67.12%** | 71.98% / 73.18% | 54.44% | 36.44% / 46.44% | 23.4% / 32.8% |
+| *Recipe B:* Assistant-only SFT (`3.2K` clean TR) | 45.65% / 47.35% | 71.42% | 59.46% / 66.02% | 72.63% / 73.83% | 54.21% | 42.44% / 46.44% | 25.4% / 34.3% |
+| *Recipe C:* Assistant-only + 20% BİLGE Wiki/Math Replay | 44.62% / 46.76% | 70.14% | 59.07% / **66.99%** | 71.93% / 73.12% | 57.16% | 39.33% / 45.67% | 24.0% / 32.8% |
+| *Recipe D:* WiSE-FT (`0.7 × Recipe C + 0.3 × Base`, 0s train) | 44.54% / 47.10% | 69.71% | 59.59% / **66.22%** | 72.31% / 73.07% | 55.72% | 40.67% / 46.11% | **30.6% / 36.6%** |
 
-## `BILGEM-AI/Bilge-embedding-1B` Official MTEB Turkish Suite (23 Tasks, BF16)
+Key findings:
+- **7/7 community fine-tunes** drop `-2.44` to `-7.72` pts on `Hellaswag-TR acc_norm`, with forgetting correlating strongly with instruction strength (`Kervan` `64.0%` IFEval / `-5.53` HS; `Kivilcim` `56.9%` / `-7.72` HS).
+- **Controlled mechanism:** (1) Assistant-only masking lifts `TurkishMMLU 0-shot` by `+6.00` pts (`36.44% -> 42.44%`); (2) 20% native `BILGE-Wiki-Tr-Plus` + `BILGE-Synthetic-Math` replay recovers `GSM8K-TR` (`54.21% -> 57.16%`, `+2.95` pts) while keeping `Hellaswag-TR` above base (`66.99%`, `+0.84`); (3) zero-cost WiSE-FT (`α=0.7`) lifts `IFEval_tr` (`24.0% -> 30.6%`, `+6.6` pts) while preserving `Hellaswag-TR` (`66.22%`) and `PIQA-TR` (`73.07%`) above base.
+
+## `BILGEM-AI/Bilge-embedding-1B` Official MTEB Suite, Enterprise RAG Compression & Long-Context Retrieval
 
 Registered in [`embeddings-benchmark/mteb#6550`](https://github.com/embeddings-benchmark/mteb/pull/6550) with official results submitted in [`embeddings-benchmark/results#965`](https://github.com/embeddings-benchmark/results/pull/965) ([`reports/mteb_bilge_embedding_1b_23tasks.json`](reports/mteb_bilge_embedding_1b_23tasks.json)):
 
 - **`MTEB(Multilingual, v2.2)` Turkish / TR-EN (10 tasks):** Mean (task) `82.53%` | Mean (task type) `78.32%`
 - **All 23 Turkish MTEB tasks:** Mean (task) `73.11%` | Mean (task type) `73.59%` (`BitextMining` `93.54%`, `PairClassification` `83.19%`, `STS` `74.81%`, `Classification` `68.41%`, `Retrieval` `66.96%`, `Clustering` `54.66%`)
 
-## `BILGEM-AI/Bilge-gemma3-27b-translate` Quantization on `EA-MT-Benchmark-1375`
+### Enterprise RAG Compression (FP32 / Int8 / Matryoshka / 1-bit Binary) & 512–16K Long-Document Retrieval (`NVIDIA A100`, 5 Models)
 
-Evaluated on all 1,375 EN→TR items (`NVIDIA A100-SXM4-40GB`, `do_sample=False`, `batch_size=32`, [`reports/eamt_27b_summary.json`](reports/eamt_27b_summary.json)):
+Measured across 4 official Turkish MTEB Retrieval benchmarks (`TurkishRAGEval_Passages`, `TurHistQuadRetrieval`, `BelebeleRetrieval_TR`, `XQuADRetrieval_TR`) and a controlled Belebele-in-Wikipedia long-document retrieval benchmark (`scripts/colab_bilge_embed_enterprise_rag.py`, `scripts/colab_bilge_embed_longctx_v2.py`, [`reports/bilge_embed_enterprise_rag.json`](reports/bilge_embed_enterprise_rag.json), [`reports/bilge_embed_longctx_v2.json`](reports/bilge_embed_longctx_v2.json)):
+
+![Bilge-embedding-1B Enterprise RAG Compression Analysis](reports/figures/chart1_bilge_embed_compression.png)
+
+| Model (BF16) | Dim | VRAM / Speed (`doc/s`) | FP32 Full (`nDCG@10`) | `512d` FP32 | Int8 Full (`4×` smaller) | **1-bit Binary (`32×` smaller)** | `1M` Binary RAM |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`BILGEM-AI/Bilge-embedding-1B`** | 2048 | 2.36 GB / **465** | 80.18% | **79.22%** | 80.17% | **80.59%** | **0.256 GB** |
+| `Qwen/Qwen3-Embedding-4B` *(3.2× larger)* | 2560 | 7.55 GB / 93 | **81.53%** | 79.16% | **81.54%** | 80.54% | 0.320 GB |
+| `intfloat/multilingual-e5-large-instruct` | 1024 | 1.05 GB / 998 | 79.25% | 77.94% | 79.42% | 59.04% *(-20.2)* | 0.128 GB |
+| `BAAI/bge-m3` | 1024 | 1.07 GB / 881 | 78.56% | 76.02% | 78.54% | 75.34% *(-3.2)* | 0.128 GB |
+| `Qwen/Qwen3-Embedding-0.6B` | 1024 | 1.12 GB / 297 | 69.28% | 68.93% | 69.29% | 66.72% *(-2.6)* | 0.128 GB |
+
+- **32× RAM reduction with zero loss:** `Bilge-embedding-1B` in 1-bit Binary (`0.256 GB` per 1M vectors vs `8.192 GB` FP32) achieves **`80.59%`** nDCG@10 — beating `Qwen3-Embedding-4B` binary (`80.54%`) while running **5.0× faster** (`465` vs `93 doc/s`) and using **3.2× less VRAM**. Truncating to `1024d` FP32 (`80.20%`) also preserves full accuracy at `2×` lower storage.
+
+![Long-Document Turkish Retrieval Decay 120 to 16K Tokens](reports/figures/chart2_bilge_embed_longctx.png)
+
+- **Long-document retrieval (`unpadded -> 16K` tokens, 100 Turkish docs):** `Bilge-embedding-1B` leads all 5 models from paragraph length up to `2K` tokens (`99.4% -> 56.6% @ 512 -> 38.6% @ 1K -> 24.4% @ 2K`, beating `Qwen3-Embedding-4B` by `+14.5` pts at `512` tokens). Beyond `4K` tokens, uniform mean pooling dilutes single-paragraph needles (`12.3% -> 10.7% -> 5.0%`), confirming that `150–512` token chunking paired with `Bilge-embedding-1B` 1-bit Binary is the optimal production Turkish RAG design.
+
+## `BILGEM-AI/Bilge-gemma3-27b-translate` — Bidirectional EN↔TR, Long-Paragraph Fidelity & Quantization Audit
+
+Evaluated on `EA-MT-Benchmark-1375` (`8-bit` vs `NF4`, [`reports/eamt_27b_summary.json`](reports/eamt_27b_summary.json)) and across 6 bidirectional benchmarks (`FLORES-200 devtest` 1,012×2, `NTREX-128` 600×2, and `200` 5-sentence news paragraphs, `scripts/colab_bilge27b_translate_full_eval.py`, [`reports/bilge27b_translate_full_eval.json`](reports/bilge27b_translate_full_eval.json)):
+
+![Bilge-gemma3-27b-translate Bidirectional and Long-Paragraph Audit](reports/figures/chart3_bilge27b_translate.png)
+
+| Model (`A100-40GB`) | FLORES `EN→TR` (`chrF++ / BLEU`) | FLORES `TR→EN` (`chrF++ / BLEU`) | NTREX `EN→TR` (`chrF++ / BLEU`) | NTREX `TR→EN` (`chrF++ / BLEU`) | LongPara `EN→TR` (`chrF++ / BLEU`) | LongPara `TR→EN` (`chrF++ / BLEU`) | Max LongPara Omission |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`Bilge-gemma3-27b-translate`** (`NF4`) | 55.66 / 25.91 | **64.01 / 40.53** | **53.41 / 23.01** | **61.03 / 36.51** | 52.32 / **20.75** | **60.76 / 33.46** | **0.0%** |
+| `unsloth/gemma-3-27b-it` (`NF4`) | **56.79 / 26.82** | 62.70 / 38.21 | 52.95 / 21.25 | 58.40 / 31.80 | **52.45** / 19.70 | 58.68 / 28.56 | **0.0%** *(1.0% loop)* |
+| `Qwen/Qwen3-14B` (`BF16`) | 50.58 / 19.56 | 60.85 / 35.40 | 47.73 / 16.57 | 55.90 / 27.77 | 48.83 / 16.56 | 56.71 / 24.89 | **0.0%** |
+| `facebook/nllb-200-3.3B` (`BF16`) | 55.93 / 26.59 | 63.57 / 40.27 | 51.78 / 20.50 | 60.03 / 35.14 | 39.04 / 13.04 | 46.69 / 21.06 | **31.0%** *(6.0% loop)* |
+
+`EA-MT-Benchmark-1375` (`1,375` EN→TR entity-aware sentences, `A100-40GB`):
 
 | Variant | Loaded / Peak VRAM | Throughput | M-ETA (`1,375`) | chrF++ | BLEU |
 |---|---:|---:|---:|---:|---:|
