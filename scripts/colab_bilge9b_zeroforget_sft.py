@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 from pathlib import Path
 
 OUT_DIR = Path(os.environ.get("OUT_DIR", "/content/out_zeroforget"))
@@ -133,10 +134,11 @@ def ensure_packages() -> None:
             need.append(pkg)
     if need:
         uv = subprocess.run(["which", "uv"], capture_output=True, text=True)
+        # Never pass -U so Colab's matched torch/torchvision CUDA wheels are not broken
         cmd = (
-            ["uv", "pip", "install", "--system", "-q", "-U", *need]
+            ["uv", "pip", "install", "--system", "-q", *need]
             if uv.returncode == 0
-            else [sys.executable, "-m", "pip", "install", "-q", "-U", *need]
+            else [sys.executable, "-m", "pip", "install", "-q", *need]
         )
         print("Installing packages:", need, flush=True)
         subprocess.run(cmd, check=True)
@@ -1002,6 +1004,7 @@ def main() -> None:
                         upload_file_hf(fp, f"bilge9b_recipe_c_lora/{fn}", tok)
 
         except Exception as e:
+            traceback.print_exc()
             print(f"  ERROR on {rname}: {e}", flush=True)
             out["part2_recipes"][rname] = {"status": "error", "error": str(e)}
         finally:

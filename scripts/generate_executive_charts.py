@@ -223,20 +223,25 @@ def build_chart3_translate() -> Path | None:
     ax1.set_title(f"A. Çift Yönlü EN↔TR Çeviri Kalitesi ({metric_label})")
     ax1.legend(loc="lower right", fontsize=8)
 
-    # Right panel: EA-MT-1375 M-ETA Entity Accuracy
+    # Right panel: Long-Paragraph BLEU & Severe Omission Failure Rate (NLLB collapse vs Bilge-27B stability)
     m_names = [short.get(m["model"], m["model"]) for m in valid]
-    meta_vals = [m["splits"]["eamt_en_tr"].get("m_eta_pct", 0.0) for m in valid]
-    num_vals = [m["splits"]["longpara_en_tr"].get("numeric_preservation_pct") or 0.0 for m in valid]
+    lp_en_bleu = [m["splits"]["longpara_en_tr"]["bleu"] for m in valid]
+    lp_tr_bleu = [m["splits"]["longpara_tr_en"]["bleu"] for m in valid]
+    lp_omit = [max(m["splits"]["longpara_en_tr"]["severe_omission_pct"], m["splits"]["longpara_tr_en"]["severe_omission_pct"]) for m in valid]
     x2 = np.arange(len(valid))
-    b_meta = ax2.bar(x2 - 0.18, meta_vals, 0.35, label="EA-MT-1375 M-ETA (%)", color="#0B6E4F", alpha=0.92)
-    b_num = ax2.bar(x2 + 0.18, num_vals, 0.35, label="Uzun Parag. Sayı Koruma (%)", color="#3A7CA5", alpha=0.85)
-    for b in list(b_meta) + list(b_num):
-        ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 1.0, f"{b.get_height():.1f}%", ha="center", va="bottom", fontsize=7.5)
+    b1 = ax2.bar(x2 - 0.18, lp_en_bleu, 0.35, label="Uzun Paragraf EN→TR BLEU", color="#3A7CA5", alpha=0.92)
+    b2 = ax2.bar(x2 + 0.18, lp_tr_bleu, 0.35, label="Uzun Paragraf TR→EN BLEU", color="#0B6E4F", alpha=0.92)
+    for b in list(b1) + list(b2):
+        ax2.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.6, f"{b.get_height():.1f}", ha="center", va="bottom", fontsize=7.8)
+    for xi, om in zip(x2, lp_omit):
+        lbl = f"Atlama: {om:.0f}%" if om > 0 else "Atlama: 0%"
+        col = "#C0392B" if om >= 5 else "#0B6E4F"
+        ax2.text(xi, 1.5, lbl, ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=col, bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": col, "alpha": 0.9})
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(m_names, fontsize=8, rotation=12)
-    ax2.set_ylim(0, 112)
-    ax2.set_ylabel("Doğruluk (%)")
-    ax2.set_title("B. Özel Ad (M-ETA) & Uzun Paragraf Sayısal Sadakat")
+    ax2.set_xticklabels(m_names, fontsize=8, rotation=10)
+    ax2.set_ylim(0, 41)
+    ax2.set_ylabel("BLEU")
+    ax2.set_title("B. Uzun 5-Cümlelik Paragraf Kalitesi ve Atlama Oranı")
     ax2.legend(loc="upper right", fontsize=8)
 
     fig.suptitle("BILGEM-AI/Bilge-gemma3-27b-translate — Çift Yönlü EN↔TR & Kurumsal Sadakat Denetimi", fontsize=11.5, fontweight="bold", y=1.01)
