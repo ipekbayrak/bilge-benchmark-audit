@@ -22,5 +22,6 @@
   "bilge_embedding_vllm_d8_comment": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/8",
   "bilge_embedding_enterprise_rag_discussion": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/11",
   "bilge27b_translate_bidirectional_discussion": "https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/6",
-  "bilge9b_zeroforget_d31_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31"
+  "bilge9b_zeroforget_d31_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31",
+  "hf_space_eval_explorer": "https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer"
 }

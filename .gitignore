@@ -11,3 +11,5 @@ venv/
 *.gguf
 *.bin
 tools/cloud/results/*/out/lm_eval_raw/**/samples_*.jsonl
+space_bilge_eval/vendor/
+space_bilge_eval/data/

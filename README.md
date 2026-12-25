@@ -3,6 +3,8 @@
 Data quality audit script, `lm-evaluation-harness` task definitions, and BF16 evaluation logs for `BILGEM-AI/Bilge-9B-base` and the five `BILGEM-AI` Turkish benchmark datasets.
 
 > *Built with Bilge / Bilge ile geliştirilmiştir.* Independent community work under the Bilge Community License (`bilge-community-1.0`); not affiliated with TÜBİTAK BİLGEM.
+>
+> **Interactive Explorer (Hugging Face Space):** https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer
 
 ## Repository Contents
 
@@ -13,6 +15,7 @@ Data quality audit script, `lm-evaluation-harness` task definitions, and BF16 ev
 | [`lm_eval_tasks/bilge_tr/`](lm_eval_tasks/bilge_tr/) | `lm-evaluation-harness` YAML tasks and `utils.py` for `ARC-Challenge-TR`, `Hellaswag-TR`, `PIQA-TR`, and `GSM8K-TR`. |
 | [`notebooks/bilge_9b_eval_colab.ipynb`](notebooks/bilge_9b_eval_colab.ipynb) | Self-contained Google Colab notebook for tokenizer checks and BF16 evaluation. |
 | [`tools/cloud/colabjob.py`](tools/cloud/colabjob.py) | CLI job runner wrapping `colab` CLI with SHA-256 verified output retrieval (`tools/cloud/LEDGER.jsonl`). |
+| [`space_bilge_eval/`](space_bilge_eval/) | Source code for the static Plotly.js Hugging Face Space ([`ipekbayrak/bilge-eval-explorer`](https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer)). |
 
 ## BF16 Results (`BILGEM-AI/Bilge-9B-base`)
 
