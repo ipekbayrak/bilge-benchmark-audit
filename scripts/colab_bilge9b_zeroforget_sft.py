@@ -25,6 +25,7 @@ Part 2 — Controlled 4-Recipe Zero-Forgetting SFT Ablation on BILGEM-AI/Bilge-9
 """
 from __future__ import annotations
 
+import argparse
 import ast
 import gc
 import json
@@ -822,6 +823,11 @@ def summarize_row(label: str, entry: dict) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--only-model", type=str, default=None, help="Evaluate a single community model on the exact 7-benchmark BF16 suite and exit.")
+    parser.add_argument("--out-name", type=str, default=None, help="Output JSON filename when using --only-model.")
+    args, _ = parser.parse_known_args()
+
     tok = setup_hf_token()
     ensure_packages()
     task_dir = ensure_pr5005_tasks()
@@ -841,6 +847,47 @@ def main() -> None:
     tm = TaskManager(include_path=str(task_dir))
     mc_bs = 16 if vram_gb >= 38 else 8
     gsm_bs = 32 if vram_gb >= 38 else 8
+
+    if args.only_model:
+        mid = args.only_model
+        slug = re.sub(r"[^A-Za-z0-9._-]+", "_", mid)
+        out_name = args.out_name or f"bilge9b_single_{slug}.json"
+        out_path = OUT_DIR / out_name
+        from huggingface_hub import HfApi
+        sha = HfApi(token=tok).model_info(mid).sha
+        prune_hf_model_cache()
+        print(f"\n=== [SINGLE] Full 7-Benchmark Eval: {mid} (sha={sha}) ===", flush=True)
+        model = None
+        try:
+            gc.collect()
+            torch.cuda.empty_cache()
+            tokenizer = AutoTokenizer.from_pretrained(mid)
+            model = AutoModelForCausalLM.from_pretrained(mid, dtype=torch.bfloat16, device_map="auto")
+            model.eval()
+            ev = eval_full_7_suite(model, tokenizer, tm, mmlu_data, ifeval_rows, mc_bs, gsm_bs, use_chatml_fallback=False)
+            ev["status"] = "ok"
+            ev["sha"] = sha
+            payload = {
+                "gpu": gpu_name,
+                "vram_gb": vram_gb,
+                "dtype": "bfloat16",
+                "transformers_version": transformers.__version__,
+                "lm_eval_version": lm_eval.__version__,
+                "model": mid,
+                "sha": sha,
+                "result": ev,
+            }
+            out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            upload_file_hf(out_path, out_name, tok)
+            print("\n=== SINGLE MODEL SUMMARY ===", flush=True)
+            print(summarize_row(mid, ev), flush=True)
+        finally:
+            if model is not None:
+                del model
+            gc.collect()
+            torch.cuda.empty_cache()
+            prune_hf_model_cache()
+        return
 
     out = {
         "gpu": gpu_name,
