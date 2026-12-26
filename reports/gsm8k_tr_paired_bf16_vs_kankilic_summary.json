@@ -1,0 +1,65 @@
+{
+  "task": "bilge_gsm8k_tr (5-shot, repetition_penalty=1.0, greedy)",
+  "bf16_model": "BILGEM-AI/Bilge-9B-base (NVIDIA L4, BF16, transformers 5.27.1, lm-eval 0.4.13)",
+  "gptq_model": "kanklc/KanKilic-9B-GPTQ-w4w8-hizli",
+  "gptq_sha": "1222514227a2cd88fc45a735014de6e0573375c9",
+  "gptq_run_meta": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "dtype": "bfloat16",
+    "load_mode": "CPU ModelCompressor.decompress_model -> vanilla Qwen3ForCausalLM (BF16)",
+    "batch_size": 32,
+    "transformers_version": "5.24.1",
+    "lm_eval_version": "0.4.13",
+    "elapsed_s": 1182.2,
+    "peak_vram_gb": 26.57
+  },
+  "note_prev_l4_run": {
+    "gpu": "NVIDIA L4",
+    "load_mode": "compressed-tensors default (on-the-fly)",
+    "batch_size": 8,
+    "strict_acc_pct": 55.27,
+    "flex_acc_pct": 55.19
+  },
+  "alignment": {
+    "n_questions": 1319,
+    "doc_hash_matches": 1319,
+    "prompt_hash_matches": 1319,
+    "identical_responses": 89
+  },
+  "strict_match": {
+    "n": 1319,
+    "bf16_correct": 762,
+    "bf16_acc_pct": 57.77,
+    "gptq_correct": 741,
+    "gptq_acc_pct": 56.18,
+    "diff_gptq_minus_bf16_pp": -1.59,
+    "paired_bootstrap_95ci_pp": [
+      -3.94,
+      0.76
+    ],
+    "both_correct": 628,
+    "only_bf16_correct": 134,
+    "only_gptq_correct": 113,
+    "both_wrong": 444,
+    "discordant_total": 247,
+    "mcnemar_exact_two_sided_p": 0.20308
+  },
+  "flexible_extract": {
+    "n": 1319,
+    "bf16_correct": 765,
+    "bf16_acc_pct": 58.0,
+    "gptq_correct": 742,
+    "gptq_acc_pct": 56.25,
+    "diff_gptq_minus_bf16_pp": -1.74,
+    "paired_bootstrap_95ci_pp": [
+      -4.17,
+      0.61
+    ],
+    "both_correct": 628,
+    "only_bf16_correct": 137,
+    "only_gptq_correct": 114,
+    "both_wrong": 440,
+    "discordant_total": 251,
+    "mcnemar_exact_two_sided_p": 0.16482
+  }
+}
