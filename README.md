@@ -100,9 +100,9 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 2. **5-way cyclic choice-order permutation (4,500 passes, BF16):** `Bilge-9B-base` shows strong `A/C` prior bias (`A: 29.6%`, `B: 21.9%`, `C: 28.1%`, `D: 11.5%`, `E: 8.8%`) and `14.78%` 5-shift content consistency (vs `Qwen3-8B-Base` `46.78%`). Cyclic log-prob debiasing alone lifts `Bilge-9B-base` from `40.89%` to `44.78%` (`+3.89` pts; `Qwen3-8B-Base` `60.22% -> 64.67%`).
 3. **Zero-overlap format-only QLoRA (1,200 examples from 21 disjoint `malhajar/mmlu_tr-v0.2` subjects, answer-token-only loss, NF4):** lifts `Bilge-9B-base` on `TurkishMMLU 0-shot` from `39.89%` to `48.78%` (`+8.89` pts; `5-shot: 47.22%`) and `ARC-TR MC` from `68.86%` to `76.02%` (`+7.16` pts) with no forgetting on `ARC-TR Cloze` (`48.04% / 49.66%`), `Hellaswag-TR` (`59.46% / 67.05%`), or `PIQA-TR` (`73.29% / 73.94%`).
 
-## Community `Bilge-9B-base` Fine-Tunes (7 Models) & Zero-Forgetting SFT Ablation (BF16, `NVIDIA A100`)
+## Community `Bilge-9B-base` Fine-Tunes (8 Models) & Zero-Forgetting SFT Ablation (BF16)
 
-7 public safetensors fine-tunes evaluated in BF16 on the identical 6-benchmark base completion protocol plus native-chat deterministic Turkish instruction following (`turkishai/IFEval_tr`, 350 verifiable prompts), alongside 4 controlled BF16 LoRA (`r=32`) post-training recipes (`scripts/colab_bilge9b_community_eval.py`, `scripts/colab_bilge9b_zeroforget_sft.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json), [`reports/bilge9b_zeroforget_sft.json`](reports/bilge9b_zeroforget_sft.json)):
+8 public safetensors fine-tunes evaluated in BF16 on the identical 6-benchmark base completion protocol plus native-chat deterministic Turkish instruction following (`turkishai/IFEval_tr`, 350 verifiable prompts), alongside 4 controlled BF16 LoRA (`r=32`) post-training recipes (`scripts/colab_bilge9b_community_eval.py`, `scripts/colab_bilge9b_zeroforget_sft.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json), [`reports/bilge9b_zeroforget_sft.json`](reports/bilge9b_zeroforget_sft.json), [`reports/bilge9b_risyasin_v01.json`](reports/bilge9b_risyasin_v01.json)):
 
 ![Bilge-9B 7 Community Models and Zero-Forgetting SFT Ablation](reports/figures/chart4_bilge9b_zeroforget_pareto.png)
 
@@ -112,6 +112,7 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 | `mesutfelat/Kervan-Bilge-9B-Instruct` | 45.22% / **48.04%** | 73.38% | 53.02% / 60.62% | 71.82% / 72.36% | **66.79%** | **49.22% / 49.44%** | **64.0% / 74.0%** |
 | `merterbak/Kivilcim-Bilge-9B-Instruct-TR` | 45.99% / 46.67% | 73.38% | 52.45% / 58.43% | 73.12% / 73.12% | 64.14% | 47.00% / 46.78% | 56.9% / 64.9% |
 | `DenizDius/Bilge-9B-Talimat` | 44.37% / 46.76% | 70.48% | 54.76% / 61.07% | 72.42% / 73.07% | 60.05% | 46.11% / 48.33% | 44.0% / 53.6% |
+| `risyasin/Bilge-9B-Instruct-v0.1` | 45.22% / **48.04%** | 72.44% | 58.43% / 65.51% | 72.36% / **74.16%** | 52.01% *(flex 60.50%)* | 40.67% / 46.67% | 40.3% / 48.7% |
 | `tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2` | 44.88% / 47.78% | 70.82% | 57.40% / 63.71% | 72.09% / 73.45% | 58.83% | 41.56% / 47.67% | 35.7% / 44.3% |
 | `AlperKTS/KTS-Bilge-9B-Reasoning` | 44.20% / 47.53% | 68.34% | 55.79% / 62.42% | 72.52% / 73.39% | 56.41% | 41.11% / 46.33% | 35.4% / 45.6% |
 | `ardacik/Bitig-Bilge-9B-Instruct-Tools` | 44.97% / 47.27% | 71.08% | 56.37% / 62.74% | 72.63% / 73.23% | 54.89% | 44.44% / 45.00% | 34.6% / 44.4% |
@@ -122,12 +123,12 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 | *Recipe D:* WiSE-FT (`0.7 × Recipe C + 0.3 × Base`, 0s train) | 44.54% / 47.10% | 69.71% | 59.59% / **66.22%** | 72.31% / 73.07% | 55.72% | 40.67% / 46.11% | **30.6% / 36.6%** |
 
 Key findings:
-- **7/7 community fine-tunes** drop `-2.44` to `-7.72` pts on `Hellaswag-TR acc_norm`, with forgetting correlating strongly with instruction strength (`Kervan` `64.0%` IFEval / `-5.53` HS; `Kivilcim` `56.9%` / `-7.72` HS).
+- **8/8 community fine-tunes** drop on `Hellaswag-TR acc_norm` (`-0.64` to `-7.72` pts): `risyasin/Bilge-9B-Instruct-v0.1` preserves base fluency best (`65.51%`, `-0.64` pts) alongside top `ARC-C norm` (`48.04%`) and `PIQA-TR norm` (`74.16%`), while stronger instruction-following models show steeper forgetting (`Kervan` `64.0%` IFEval / `-5.53` HS; `Kivilcim` `56.9%` / `-7.72` HS). On `GSM8K-TR`, `risyasin` scores `52.01%` strict-match vs `60.50%` flexible-extract (`+8.49` pts gap from final-answer `####` formatting rather than arithmetic loss).
 - **Controlled mechanism:** (1) Assistant-only masking lifts `TurkishMMLU 0-shot` by `+6.00` pts (`36.44% -> 42.44%`); (2) 20% native `BILGE-Wiki-Tr-Plus` + `BILGE-Synthetic-Math` replay recovers `GSM8K-TR` (`54.21% -> 57.16%`, `+2.95` pts) while keeping `Hellaswag-TR` above base (`66.99%`, `+0.84`); (3) zero-cost WiSE-FT (`α=0.7`) lifts `IFEval_tr` (`24.0% -> 30.6%`, `+6.6` pts) while preserving `Hellaswag-TR` (`66.22%`) and `PIQA-TR` (`73.07%`) above base.
 
 ## `BILGEM-AI/Bilge-embedding-1B` Official MTEB Suite, Enterprise RAG Compression & Long-Context Retrieval
 
-Registered in [`embeddings-benchmark/mteb#6550`](https://github.com/embeddings-benchmark/mteb/pull/6550) with official results submitted in [`embeddings-benchmark/results#965`](https://github.com/embeddings-benchmark/results/pull/965) ([`reports/mteb_bilge_embedding_1b_23tasks.json`](reports/mteb_bilge_embedding_1b_23tasks.json)):
+Registered and **merged** in [`embeddings-benchmark/mteb#6550`](https://github.com/embeddings-benchmark/mteb/pull/6550) with official results submitted in [`embeddings-benchmark/results#965`](https://github.com/embeddings-benchmark/results/pull/965) ([`reports/mteb_bilge_embedding_1b_23tasks.json`](reports/mteb_bilge_embedding_1b_23tasks.json)):
 
 - **`MTEB(Multilingual, v2.2)` Turkish / TR-EN (10 tasks):** Mean (task) `82.53%` | Mean (task type) `78.32%`
 - **All 23 Turkish MTEB tasks:** Mean (task) `73.11%` | Mean (task type) `73.59%` (`BitextMining` `93.54%`, `PairClassification` `83.19%`, `STS` `74.81%`, `Classification` `68.41%`, `Retrieval` `66.96%`, `Clustering` `54.66%`)
@@ -180,7 +181,7 @@ Full pixel SHA-256 scan of all 3,074 triplets (9,222 RGB images, 8,475 unique im
 ## Related Upstream PRs and Hugging Face Discussions
 
 - `EleutherAI/lm-evaluation-harness` PR #5005: https://github.com/EleutherAI/lm-evaluation-harness/pull/5005
-- `embeddings-benchmark/mteb` PR #6550: https://github.com/embeddings-benchmark/mteb/pull/6550
+- `embeddings-benchmark/mteb` PR #6550 (**merged**): https://github.com/embeddings-benchmark/mteb/pull/6550
 - `embeddings-benchmark/results` PR #965: https://github.com/embeddings-benchmark/results/pull/965
 - `tubitak-bilgem-yte/TURPAT-Logo-3K-Eval` PR #1: https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1
 - `ggml-org/llama.cpp` PR #35824 (`Bilge-embedding-1B` GGUF support): https://github.com/ggml-org/llama.cpp/pull/35824
@@ -194,7 +195,7 @@ Full pixel SHA-256 scan of all 3,074 triplets (9,222 RGB images, 8,475 unique im
 - `BILGEM-AI/Bilge-9B-base` Discussion #27 (2K–38K NIAH): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/27
 - `BILGEM-AI/Bilge-9B-base` Discussion #29 (Quantization): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/29
 - `BILGEM-AI/Bilge-9B-base` Discussion #30 (TurkishMMLU + Knowledge vs. Format ablation): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30
-- `BILGEM-AI/Bilge-9B-base` Discussion #31 (7 community fine-tunes + IFEval_tr + 4-recipe Zero-Forgetting SFT): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31
+- `BILGEM-AI/Bilge-9B-base` Discussion #31 (8 community fine-tunes + IFEval_tr + 4-recipe Zero-Forgetting SFT): https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31
 - `BILGEM-AI/ARC-Challenge-TR` PR #3: https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3
 - `BILGEM-AI/PIQA-TR` PR #2: https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2
 - `BILGEM-AI/Hellaswag-TR` Discussion #6: https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR/discussions/6

@@ -95,7 +95,7 @@
       </div>
 
       <div class="card">
-        <h2>Resmî MTEB Türkçe Özeti (23 Görev · <code>mteb#6550</code> Onaylandı)</h2>
+        <h2>Resmî MTEB Türkçe Özeti (23 Görev · <code>mteb#6550</code> Birleştirildi)</h2>
         <div id="mteb-kpis" class="kpi-grid"></div>
         <details class="collapsible">
           <summary>Tüm 23 Türkçe MTEB Görev Sonuçlarını Göster</summary>
@@ -107,9 +107,9 @@
     <!-- TAB 2: Bilge-9B -->
     <section id="tab-bilge9b" class="tab-panel">
       <div class="card">
-        <h2>Bilge-9B: 7 Topluluk Modeli vs. 4 Kontrollü Sıfır-Unutma SFT Reçetesi (BF16)</h2>
+        <h2>Bilge-9B: 8 Topluluk Modeli vs. 4 Kontrollü Sıfır-Unutma SFT Reçetesi (BF16)</h2>
         <p class="lead">
-          Yedi topluluk ince ayarının tamamında <code>Hellaswag-TR</code> unutması (−2,4 ila −7,7 puan) gözlemlendi.
+          Sekiz topluluk ince ayarının tamamında <code>Hellaswag-TR</code> unutması (−0,64 ila −7,72 puan; en düşük unutma <code>risyasin/Bilge-9B-Instruct-v0.1</code>) gözlemlendi.
           Aşağıdaki grafik, unutma (<code>Hellaswag-TR norm</code>) ile seçilen yetenek metriği arasındaki Pareto dengesini gösterir.
         </p>
         <div id="pareto-seg" class="seg-group" role="group" aria-label="Y ekseni metriği">
@@ -125,7 +125,7 @@
       <div class="card">
         <h2><code>AYueksel/TurkishMMLU</code> — 9 Ders Bazlı Karşılaştırma (BF16)</h2>
         <p class="lead">
-          <code>Bilge-9B-base</code>, 500 örneklik hafif format LoRA'sı (<code>NF4</code>), en güçlü topluluk modeli (<code>Kervan</code>) ve eş ölçekli taban modellerin ders bazlı doğrulukları.
+          <code>Bilge-9B-base</code>, 500 örneklik hafif format LoRA'sı (<code>NF4</code>), topluluk modelleri (<code>Kervan</code>, <code>risyasin-v0.1</code>) ve eş ölçekli taban modellerin ders bazlı doğrulukları.
         </p>
         <div id="mmlu-seg" class="seg-group" role="group" aria-label="Shot modu">
           <button class="seg-btn active" data-shot="0shot">0-shot</button>
@@ -193,13 +193,13 @@
               <tr class="row-bilge">
                 <td><code>embeddings-benchmark/mteb#6550</code></td>
                 <td><code>Bilge-embedding-1B</code> resmî MTEB model kaydı</td>
-                <td><span class="badge badge-ok">Onaylandı (Samoed)</span></td>
+                <td><span class="badge badge-ok">Birleştirildi (Merged)</span></td>
                 <td><a href="https://github.com/embeddings-benchmark/mteb/pull/6550" target="_blank" rel="noopener">PR #6550</a></td>
               </tr>
               <tr>
                 <td><code>embeddings-benchmark/results#965</code></td>
                 <td>23 Türkçe MTEB görevi resmî sonuçları</td>
-                <td><span class="badge badge-open">Açık (#6550 birleşimini bekliyor)</span></td>
+                <td><span class="badge badge-open">Açık (CI yenileniyor)</span></td>
                 <td><a href="https://github.com/embeddings-benchmark/results/pull/965" target="_blank" rel="noopener">PR #965</a></td>
               </tr>
               <tr>
@@ -274,7 +274,7 @@
               </tr>
               <tr>
                 <td><code>BILGEM-AI/Bilge-9B-base</code></td>
-                <td>7 topluluk modeli <code>IFEval_tr</code> + 4 sıfır-unutma SFT reçetesi + NIAH</td>
+                <td>8 topluluk modeli <code>IFEval_tr</code> + 4 sıfır-unutma SFT reçetesi + NIAH</td>
                 <td><a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31" target="_blank" rel="noopener">Tartışma #31</a></td>
               </tr>
               <tr>
@@ -288,7 +288,7 @@
       </div>
 
       <div class="card">
-        <h2>Doğrulanmış Ham JSON Ölçüm Dosyaları (11 Dosya)</h2>
+        <h2>Doğrulanmış Ham JSON Ölçüm Dosyaları (12 Dosya)</h2>
         <p class="lead">Bu panodaki tüm grafik ve tablolar doğrudan aşağıdaki JSON dosyalarından tarayıcı içinde yüklenir.</p>
         <div id="json-list" class="json-grid"></div>
       </div>

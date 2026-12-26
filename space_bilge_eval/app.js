@@ -10,6 +10,7 @@
     ["eamt_27b_summary.json", "EA-MT-Benchmark-1375 (8-bit vs. NF4)"],
     ["bilge9b_community_finetunes_bf16.json", "Bilge-9B 5 Topluluk Modeli (BF16)"],
     ["bilge9b_zeroforget_sft.json", "Bilge-9B 7-Model IFEval_tr & 4 Sıfır-Unutma Reçetesi"],
+    ["bilge9b_risyasin_v01.json", "risyasin/Bilge-9B-Instruct-v0.1 (7-Benchmark BF16)"],
     ["bilge9b_knowledge_vs_format.json", "Bilge-9B Bilgi vs. Format LoRA (NF4)"],
     ["bilge9b_quant_complete.json", "Bilge-9B Nicemleme (GPTQ / INT8 / NF4)"],
     ["turkishmmlu_bf16_3models.json", "TurkishMMLU 9 Ders (3 Taban Model, BF16)"],
@@ -53,6 +54,7 @@
     "AlperKTS/KTS-Bilge-9B-Sohbet": "KTS-Sohbet",
     "tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2": "RaceOfTech",
     "ardacik/Bitig-Bilge-9B-Instruct-Tools": "Bitig-Tools",
+    "risyasin/Bilge-9B-Instruct-v0.1": "risyasin-v0.1",
     "Reçete A: Tam Dizi SFT (3.2K TR)": "Reçete A",
     "Reçete B: Yalnız-Asistan SFT (3.2K TR)": "Reçete B",
     "Reçete C: Asistan + %20 BİLGE Replay": "Reçete C",
@@ -414,6 +416,26 @@
       });
     }
 
+    const ris = state.data["bilge9b_risyasin_v01.json"];
+    if (ris && ris.result && ris.result.status === "ok") {
+      const m = ris.result;
+      const r = m.lm_eval;
+      const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
+      rows.push({
+        name: ris.model,
+        group: "Topluluk",
+        arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
+        arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
+        hs,
+        hsDiff: +(hs - 66.15).toFixed(2),
+        piqa: +(r.bilge_piqa_tr["acc_norm,none"] * 100).toFixed(2),
+        gsm: +(r.bilge_gsm8k_tr["exact_match,strict-match"] * 100).toFixed(2),
+        tr0: m.turkishmmlu["0shot"].overall_acc_pct,
+        tr5: m.turkishmmlu["5shot"].overall_acc_pct,
+        ife: m.ifeval_tr.prompt_strict_acc,
+      });
+    }
+
     const recMap = [
       ["recipe_a_full_loss", "Reçete A: Tam Dizi SFT (3.2K TR)"],
       ["recipe_b_assistant_only", "Reçete B: Yalnız-Asistan SFT (3.2K TR)"],
@@ -561,6 +583,7 @@
     const tr3 = state.data["turkishmmlu_bf16_3models.json"];
     const kvf = state.data["bilge9b_knowledge_vs_format.json"];
     const zf = state.data["bilge9b_zeroforget_sft.json"];
+    const ris = state.data["bilge9b_risyasin_v01.json"];
     const k = state.mmluShot;
     const subjects = Object.keys(SUBJECT_TR);
     const trNames = subjects.map((s) => SUBJECT_TR[s]);
@@ -580,6 +603,11 @@
         name: "Kervan-Bilge-9B",
         color: "#D95F02",
         vals: subjects.map((s) => zf.part1_new_community_full["mesutfelat/Kervan-Bilge-9B-Instruct"].turkishmmlu[k].by_subject[s]),
+      },
+      {
+        name: "risyasin-v0.1",
+        color: "#E6AB02",
+        vals: subjects.map((s) => ris.result.turkishmmlu[k].by_subject[s]),
       },
       {
         name: "glm-4-9b-hf",
