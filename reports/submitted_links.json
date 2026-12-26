@@ -13,6 +13,7 @@
   "mteb_results_pr": "https://github.com/embeddings-benchmark/results/pull/965",
   "bilge_embedding_mteb_discussion": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/10",
   "bilge9b_quant_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/29",
+  "bilge9b_gptq_d20_comment": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/20",
   "bilge9b_turkishmmlu_discussion": "https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/30",
   "bilge27b_translate_d5_comment": "https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/5",
   "turpat_eval_pr": "https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1",
