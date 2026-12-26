@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import gc
 import gzip
+import inspect
 import json
 import os
 import shutil
@@ -47,6 +48,21 @@ def ensure_packages() -> None:
         )
         print("Installing packages:", missing, flush=True)
         subprocess.run(cmd, check=True)
+
+    # Ensure transformers has CompressedTensorsConfig(dequantize=True) (>=5.27.0) without touching torch
+    import transformers
+    from transformers import CompressedTensorsConfig
+
+    if "dequantize" not in inspect.signature(CompressedTensorsConfig.__init__).parameters:
+        print(f"Upgrading transformers from {transformers.__version__} for dequantize=True support...", flush=True)
+        uv = subprocess.run(["which", "uv"], capture_output=True, text=True)
+        cmd = (
+            ["uv", "pip", "install", "--system", "-q", "--no-deps", "transformers>=5.27.1"]
+            if uv.returncode == 0
+            else [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "transformers>=5.27.1"]
+        )
+        subprocess.run(cmd, check=True)
+        os.execv(sys.executable, [sys.executable, *sys.argv])
 
 
 def setup_hf_token() -> str | None:
@@ -121,12 +137,12 @@ def main() -> None:
     import torch
     import transformers
     from huggingface_hub import HfApi
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, CompressedTensorsConfig
 
     gpu_name = torch.cuda.get_device_name(0)
     vram_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024**3), 2)
     sha = HfApi(token=tok).model_info(MODEL_ID).sha
-    gsm_bs = 32 if vram_gb >= 38 else 8
+    gsm_bs = 32 if vram_gb >= 38 else 4
     print(
         f"GPU: {gpu_name} ({vram_gb} GB) | tf={transformers.__version__} | lm_eval={lm_eval.__version__} | bs={gsm_bs} | sha={sha}",
         flush=True,
@@ -136,8 +152,22 @@ def main() -> None:
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
 
+    cfg = AutoConfig.from_pretrained(MODEL_ID)
+    qdict = (
+        dict(cfg.quantization_config)
+        if isinstance(cfg.quantization_config, dict)
+        else cfg.quantization_config.to_dict()
+    )
+    qdict["dequantize"] = True
+    qcfg = CompressedTensorsConfig.from_dict(qdict)
+
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="auto")
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL_ID,
+        quantization_config=qcfg,
+        dtype=torch.bfloat16,
+        device_map="auto",
+    )
     model.eval()
     if getattr(model, "generation_config", None) is not None:
         model.generation_config.repetition_penalty = 1.0
@@ -146,8 +176,19 @@ def main() -> None:
             if hasattr(model.generation_config, k):
                 setattr(model.generation_config, k, None)
 
+    q_proj = model.model.layers[0].self_attn.q_proj
     mem_gb = round(torch.cuda.memory_allocated() / (1024**3), 2)
-    print(f"Loaded {MODEL_ID}: {mem_gb} GB VRAM", flush=True)
+    print(
+        f"Loaded {MODEL_ID} (dequantize=True): {mem_gb} GB VRAM | q_proj={type(q_proj).__name__} ({q_proj.weight.dtype})",
+        flush=True,
+    )
+
+    # 1-second CUDA smoke test before launching the full 1,319-question evaluation
+    test_inp = tokenizer("Soru: 2 + 2 kaçtır?\nCevap:", return_tensors="pt").to(model.device)
+    with torch.inference_mode():
+        test_out = model.generate(**test_inp, max_new_tokens=16, do_sample=False, repetition_penalty=1.0)
+    torch.cuda.synchronize()
+    print("Smoke test OK:", repr(tokenizer.decode(test_out[0], skip_special_tokens=True)), flush=True)
 
     tm = TaskManager(include_path=str(task_dir))
     lm_g = HFLM(pretrained=model, tokenizer=tokenizer, batch_size=gsm_bs, device="cuda:0")
@@ -201,6 +242,7 @@ def main() -> None:
         "gpu": gpu_name,
         "vram_gb": vram_gb,
         "dtype": "bfloat16",
+        "load_mode": "CompressedTensorsConfig(dequantize=True)",
         "batch_size": gsm_bs,
         "transformers_version": transformers.__version__,
         "lm_eval_version": lm_eval.__version__,
