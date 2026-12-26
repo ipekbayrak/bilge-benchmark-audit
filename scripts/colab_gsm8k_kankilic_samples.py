@@ -2,15 +2,20 @@
 """
 Collect per-question GSM8K-TR (5-shot, repetition_penalty=1.0, log_samples=True)
 outputs for kanklc/KanKilic-9B-GPTQ-w4w8-hizli under the exact EleutherAI PR #5005
-protocol (`bilge_gsm8k_tr`, BF16 activations, HF transformers + compressed-tensors).
+protocol (`bilge_gsm8k_tr`, BF16 activations).
 
-Uploads compact per-question JSONL + summary JSON to `ipekbayrak/bilge-eval-artifacts`.
+Loads mixed 4/8-bit `compressed-tensors` weights on CPU, decompresses both bit-width
+groups (group_0 8-bit + group_1 4-bit) cleanly with `ModelCompressor.decompress_model`,
+transfers the exact decompressed BF16 weights into a vanilla `Qwen3ForCausalLM`
+(avoiding A100 sm_80 compressed-tensors CUDA kernel issues and running at full cuBLAS
+BF16 speed), and uploads compact per-question JSONL + summary JSON to
+`ipekbayrak/bilge-eval-artifacts`.
 """
 from __future__ import annotations
 
+import copy
 import gc
 import gzip
-import inspect
 import json
 import os
 import shutil
@@ -48,21 +53,6 @@ def ensure_packages() -> None:
         )
         print("Installing packages:", missing, flush=True)
         subprocess.run(cmd, check=True)
-
-    # Ensure transformers has CompressedTensorsConfig(dequantize=True) (>=5.27.0) without touching torch
-    import transformers
-    from transformers import CompressedTensorsConfig
-
-    if "dequantize" not in inspect.signature(CompressedTensorsConfig.__init__).parameters:
-        print(f"Upgrading transformers from {transformers.__version__} for dequantize=True support...", flush=True)
-        uv = subprocess.run(["which", "uv"], capture_output=True, text=True)
-        cmd = (
-            ["uv", "pip", "install", "--system", "-q", "--no-deps", "transformers>=5.27.1"]
-            if uv.returncode == 0
-            else [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "transformers>=5.27.1"]
-        )
-        subprocess.run(cmd, check=True)
-        os.execv(sys.executable, [sys.executable, *sys.argv])
 
 
 def setup_hf_token() -> str | None:
@@ -126,6 +116,52 @@ def extract_first_resp(val) -> str:
     return str(val)
 
 
+def load_decompressed_clean_model(model_id: str, dtype):
+    import torch
+    from compressed_tensors.compressors import ModelCompressor
+    from transformers import AutoConfig, AutoModelForCausalLM, CompressedTensorsConfig
+
+    print(f"Loading compressed-tensors checkpoint on CPU: {model_id}", flush=True)
+    qmodel = AutoModelForCausalLM.from_pretrained(model_id, dtype=dtype, device_map="cpu")
+
+    q_proj = qmodel.model.layers[0].self_attn.q_proj
+    if hasattr(q_proj, "weight_packed"):
+        print("Decompressing mixed 4/8-bit weights on CPU via ModelCompressor...", flush=True)
+        if getattr(qmodel, "hf_quantizer", None) is not None and getattr(qmodel.hf_quantizer, "compressor", None) is not None:
+            comp = qmodel.hf_quantizer.compressor
+        else:
+            raw_cfg = AutoConfig.from_pretrained(model_id)
+            qcfg = CompressedTensorsConfig.from_dict(dict(raw_cfg.quantization_config))
+            qcfg.post_init()
+            comp = ModelCompressor.from_compression_config(qcfg)
+        comp.decompress_model(qmodel)
+    else:
+        print("Weights already decompressed during load.", flush=True)
+
+    assert hasattr(qmodel.model.layers[0].self_attn.q_proj, "weight"), "Decompression did not materialize weight!"
+    assert hasattr(qmodel.model.layers[0].self_attn.o_proj, "weight"), "4-bit o_proj weight missing!"
+
+    clean_cfg = AutoConfig.from_pretrained(model_id)
+    if hasattr(clean_cfg, "quantization_config"):
+        delattr(clean_cfg, "quantization_config")
+    clean_model = AutoModelForCausalLM.from_config(clean_cfg, dtype=dtype)
+    expected_keys = set(clean_model.state_dict().keys())
+
+    # Transfer exact decompressed tensors into vanilla Qwen3ForCausalLM (zero compressed-tensors hooks)
+    q_sd = qmodel.state_dict()
+    clean_sd = {k: q_sd[k].to(dtype) for k in expected_keys}
+    clean_model.load_state_dict(clean_sd, strict=True, assign=True)
+    if getattr(qmodel, "generation_config", None) is not None:
+        clean_model.generation_config = copy.deepcopy(qmodel.generation_config)
+
+    del q_sd, clean_sd, qmodel
+    gc.collect()
+
+    clean_model = clean_model.to("cuda:0")
+    clean_model.eval()
+    return clean_model
+
+
 def main() -> None:
     tok = setup_hf_token()
     ensure_packages()
@@ -137,7 +173,7 @@ def main() -> None:
     import torch
     import transformers
     from huggingface_hub import HfApi
-    from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, CompressedTensorsConfig
+    from transformers import AutoTokenizer
 
     gpu_name = torch.cuda.get_device_name(0)
     vram_gb = round(torch.cuda.get_device_properties(0).total_memory / (1024**3), 2)
@@ -152,23 +188,8 @@ def main() -> None:
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
 
-    cfg = AutoConfig.from_pretrained(MODEL_ID)
-    qdict = (
-        dict(cfg.quantization_config)
-        if isinstance(cfg.quantization_config, dict)
-        else cfg.quantization_config.to_dict()
-    )
-    qdict["dequantize"] = True
-    qcfg = CompressedTensorsConfig.from_dict(qdict)
-
     tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID,
-        quantization_config=qcfg,
-        dtype=torch.bfloat16,
-        device_map="auto",
-    )
-    model.eval()
+    model = load_decompressed_clean_model(MODEL_ID, torch.bfloat16)
     if getattr(model, "generation_config", None) is not None:
         model.generation_config.repetition_penalty = 1.0
         model.generation_config.do_sample = False
@@ -177,16 +198,19 @@ def main() -> None:
                 setattr(model.generation_config, k, None)
 
     q_proj = model.model.layers[0].self_attn.q_proj
+    o_proj = model.model.layers[0].self_attn.o_proj
     mem_gb = round(torch.cuda.memory_allocated() / (1024**3), 2)
     print(
-        f"Loaded {MODEL_ID} (dequantize=True): {mem_gb} GB VRAM | q_proj={type(q_proj).__name__} ({q_proj.weight.dtype})",
+        f"Clean decompressed model on CUDA: {mem_gb} GB VRAM | "
+        f"q_proj={type(q_proj).__name__}({q_proj.weight.dtype}, finite={bool(torch.isfinite(q_proj.weight).all())}) | "
+        f"o_proj={type(o_proj).__name__}({o_proj.weight.dtype}, finite={bool(torch.isfinite(o_proj.weight).all())})",
         flush=True,
     )
 
     # 1-second CUDA smoke test before launching the full 1,319-question evaluation
-    test_inp = tokenizer("Soru: 2 + 2 kaçtır?\nCevap:", return_tensors="pt").to(model.device)
+    test_inp = tokenizer("Soru: Ali'nin 3 elması var, 4 elma daha aldı. Toplam kaç elması oldu?\nCevap:", return_tensors="pt").to(model.device)
     with torch.inference_mode():
-        test_out = model.generate(**test_inp, max_new_tokens=16, do_sample=False, repetition_penalty=1.0)
+        test_out = model.generate(**test_inp, max_new_tokens=24, do_sample=False, repetition_penalty=1.0)
     torch.cuda.synchronize()
     print("Smoke test OK:", repr(tokenizer.decode(test_out[0], skip_special_tokens=True)), flush=True)
 
@@ -242,7 +266,7 @@ def main() -> None:
         "gpu": gpu_name,
         "vram_gb": vram_gb,
         "dtype": "bfloat16",
-        "load_mode": "CompressedTensorsConfig(dequantize=True)",
+        "load_mode": "CPU ModelCompressor.decompress_model -> vanilla Qwen3ForCausalLM (BF16)",
         "batch_size": gsm_bs,
         "transformers_version": transformers.__version__,
         "lm_eval_version": lm_eval.__version__,
