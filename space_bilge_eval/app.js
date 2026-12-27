@@ -11,6 +11,7 @@
     ["bilge9b_community_finetunes_bf16.json", "Bilge-9B 5 Topluluk Modeli (BF16)"],
     ["bilge9b_zeroforget_sft.json", "Bilge-9B 7-Model IFEval_tr & 4 Sıfır-Unutma Reçetesi"],
     ["bilge9b_risyasin_v01.json", "risyasin/Bilge-9B-Instruct-v0.1 (7-Benchmark BF16)"],
+    ["bilge9b_talimat_v19.json", "DenizDius/Bilge-9B-Talimat v1.9 (7-Benchmark BF16)"],
     ["bilge9b_knowledge_vs_format.json", "Bilge-9B Bilgi vs. Format LoRA (NF4)"],
     ["bilge9b_quant_complete.json", "Bilge-9B Nicemleme (GPTQ / INT8 / NF4)"],
     ["turkishmmlu_bf16_3models.json", "TurkishMMLU 9 Ders (3 Taban Model, BF16)"],
@@ -49,7 +50,8 @@
     "BILGEM-AI/Bilge-9B-base (Taban)": "Bilge-9B-base",
     "mesutfelat/Kervan-Bilge-9B-Instruct": "Kervan",
     "merterbak/Kivilcim-Bilge-9B-Instruct-TR": "Kivilcim",
-    "DenizDius/Bilge-9B-Talimat": "Talimat",
+    "DenizDius/Bilge-9B-Talimat (v1.8)": "Talimat v1.8",
+    "DenizDius/Bilge-9B-Talimat (v1.9)": "Talimat v1.9",
     "AlperKTS/KTS-Bilge-9B-Reasoning": "KTS-Reasoning",
     "AlperKTS/KTS-Bilge-9B-Sohbet": "KTS-Sohbet",
     "tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2": "RaceOfTech",
@@ -383,7 +385,7 @@
       const r = m.results;
       const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
       rows.push({
-        name: mid,
+        name: mid === "DenizDius/Bilge-9B-Talimat" ? "DenizDius/Bilge-9B-Talimat (v1.8)" : mid,
         group: "Topluluk",
         arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
         arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
@@ -402,7 +404,7 @@
       const r = m.lm_eval;
       const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
       rows.push({
-        name: mid,
+        name: mid === "DenizDius/Bilge-9B-Talimat" ? "DenizDius/Bilge-9B-Talimat (v1.8)" : mid,
         group: "Topluluk",
         arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
         arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
@@ -423,6 +425,26 @@
       const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
       rows.push({
         name: ris.model,
+        group: "Topluluk",
+        arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
+        arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
+        hs,
+        hsDiff: +(hs - 66.15).toFixed(2),
+        piqa: +(r.bilge_piqa_tr["acc_norm,none"] * 100).toFixed(2),
+        gsm: +(r.bilge_gsm8k_tr["exact_match,strict-match"] * 100).toFixed(2),
+        tr0: m.turkishmmlu["0shot"].overall_acc_pct,
+        tr5: m.turkishmmlu["5shot"].overall_acc_pct,
+        ife: m.ifeval_tr.prompt_strict_acc,
+      });
+    }
+
+    const t19 = state.data["bilge9b_talimat_v19.json"];
+    if (t19 && t19.result && t19.result.status === "ok") {
+      const m = t19.result;
+      const r = m.lm_eval;
+      const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
+      rows.push({
+        name: "DenizDius/Bilge-9B-Talimat (v1.9)",
         group: "Topluluk",
         arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
         arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
@@ -584,6 +606,7 @@
     const kvf = state.data["bilge9b_knowledge_vs_format.json"];
     const zf = state.data["bilge9b_zeroforget_sft.json"];
     const ris = state.data["bilge9b_risyasin_v01.json"];
+    const t19 = state.data["bilge9b_talimat_v19.json"];
     const k = state.mmluShot;
     const subjects = Object.keys(SUBJECT_TR);
     const trNames = subjects.map((s) => SUBJECT_TR[s]);
@@ -603,6 +626,11 @@
         name: "Kervan-Bilge-9B",
         color: "#D95F02",
         vals: subjects.map((s) => zf.part1_new_community_full["mesutfelat/Kervan-Bilge-9B-Instruct"].turkishmmlu[k].by_subject[s]),
+      },
+      {
+        name: "Talimat v1.9",
+        color: "#E7298A",
+        vals: subjects.map((s) => t19.result.turkishmmlu[k].by_subject[s]),
       },
       {
         name: "risyasin-v0.1",
