@@ -3,67 +3,199 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BİLGE Bağımsız Değerlendirme ve RAG Panosu</title>
+  <title>BİLGE Modelleri — Bağımsız Topluluk Kıyaslama Panosu</title>
+  <meta name="description" content="TÜBİTAK BİLGEM (BILGEM-AI) açık modelleri ve topluluk ince ayarları için tekrarlanabilir Türkçe benchmark, RAG sıkıştırma ve çeviri kıyaslama panosu." />
+  <link rel="canonical" href="https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:title" content="BİLGE Modelleri — Bağımsız Topluluk Kıyaslama Panosu" />
+  <meta property="og:description" content="Bilge-9B topluluk liderlik tablosu, Bilge-embedding-1B kurumsal RAG hesaplayıcısı ve Bilge-27B çift yönlü çeviri ölçümleri." />
+  <meta property="og:url" content="https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111827'/%3E%3Cpath d='M8 22V10h4v12H8zm6 0v-8h4v8h-4zm6 0v-5h4v5h-4z' fill='%23f9fafb'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BİLGE Modelleri — Bağımsız Topluluk Kıyaslama Panosu",
+    "description": "TÜBİTAK BİLGEM (BILGEM-AI) açık modelleri ve topluluk ince ayarları için tekrarlanabilir Türkçe benchmark, RAG ve çeviri kıyaslama panosu.",
+    "url": "https://huggingface.co/spaces/ipekbayrak/bilge-eval-explorer",
+    "applicationCategory": "DeveloperApplication",
+    "inLanguage": "tr",
+    "isBasedOn": "https://huggingface.co/BILGEM-AI",
+    "codeRepository": "https://github.com/ipekbayrak/bilge-benchmark-audit"
+  }
+  </script>
   <script src="vendor/plotly.min.js" onerror="var s=document.createElement('script');s.src='https://cdn.plot.ly/plotly-2.35.2.min.js';document.head.appendChild(s);"></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="header-row">
-        <div class="brand">
-          <h1>BİLGE Bağımsız Değerlendirme ve Kurumsal RAG Panosu</h1>
-          <p>
-            <code>BILGEM-AI</code> modelleri (<code>Bilge-embedding-1B</code>, <code>Bilge-9B-base</code>, <code>Bilge-gemma3-27b-translate</code>)
-            için doğrulanmış ham JSON ölçüm kayıtlarına dayanan etkileşimli karar ve kıyaslama aracı.
-          </p>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-top">
+        <div class="identity">
+          <p class="eyebrow">Bağımsız Topluluk Ölçümleri · Built with Bilge</p>
+          <h1>BİLGE Modelleri — Topluluk Kıyaslama Panosu</h1>
+          <p class="subtitle">TÜBİTAK BİLGEM açık modelleri ve topluluk ince ayarları için tekrarlanabilir benchmark sonuçları.</p>
         </div>
-        <div class="header-links">
-          <a class="pill-link primary" href="https://github.com/ipekbayrak/bilge-benchmark-audit" target="_blank" rel="noopener">GitHub &amp; Ham JSON</a>
-          <a class="pill-link" href="https://huggingface.co/BILGEM-AI" target="_blank" rel="noopener">BILGEM-AI Modelleri</a>
-          <a class="pill-link" href="https://bilge.gov.tr/license" target="_blank" rel="noopener">Bilge Lisansı</a>
+        <div class="header-actions">
+          <a class="icon-link" href="https://github.com/ipekbayrak/bilge-benchmark-audit" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <a class="icon-link" href="https://huggingface.co/BILGEM-AI" target="_blank" rel="noopener">
+            <span>BILGEM-AI</span>
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h7v7M13 3L5 11"/>
+            </svg>
+          </a>
         </div>
       </div>
-      <nav class="tabs" role="tablist" aria-label="Bölümler">
-        <button class="tab-btn active" data-tab="rag" role="tab" aria-selected="true">1. Bilge-embedding-1B · RAG &amp; Uzun Belge</button>
-        <button class="tab-btn" data-tab="bilge9b" role="tab" aria-selected="false">2. Bilge-9B · Topluluk, SFT &amp; TurkishMMLU</button>
-        <button class="tab-btn" data-tab="translate" role="tab" aria-selected="false">3. Bilge-27B · Çift Yönlü EN↔TR Çeviri</button>
-        <button class="tab-btn" data-tab="audit" role="tab" aria-selected="false">4. Upstream PR'lar &amp; Veri Denetimi</button>
+
+      <nav class="tabs" role="tablist" aria-label="Değerlendirme bölümleri">
+        <button id="tbtn-bilge9b" class="tab-btn active" data-tab="bilge9b" role="tab" aria-selected="true" aria-controls="tab-bilge9b">Bilge-9B Topluluk</button>
+        <button id="tbtn-rag" class="tab-btn" data-tab="rag" role="tab" aria-selected="false" aria-controls="tab-rag">Embedding &amp; RAG</button>
+        <button id="tbtn-translate" class="tab-btn" data-tab="translate" role="tab" aria-selected="false" aria-controls="tab-translate">Çeviri (27B)</button>
+        <button id="tbtn-audit" class="tab-btn" data-tab="audit" role="tab" aria-selected="false" aria-controls="tab-audit">Katkılar &amp; Veri</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div id="status-banner" class="status-banner"></div>
+  <main class="wrap main-content">
+    <div id="status-banner" class="status-banner" role="alert"></div>
 
-    <!-- TAB 1: Bilge-embedding-1B -->
-    <section id="tab-rag" class="tab-panel active">
-      <div class="card">
-        <h2>Kurumsal RAG Bellek, Hız ve Sıkıştırma Hesaplayıcısı</h2>
-        <p class="lead">
-          4 resmî Türkçe MTEB Retrieval veri setinde (<code>A100 BF16</code>) vektör boyutu, sıkıştırma katmanı (FP32 / Matryoshka / Int8 / 1-bit Binary) ve belge ölçeği etkileşimi.
-        </p>
+    <!-- TAB 1: Bilge-9B Topluluk (Default) -->
+    <section id="tab-bilge9b" class="tab-panel active" role="tabpanel" aria-labelledby="tbtn-bilge9b">
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Bilge-9B Liderlik Tablosu</h2>
+            <p class="caption">Aynı BF16 protokolünde ölçülen 8 topluluk modeli (9 sürüm) ve 4 sıfır-unutma SFT reçetesi.</p>
+          </div>
+        </div>
 
-        <div class="controls-grid">
-          <div class="control-group">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input id="b9-search" class="search-input" type="search" placeholder="Model veya reçete ara…" aria-label="Model veya reçete ara" />
+            <div id="b9-group-filter" class="seg-group" role="group" aria-label="Grup filtresi">
+              <button class="seg-btn active" data-group="all">Tümü</button>
+              <button class="seg-btn" data-group="Topluluk">Topluluk</button>
+              <button class="seg-btn" data-group="Kontrollü SFT">Kontrollü SFT</button>
+              <button class="seg-btn" data-group="Taban">Taban</button>
+            </div>
+          </div>
+          <label class="toggle-check">
+            <input id="b9-detail-toggle" type="checkbox" />
+            <span>Detay sütunları</span>
+          </label>
+        </div>
+
+        <div id="bilge9b-table-wrap" class="table-wrap"></div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Unutma ve Yetenek Dengesi</h2>
+            <p class="caption">Yatay eksen taban akıcılığı (<code>Hellaswag-TR</code>), dikey eksen seçilen yetenek metriği.</p>
+          </div>
+          <div id="pareto-seg" class="seg-group" role="group" aria-label="Dikey eksen metriği">
+            <button class="seg-btn active" data-y="ife">IFEval_tr</button>
+            <button class="seg-btn" data-y="gsm">GSM8K-TR</button>
+            <button class="seg-btn" data-y="tr0">TrMMLU 0s</button>
+            <button class="seg-btn" data-y="arcMc">ARC-MC</button>
+          </div>
+        </div>
+        <div id="pareto-plot" class="plot-box"></div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Derin Analizler</h2>
+            <p class="caption">Ders bazlı müfredat performansı, 4/8-bit nicemleme ve 38K uzun bağlam hatırlama.</p>
+          </div>
+          <div id="b9-subtabs" class="seg-group" role="tablist" aria-label="Bilge-9B alt görünümler">
+            <button class="seg-btn active" data-sub="mmlu" role="tab" aria-selected="true">TurkishMMLU · 9 Ders</button>
+            <button class="seg-btn" data-sub="quant" role="tab" aria-selected="false">Nicemleme · 4/8-bit</button>
+            <button class="seg-btn" data-sub="niah" role="tab" aria-selected="false">Uzun Bağlam · NIAH</button>
+          </div>
+        </div>
+
+        <div id="sub-mmlu" class="sub-panel active">
+          <div class="inline-bar">
+            <span class="muted-label">Değerlendirme modu:</span>
+            <div id="mmlu-seg" class="seg-group" role="group" aria-label="Shot modu">
+              <button class="seg-btn active" data-shot="0shot">0-shot</button>
+              <button class="seg-btn" data-shot="5shot">5-shot</button>
+            </div>
+          </div>
+          <div id="mmlu-plot" class="plot-box"></div>
+          <div id="mmlu-table-wrap" class="table-wrap"></div>
+        </div>
+
+        <div id="sub-quant" class="sub-panel">
+          <div id="quant-table-wrap" class="table-wrap"></div>
+          <p class="note-line">
+            Eşleşmiş 1.319 soruluk <code>GSM8K-TR</code> doğrulaması (BF16 vs. <code>KanKilic-9B-GPTQ-w4w8</code>):
+            fark −1,59 puan, %95 GA [−3,94; +0,76], McNemar <code>p = 0,203</code>
+            (<a href="https://github.com/ipekbayrak/bilge-benchmark-audit/blob/main/reports/gsm8k_tr_paired_bf16_vs_kankilic_summary.json" target="_blank" rel="noopener">özet JSON</a>).
+          </p>
+        </div>
+
+        <div id="sub-niah" class="sub-panel">
+          <p class="caption" style="margin-bottom:10px;"><code>Bilge-9B-base</code> (BF16) · 2K–38K token ve 5 derinlikte toplam 105 Türkçe Vikipedi iğne-samanlık testi.</p>
+          <div id="niah-plot" class="plot-box" style="min-height: 320px;"></div>
+        </div>
+
+        <details class="proto">
+          <summary>Ölçüm protokolü</summary>
+          <p>
+            Tüm <code>Bilge-9B</code> ölçümleri <code>bfloat16</code> hassasiyette, <code>repetition_penalty=1.0</code> ve <code>do_sample=False</code> ayarlarıyla
+            <code>EleutherAI/lm-evaluation-harness#5005</code> görevleri (<code>ARC-Challenge-TR</code>, <code>Hellaswag-TR</code>, <code>PIQA-TR</code> 0-shot; <code>GSM8K-TR</code> 5-shot),
+            <code>AYueksel/TurkishMMLU</code> (900 soru) ve <code>turkishai/IFEval_tr</code> (350 istem, doğal sohbet şablonu) üzerinden alındı.
+            Kontrollü SFT reçeteleri 3.200 temiz Türkçe talimat + %20 <code>BILGE-Wiki/Math</code> replay + <code>WiSE-FT (0,7)</code> ile BF16 LoRA (<code>r=32</code>) kullanılarak eğitildi.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 2: Embedding & RAG -->
+    <section id="tab-rag" class="tab-panel" role="tabpanel" aria-labelledby="tbtn-rag">
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Kurumsal RAG Bellek ve Hız Hesaplayıcısı</h2>
+            <p class="caption">4 Türkçe MTEB Retrieval görevinde (<code>A100 BF16</code>) sıkıştırma katmanı ve derlem ölçeği dengesi.</p>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-item">
             <label for="rag-docs-slider">
-              Derlem Boyutu (Milyon Vektör / Parça)
-              <span id="rag-docs-val" class="control-value">1.0M</span>
+              Derlem boyutu
+              <span id="rag-docs-val" class="mono-accent">1,0M vektör</span>
             </label>
             <input id="rag-docs-slider" type="range" min="0.1" max="50" step="0.1" value="1.0" />
           </div>
-          <div class="control-group">
-            <label for="rag-dataset">Türkçe MTEB Retrieval Veri Seti</label>
+          <div class="control-item">
+            <label for="rag-dataset">Veri seti</label>
             <select id="rag-dataset">
-              <option value="4 Görev Ortalaması">4 Görev Ortalaması (Makro)</option>
+              <option value="4 Görev Ortalaması">4 Görev Ortalaması</option>
               <option value="TurkishRAGEval_Passages">TurkishRAGEval_Passages</option>
               <option value="TurHistQuadRetrieval">TurHistQuadRetrieval</option>
               <option value="BelebeleRetrieval_TR">BelebeleRetrieval_TR</option>
               <option value="XQuADRetrieval_TR">XQuADRetrieval_TR</option>
             </select>
           </div>
-          <div class="control-group">
-            <label for="rag-tier">Vektör Depolama Katmanı</label>
+          <div class="control-item">
+            <label for="rag-tier">Depolama katmanı</label>
             <select id="rag-tier">
               <option value="binary">1-bit Binary (32× küçük)</option>
               <option value="binary_rescore">Binary Top-50 + FP32 Rescore</option>
@@ -75,176 +207,173 @@
           </div>
         </div>
 
-        <div id="rag-kpis" class="kpi-grid"></div>
+        <div id="rag-metrics" class="metric-strip"></div>
         <div id="rag-plot" class="plot-box"></div>
         <div id="rag-table-wrap" class="table-wrap"></div>
       </div>
 
-      <div class="card">
-        <h2>Uzun Türkçe Belge Retrieval Dayanıklılığı (120 → 16.384 Token)</h2>
-        <p class="lead">
-          Bağımsız <code>Belebele_TR</code> paragrafları Türkçe Vikipedi metinlerinin baş (%10), orta (%50) ve son (%90) konumlarına yerleştirilerek 100 belgelik havuzda ölçüldü.
-        </p>
-        <div id="longctx-seg" class="seg-group" role="group" aria-label="Uzun bağlam metriği">
-          <button class="seg-btn active" data-metric="overall">Genel nDCG@10 (%)</button>
-          <button class="seg-btn" data-metric="start">Baş (%10) Recall@1 (%)</button>
-          <button class="seg-btn" data-metric="middle">Orta (%50) Recall@1 (%)</button>
-          <button class="seg-btn" data-metric="end">Son (%90) Recall@1 (%)</button>
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Uzun Türkçe Belge Dayanıklılığı (120 → 16K Token)</h2>
+            <p class="caption">Türkçe Vikipedi metinlerine gömülü 100 bağımsız <code>Belebele_TR</code> paragrafında retrieval kaybı.</p>
+          </div>
+          <div id="longctx-seg" class="seg-group" role="group" aria-label="Uzun bağlam metriği">
+            <button class="seg-btn active" data-metric="overall">Genel nDCG@10</button>
+            <button class="seg-btn" data-metric="start">Baş (%10)</button>
+            <button class="seg-btn" data-metric="middle">Orta (%50)</button>
+            <button class="seg-btn" data-metric="end">Son (%90)</button>
+          </div>
         </div>
         <div id="longctx-plot" class="plot-box"></div>
       </div>
 
-      <div class="card">
-        <h2>Resmî MTEB Türkçe Özeti (23 Görev · <code>mteb#6550</code> Birleştirildi)</h2>
-        <div id="mteb-kpis" class="kpi-grid"></div>
-        <details class="collapsible">
-          <summary>Tüm 23 Türkçe MTEB Görev Sonuçlarını Göster</summary>
-          <div id="mteb-table-wrap" class="table-wrap"></div>
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Resmî MTEB Türkçe Özeti</h2>
+            <p class="caption"><code>Bilge-embedding-1B</code> · <code>mteb#6550</code> birleştirildi, <code>results#965</code> 4/4 CI geçti.</p>
+          </div>
+        </div>
+        <div id="mteb-metrics" class="metric-strip"></div>
+        <details class="proto">
+          <summary>Tüm 23 Türkçe MTEB görev sonuçları</summary>
+          <div id="mteb-table-wrap" class="table-wrap" style="margin-top:10px;"></div>
         </details>
       </div>
     </section>
 
-    <!-- TAB 2: Bilge-9B -->
-    <section id="tab-bilge9b" class="tab-panel">
-      <div class="card">
-        <h2>Bilge-9B: 8 Topluluk Modeli vs. 4 Kontrollü Sıfır-Unutma SFT Reçetesi (BF16)</h2>
-        <p class="lead">
-          Sekiz topluluk ince ayarının tamamında <code>Hellaswag-TR</code> unutması (−0,64 ila −7,72 puan; en düşük unutma <code>risyasin/Bilge-9B-Instruct-v0.1</code>) gözlemlendi.
-          Aşağıdaki grafik, unutma (<code>Hellaswag-TR norm</code>) ile seçilen yetenek metriği arasındaki Pareto dengesini gösterir.
-        </p>
-        <div id="pareto-seg" class="seg-group" role="group" aria-label="Y ekseni metriği">
-          <button class="seg-btn active" data-y="IFEval_tr strict">IFEval_tr strict (%)</button>
-          <button class="seg-btn" data-y="GSM8K-TR (5s)">GSM8K-TR 5-shot (%)</button>
-          <button class="seg-btn" data-y="TrMMLU 0s">TurkishMMLU 0-shot (%)</button>
-          <button class="seg-btn" data-y="ARC-MC">ARC-Challenge MC (%)</button>
+    <!-- TAB 3: Çeviri (27B) -->
+    <section id="tab-translate" class="tab-panel" role="tabpanel" aria-labelledby="tbtn-translate">
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Çift Yönlü EN↔TR ve Uzun Paragraf Çevirisi</h2>
+            <p class="caption"><code>FLORES-200</code>, <code>NTREX-128</code> ve 5 cümlelik haber paragraflarında 4 model karşılaştırması.</p>
+          </div>
+          <div id="trans-seg" class="seg-group" role="group" aria-label="Çeviri metriği">
+            <button class="seg-btn active" data-metric="chrf_pp">chrF++</button>
+            <button class="seg-btn" data-metric="bleu">BLEU</button>
+          </div>
         </div>
-        <div id="pareto-plot" class="plot-box"></div>
-        <div id="bilge9b-table-wrap" class="table-wrap"></div>
-      </div>
-
-      <div class="card">
-        <h2><code>AYueksel/TurkishMMLU</code> — 9 Ders Bazlı Karşılaştırma (BF16)</h2>
-        <p class="lead">
-          <code>Bilge-9B-base</code>, 500 örneklik hafif format LoRA'sı (<code>NF4</code>), topluluk modelleri (<code>Kervan</code>, <code>Talimat v1.9</code>, <code>risyasin-v0.1</code>) ve eş ölçekli taban modellerin ders bazlı doğrulukları.
-        </p>
-        <div id="mmlu-seg" class="seg-group" role="group" aria-label="Shot modu">
-          <button class="seg-btn active" data-shot="0shot">0-shot</button>
-          <button class="seg-btn" data-shot="5shot">5-shot</button>
-        </div>
-        <div id="mmlu-plot" class="plot-box"></div>
-        <div id="mmlu-table-wrap" class="table-wrap"></div>
-      </div>
-
-      <div class="two-col">
-        <div class="card">
-          <h3>Nicemleme Karşılaştırması (5.883 Soru)</h3>
-          <p class="lead"><code>Bilge-9B-base</code> BF16 tabanına kıyasla resmî GPTQ-W4W8, LLM.int8 ve 4-bit NF4 kalitesi ve VRAM kullanımı.</p>
-          <div id="quant-table-wrap" class="table-wrap"></div>
-        </div>
-        <div class="card">
-          <h3>2K–38K Türkçe Needle-in-a-Haystack (BF16, 105 Test)</h3>
-          <p class="lead"><code>Bilge-9B-base</code> modelinin 38.912 token'a kadar beş derinlikte Türkçe anahtar cümle hatırlama oranları.</p>
-          <div id="niah-plot" class="plot-box" style="min-height: 310px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: Bilge-gemma3-27b-translate -->
-    <section id="tab-translate" class="tab-panel">
-      <div class="card">
-        <h2>Çift Yönlü EN↔TR ve 5-Cümlelik Uzun Paragraf Çeviri Kıyaslaması</h2>
-        <p class="lead">
-          <code>Bilge-gemma3-27b-translate</code> (NF4), taban <code>Gemma-3-27B-it</code> (NF4), <code>Qwen3-14B</code> (BF16) ve <code>NLLB-200-3.3B</code> (BF16) modellerinin
-          <code>FLORES-200</code>, <code>NTREX-128</code> ve 5 cümlelik uzun haber paragraflarında iki yönlü ölçümü.
-        </p>
-        <div id="trans-seg" class="seg-group" role="group" aria-label="Çeviri metriği">
-          <button class="seg-btn active" data-metric="chrf_pp">chrF++</button>
-          <button class="seg-btn" data-metric="bleu">BLEU</button>
-        </div>
-        <div id="trans-kpis" class="kpi-grid"></div>
+        <div id="trans-metrics" class="metric-strip"></div>
         <div id="trans-plot" class="plot-box"></div>
         <div id="trans-table-wrap" class="table-wrap"></div>
       </div>
 
-      <div class="card">
-        <h2><code>EA-MT-Benchmark-1375</code> — Özel Ad Çevirisi (8-bit vs. 4-bit NF4)</h2>
-        <p class="lead">
-          1.375 özel ad (M-ETA) sorusunda <code>LLM.int8</code> (29,0 GB tepe VRAM) ile <code>4-bit NF4</code> (17,7 GB tepe VRAM) arasındaki fark yalnızca 0,22 puan (%43,35 vs. %43,13).
-        </p>
-        <div id="eamt-plot" class="plot-box" style="min-height: 350px;"></div>
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Özel Ad Çevirisi · <code>EA-MT-Benchmark-1375</code></h2>
+            <p class="caption">1.375 özel ad sorusunda 8-bit <code>LLM.int8</code> (%43,35) vs. 4-bit <code>NF4</code> (%43,13).</p>
+          </div>
+        </div>
+        <div id="eamt-plot" class="plot-box" style="min-height: 340px;"></div>
       </div>
     </section>
 
-    <!-- TAB 4: Upstream PRs & Dataset Audits -->
-    <section id="tab-audit" class="tab-panel">
-      <div class="card">
-        <h2>Açık Kaynak Ekosistem PR'ları (5 Upstream Katkı)</h2>
+    <!-- TAB 4: Katkılar & Veri -->
+    <section id="tab-audit" class="tab-panel" role="tabpanel" aria-labelledby="tbtn-audit">
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Açık Kaynak Ekosistem PR'ları</h2>
+            <p class="caption">BİLGE modelleri için açık kaynak araçlara gönderilen 5 upstream katkı.</p>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Depo / PR</th>
-                <th>Kapsam</th>
-                <th>Durum</th>
-                <th>Bağlantı</th>
+                <th scope="col">Depo / PR</th>
+                <th scope="col">Kapsam</th>
+                <th scope="col">Durum</th>
               </tr>
             </thead>
             <tbody>
-              <tr class="row-bilge">
-                <td><code>embeddings-benchmark/mteb#6550</code></td>
+              <tr>
+                <td><a href="https://github.com/embeddings-benchmark/mteb/pull/6550" target="_blank" rel="noopener"><code>embeddings-benchmark/mteb#6550</code></a></td>
                 <td><code>Bilge-embedding-1B</code> resmî MTEB model kaydı</td>
-                <td><span class="badge badge-ok">Birleştirildi (Merged)</span></td>
-                <td><a href="https://github.com/embeddings-benchmark/mteb/pull/6550" target="_blank" rel="noopener">PR #6550</a></td>
+                <td><span class="status-cell"><span class="status-dot dot-merged"></span>Birleştirildi</span></td>
               </tr>
               <tr>
-                <td><code>embeddings-benchmark/results#965</code></td>
+                <td><a href="https://github.com/embeddings-benchmark/results/pull/965" target="_blank" rel="noopener"><code>embeddings-benchmark/results#965</code></a></td>
                 <td>23 Türkçe MTEB görevi resmî sonuçları</td>
-                <td><span class="badge badge-ok">Açık (4/4 CI geçti)</span></td>
-                <td><a href="https://github.com/embeddings-benchmark/results/pull/965" target="_blank" rel="noopener">PR #965</a></td>
+                <td><span class="status-cell"><span class="status-dot dot-pass"></span>Açık · 4/4 CI geçti</span></td>
               </tr>
               <tr>
-                <td><code>ggml-org/llama.cpp#35824</code></td>
-                <td>Çift yönlü <code>LlamaModel</code> (<code>Bilge-embedding-1B</code>) GGUF dönüşümü</td>
-                <td><span class="badge badge-open">Açık (incelemeye hazır)</span></td>
-                <td><a href="https://github.com/ggml-org/llama.cpp/pull/35824" target="_blank" rel="noopener">PR #35824</a></td>
+                <td><a href="https://github.com/ggml-org/llama.cpp/pull/35824" target="_blank" rel="noopener"><code>ggml-org/llama.cpp#35824</code></a></td>
+                <td>Çift yönlü <code>LlamaModel</code> GGUF dönüşüm desteği</td>
+                <td><span class="status-cell"><span class="status-dot dot-open"></span>Açık · İncelemede</span></td>
               </tr>
               <tr>
-                <td><code>EleutherAI/lm-evaluation-harness#5005</code></td>
+                <td><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/5005" target="_blank" rel="noopener"><code>EleutherAI/lm-evaluation-harness#5005</code></a></td>
                 <td>4 <code>BILGEM-AI</code> Türkçe benchmark görevi (<code>bilge_tr</code>)</td>
-                <td><span class="badge badge-open">Açık (CLA geçti)</span></td>
-                <td><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/5005" target="_blank" rel="noopener">PR #5005</a></td>
+                <td><span class="status-cell"><span class="status-dot dot-open"></span>Açık · CLA geçti</span></td>
               </tr>
               <tr>
-                <td><code>tubitak-bilgem-yte/TURPAT-Logo-3K-Eval#1</code></td>
-                <td>Üçlü bütünlük denetimi, <code>--exclude-degenerate</code> filtresi ve 18 birim testi</td>
-                <td><span class="badge badge-open">Açık</span></td>
-                <td><a href="https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1" target="_blank" rel="noopener">PR #1</a></td>
+                <td><a href="https://github.com/tubitak-bilgem-yte/TURPAT-Logo-3K-Eval/pull/1" target="_blank" rel="noopener"><code>tubitak-bilgem-yte/TURPAT-Logo-3K-Eval#1</code></a></td>
+                <td>Üçlü bütünlük denetimi, filtre ve 18 birim testi</td>
+                <td><span class="status-cell"><span class="status-dot dot-open"></span>Açık</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card">
-        <h2><code>BILGEM-AI</code> Veri Seti ve Model Bulguları</h2>
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2><code>BILGEM-AI</code> Veri Seti ve Model Kayıtları</h2>
+            <p class="caption">Hugging Face üzerinde paylaşılan denetim, düzeltme ve ölçüm başlıkları.</p>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Hedef Repo</th>
-                <th>Bulgu / Öneri</th>
-                <th>Hugging Face Tartışma / PR</th>
+                <th scope="col">Hedef Depo</th>
+                <th scope="col">Kapsam</th>
+                <th scope="col">Bağlantı</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <td><code>BILGEM-AI/Bilge-9B-base</code></td>
+                <td>8 topluluk modeli (9 sürüm), <code>IFEval_tr</code> ve 4 sıfır-unutma SFT reçetesi</td>
+                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31" target="_blank" rel="noopener">Tartışma #31</a></td>
+              </tr>
+              <tr>
+                <td><code>BILGEM-AI/Bilge-9B-base</code></td>
+                <td>Eşleşmiş 1.319 soruluk <code>GSM8K-TR</code> (BF16 vs. KanKilic GPTQ, McNemar)</td>
+                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/20" target="_blank" rel="noopener">Tartışma #20</a></td>
+              </tr>
+              <tr>
+                <td><code>BILGEM-AI/Bilge-embedding-1B</code></td>
+                <td>Kurumsal RAG sıkıştırma (Binary/Int8/MRL) ve 16K uzun belge analizi</td>
+                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/11" target="_blank" rel="noopener">Tartışma #11</a></td>
+              </tr>
+              <tr>
+                <td><code>BILGEM-AI/Bilge-gemma3-27b-translate</code></td>
+                <td>Çift yönlü EN↔TR, uzun paragraf dayanıklılığı ve <code>EA-MT-1375</code></td>
+                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/6" target="_blank" rel="noopener">Tartışma #6</a></td>
+              </tr>
+              <tr>
                 <td><code>BILGEM-AI/ARC-Challenge-TR</code></td>
-                <td>Dahili <code>__translation_*</code> sunucu log sütunlarının temizlenmesi</td>
+                <td>Dahili <code>__translation_*</code> sütunlarının temizlenmesi</td>
                 <td><a href="https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR/discussions/3" target="_blank" rel="noopener">PR #3</a></td>
               </tr>
               <tr>
                 <td><code>BILGEM-AI/PIQA-TR</code></td>
-                <td><code>validation[875]</code> eşdeğer çeviri (<code>yarn</code>/<code>thread</code>) düzeltmesi</td>
+                <td><code>validation[875]</code> eşdeğer çeviri düzeltmesi ve metadata</td>
                 <td><a href="https://huggingface.co/datasets/BILGEM-AI/PIQA-TR/discussions/2" target="_blank" rel="noopener">PR #2</a></td>
               </tr>
               <tr>
@@ -254,7 +383,7 @@
               </tr>
               <tr>
                 <td><code>BILGEM-AI/GSM8K-TR</code></td>
-                <td><code>train</code> içinde 3 <code>####</code> uyumsuzluğu (<code>test</code> %100 temiz, 0 sızıntı)</td>
+                <td><code>train</code> içinde 3 <code>####</code> uyumsuzluğu (<code>test</code> %100 temiz)</td>
                 <td><a href="https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR/discussions/2" target="_blank" rel="noopener">Tartışma #2</a></td>
               </tr>
               <tr>
@@ -267,37 +396,34 @@
                 <td>3.074 üçlü piksel SHA-256 taraması (<code>train[3063]</code>, <code>train[3065]</code>)</td>
                 <td><a href="https://huggingface.co/datasets/BILGEM-AI/TURPAT-Logo-3K/discussions/2" target="_blank" rel="noopener">Tartışma #2</a></td>
               </tr>
-              <tr>
-                <td><code>BILGEM-AI/Bilge-embedding-1B</code></td>
-                <td>Kurumsal RAG sıkıştırma (Binary/Int8/MRL) + 16K uzun belge analizi</td>
-                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-embedding-1B/discussions/11" target="_blank" rel="noopener">Tartışma #11</a></td>
-              </tr>
-              <tr>
-                <td><code>BILGEM-AI/Bilge-9B-base</code></td>
-                <td>8 topluluk modeli <code>IFEval_tr</code> + 4 sıfır-unutma SFT reçetesi + NIAH</td>
-                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base/discussions/31" target="_blank" rel="noopener">Tartışma #31</a></td>
-              </tr>
-              <tr>
-                <td><code>BILGEM-AI/Bilge-gemma3-27b-translate</code></td>
-                <td>Çift yönlü EN↔TR, uzun paragraf dayanıklılığı ve <code>EA-MT-1375</code></td>
-                <td><a href="https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate/discussions/6" target="_blank" rel="noopener">Tartışma #6</a></td>
-              </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card">
-        <h2>Doğrulanmış Ham JSON Ölçüm Dosyaları (13 Dosya)</h2>
-        <p class="lead">Bu panodaki tüm grafik ve tablolar doğrudan aşağıdaki JSON dosyalarından tarayıcı içinde yüklenir.</p>
-        <div id="json-list" class="json-grid"></div>
+      <hr class="divider" />
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2>Ham Ölçüm Dosyaları (13 JSON)</h2>
+            <p class="caption">Tüm grafik ve tablolar doğrudan aşağıdaki statik JSON dosyalarından yüklenir.</p>
+          </div>
+        </div>
+        <div id="json-list" class="json-list"></div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div><strong>Built with Bilge / Bilge ile geliştirilmiştir.</strong> Bağımsız topluluk değerlendirme aracıdır; TÜBİTAK BİLGEM ile resmî bağı yoktur.</div>
-    <div><a href="https://bilge.gov.tr/license" target="_blank" rel="noopener">bilge.gov.tr/license</a> · <a href="https://github.com/ipekbayrak/bilge-benchmark-audit" target="_blank" rel="noopener">ipekbayrak/bilge-benchmark-audit</a></div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Built with Bilge</strong> · Bağımsız topluluk kıyaslama panosudur; TÜBİTAK BİLGEM ile resmî bağı yoktur.</span>
+      <span>
+        <a href="https://bilge.gov.tr/license" target="_blank" rel="noopener">Bilge Lisansı</a>
+        ·
+        <a href="https://github.com/ipekbayrak/bilge-benchmark-audit" target="_blank" rel="noopener">ipekbayrak/bilge-benchmark-audit</a>
+      </span>
+    </div>
   </footer>
 
   <script src="app.js"></script>
