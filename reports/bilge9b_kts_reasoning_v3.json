@@ -1,0 +1,100 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "vram_gb": 39.49,
+  "dtype": "bfloat16",
+  "transformers_version": "5.24.1",
+  "lm_eval_version": "0.4.13",
+  "model": "AlperKTS/KTS-Bilge-9B-Reasoning",
+  "sha": "d9a0cd68ba1e2bca923badad401aa9023e8691cf",
+  "result": {
+    "turkishmmlu": {
+      "0shot": {
+        "overall_acc_pct": 41.89,
+        "by_subject": {
+          "Biology": 33.0,
+          "Chemistry": 25.0,
+          "Geography": 49.0,
+          "History": 48.0,
+          "Mathematics": 35.0,
+          "Philosophy": 60.0,
+          "Physics": 30.0,
+          "Religion and Ethics": 59.0,
+          "Turkish Language and Literature": 38.0
+        }
+      },
+      "5shot": {
+        "overall_acc_pct": 48.11,
+        "by_subject": {
+          "Biology": 46.0,
+          "Chemistry": 28.0,
+          "Geography": 58.0,
+          "History": 52.0,
+          "Mathematics": 29.0,
+          "Philosophy": 71.0,
+          "Physics": 45.0,
+          "Religion and Ethics": 67.0,
+          "Turkish Language and Literature": 37.0
+        }
+      }
+    },
+    "ifeval_tr": {
+      "n_prompts": 350,
+      "n_instructions": 522,
+      "prompt_strict_acc": 36.0,
+      "inst_strict_acc": 47.51,
+      "prompt_loose_acc": 37.14,
+      "inst_loose_acc": 48.66,
+      "avg_gen_tokens": 235.9,
+      "elapsed_s": 307.3
+    },
+    "lm_eval": {
+      "bilge_arc_challenge_tr": {
+        "name": "bilge_arc_challenge_tr",
+        "alias": "bilge_arc_challenge_tr",
+        "sample_len": 1172,
+        "acc,none": 0.4513651877133106,
+        "acc_stderr,none": 0.014542104569955378,
+        "acc_norm,none": 0.46757679180887374,
+        "acc_norm_stderr,none": 0.014580637569995414
+      },
+      "bilge_arc_challenge_tr_mc": {
+        "name": "bilge_arc_challenge_tr_mc",
+        "alias": "bilge_arc_challenge_tr_mc",
+        "sample_len": 1172,
+        "acc,none": 0.7192832764505119,
+        "acc_stderr,none": 0.013131238126975468,
+        "acc_norm,none": 0.7192832764505119,
+        "acc_norm_stderr,none": 0.013131238126975468
+      },
+      "bilge_hellaswag_tr": {
+        "name": "bilge_hellaswag_tr",
+        "alias": "bilge_hellaswag_tr",
+        "sample_len": 1554,
+        "acc,none": 0.5817245817245817,
+        "acc_stderr,none": 0.012517112375317168,
+        "acc_norm,none": 0.6454311454311454,
+        "acc_norm_stderr,none": 0.012139184819162405
+      },
+      "bilge_piqa_tr": {
+        "name": "bilge_piqa_tr",
+        "alias": "bilge_piqa_tr",
+        "sample_len": 1838,
+        "acc,none": 0.7187159956474428,
+        "acc_stderr,none": 0.010490509832327499,
+        "acc_norm,none": 0.7301414581066377,
+        "acc_norm_stderr,none": 0.010356595421852079
+      },
+      "bilge_gsm8k_tr": {
+        "name": "bilge_gsm8k_tr",
+        "alias": "bilge_gsm8k_tr",
+        "sample_len": 1319,
+        "exact_match,strict-match": 0.5852918877937832,
+        "exact_match_stderr,strict-match": 0.013570623842304506,
+        "exact_match,flexible-extract": 0.5913570887035633,
+        "exact_match_stderr,flexible-extract": 0.01354063973334242
+      }
+    },
+    "status": "ok",
+    "sha": "d9a0cd68ba1e2bca923badad401aa9023e8691cf"
+  }
+}

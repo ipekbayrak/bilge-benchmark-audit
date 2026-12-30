@@ -102,7 +102,7 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 
 ## Community `Bilge-9B-base` Fine-Tunes (8 Models) & Zero-Forgetting SFT Ablation (BF16)
 
-8 public safetensors fine-tunes (9 checkpoints including `Talimat v1.8 -> v1.9`) evaluated in BF16 on the identical 6-benchmark base completion protocol plus native-chat deterministic Turkish instruction following (`turkishai/IFEval_tr`, 350 verifiable prompts), alongside 4 controlled BF16 LoRA (`r=32`) post-training recipes (`scripts/colab_bilge9b_community_eval.py`, `scripts/colab_bilge9b_zeroforget_sft.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json), [`reports/bilge9b_zeroforget_sft.json`](reports/bilge9b_zeroforget_sft.json), [`reports/bilge9b_risyasin_v01.json`](reports/bilge9b_risyasin_v01.json), [`reports/bilge9b_talimat_v19.json`](reports/bilge9b_talimat_v19.json)):
+8 public safetensors fine-tunes (10 checkpoints including `Talimat v1.8 -> v1.9` and `KTS-Reasoning -> v3 Apex`) evaluated in BF16 on the identical 6-benchmark base completion protocol plus native-chat deterministic Turkish instruction following (`turkishai/IFEval_tr`, 350 verifiable prompts), alongside 4 controlled BF16 LoRA (`r=32`) post-training recipes (`scripts/colab_bilge9b_community_eval.py`, `scripts/colab_bilge9b_zeroforget_sft.py`, [`reports/bilge9b_community_finetunes_bf16.json`](reports/bilge9b_community_finetunes_bf16.json), [`reports/bilge9b_zeroforget_sft.json`](reports/bilge9b_zeroforget_sft.json), [`reports/bilge9b_risyasin_v01.json`](reports/bilge9b_risyasin_v01.json), [`reports/bilge9b_talimat_v19.json`](reports/bilge9b_talimat_v19.json), [`reports/bilge9b_kts_reasoning_v3.json`](reports/bilge9b_kts_reasoning_v3.json)):
 
 ![Bilge-9B 7 Community Models and Zero-Forgetting SFT Ablation](reports/figures/chart4_bilge9b_zeroforget_pareto.png)
 
@@ -114,8 +114,9 @@ Three controlled diagnostics on `AYueksel/TurkishMMLU` (`scripts/colab_bilge9b_k
 | `merterbak/Kivilcim-Bilge-9B-Instruct-TR` | 45.99% / 46.67% | 73.38% | 52.45% / 58.43% | 73.12% / 73.12% | 64.14% | 47.00% / 46.78% | 56.9% / 64.9% |
 | `DenizDius/Bilge-9B-Talimat` *(v1.8)* | 44.37% / 46.76% | 70.48% | 54.76% / 61.07% | 72.42% / 73.07% | 60.05% | 46.11% / 48.33% | 44.0% / 53.6% |
 | `risyasin/Bilge-9B-Instruct-v0.1` | 45.22% / **48.04%** | 72.44% | 58.43% / 65.51% | 72.36% / **74.16%** | 52.01% *(flex 60.50%)* | 40.67% / 46.67% | 40.3% / 48.7% |
+| `AlperKTS/KTS-Bilge-9B-Reasoning` *(v3 Apex, think=OFF)* | 45.14% / 46.76% | 71.93% | 58.17% / 64.54% | 71.87% / 73.01% | 58.53% *(flex 59.14%)* | 41.89% / 48.11% | 36.0% / 47.5% |
 | `tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2` | 44.88% / 47.78% | 70.82% | 57.40% / 63.71% | 72.09% / 73.45% | 58.83% | 41.56% / 47.67% | 35.7% / 44.3% |
-| `AlperKTS/KTS-Bilge-9B-Reasoning` | 44.20% / 47.53% | 68.34% | 55.79% / 62.42% | 72.52% / 73.39% | 56.41% | 41.11% / 46.33% | 35.4% / 45.6% |
+| `AlperKTS/KTS-Bilge-9B-Reasoning` *(prev)* | 44.20% / 47.53% | 68.34% | 55.79% / 62.42% | 72.52% / 73.39% | 56.41% | 41.11% / 46.33% | 35.4% / 45.6% |
 | `ardacik/Bitig-Bilge-9B-Instruct-Tools` | 44.97% / 47.27% | 71.08% | 56.37% / 62.74% | 72.63% / 73.23% | 54.89% | 44.44% / 45.00% | 34.6% / 44.4% |
 | `AlperKTS/KTS-Bilge-9B-Sohbet` | **46.67%** / 47.87% | **73.46%** | 55.08% / 61.97% | 72.47% / **74.16%** | 60.80% | 45.33% / 47.89% | 34.3% / 43.5% |
 | *Recipe A:* Full-sequence SFT (`3.2K` clean TR) | 44.28% / 47.61% | 70.56% | **59.65% / 67.12%** | 71.98% / 73.18% | 54.44% | 36.44% / 46.44% | 23.4% / 32.8% |

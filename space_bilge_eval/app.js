@@ -7,6 +7,7 @@
     ["bilge9b_zeroforget_sft.json", "Bilge-9B IFEval_tr ve 4 sıfır-unutma SFT reçetesi"],
     ["bilge9b_risyasin_v01.json", "risyasin/Bilge-9B-Instruct-v0.1 (BF16)"],
     ["bilge9b_talimat_v19.json", "DenizDius/Bilge-9B-Talimat v1.9 (BF16)"],
+    ["bilge9b_kts_reasoning_v3.json", "AlperKTS/KTS-Bilge-9B-Reasoning v3 Apex (BF16, think=OFF)"],
     ["bilge9b_knowledge_vs_format.json", "Bilge-9B bilgi vs. format LoRA (NF4)"],
     ["bilge9b_quant_complete.json", "Bilge-9B nicemleme (GPTQ / INT8 / NF4)"],
     ["turkishmmlu_bf16_3models.json", "TurkishMMLU 9 ders (3 taban model, BF16)"],
@@ -55,7 +56,8 @@
     "merterbak/Kivilcim-Bilge-9B-Instruct-TR": "https://huggingface.co/merterbak/Kivilcim-Bilge-9B-Instruct-TR",
     "risyasin/Bilge-9B-Instruct-v0.1": "https://huggingface.co/risyasin/Bilge-9B-Instruct-v0.1",
     "tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2": "https://huggingface.co/tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2",
-    "AlperKTS/KTS-Bilge-9B-Reasoning": "https://huggingface.co/AlperKTS/KTS-Bilge-9B-Reasoning",
+    "AlperKTS/KTS-Bilge-9B-Reasoning (v3 Apex)": "https://huggingface.co/AlperKTS/KTS-Bilge-9B-Reasoning",
+    "AlperKTS/KTS-Bilge-9B-Reasoning (eski)": "https://huggingface.co/AlperKTS/KTS-Bilge-9B-Reasoning",
     "AlperKTS/KTS-Bilge-9B-Sohbet": "https://huggingface.co/AlperKTS/KTS-Bilge-9B-Sohbet",
     "ardacik/Bitig-Bilge-9B-Instruct-Tools": "https://huggingface.co/ardacik/Bitig-Bilge-9B-Instruct-Tools",
   };
@@ -68,7 +70,8 @@
     "merterbak/Kivilcim-Bilge-9B-Instruct-TR": "Kivilcim",
     "risyasin/Bilge-9B-Instruct-v0.1": "risyasin v0.1",
     "tekneenes/RaceOfTech-Bilge-9B-Instruct-v2.2": "RaceOfTech",
-    "AlperKTS/KTS-Bilge-9B-Reasoning": "KTS-Reasoning",
+    "AlperKTS/KTS-Bilge-9B-Reasoning (v3 Apex)": "KTS v3 Apex",
+    "AlperKTS/KTS-Bilge-9B-Reasoning (eski)": "KTS-Reas. (eski)",
     "AlperKTS/KTS-Bilge-9B-Sohbet": "KTS-Sohbet",
     "ardacik/Bitig-Bilge-9B-Instruct-Tools": "Bitig-Tools",
     "Reçete A · Tam Dizi SFT": "Reçete A",
@@ -145,6 +148,7 @@
     const zf = state.data["bilge9b_zeroforget_sft.json"];
     const ris = state.data["bilge9b_risyasin_v01.json"];
     const t19 = state.data["bilge9b_talimat_v19.json"];
+    const kts3 = state.data["bilge9b_kts_reasoning_v3.json"];
     const prevIfe = zf.part1_prev_community_ifeval || {};
 
     const rows = [
@@ -170,8 +174,14 @@
       const r = m.results;
       const hs = +(r.bilge_hellaswag_tr["acc_norm,none"] * 100).toFixed(2);
       const ifeObj = prevIfe[mid] || {};
+      const displayName =
+        mid === "DenizDius/Bilge-9B-Talimat"
+          ? "DenizDius/Bilge-9B-Talimat (v1.8)"
+          : mid === "AlperKTS/KTS-Bilge-9B-Reasoning"
+            ? "AlperKTS/KTS-Bilge-9B-Reasoning (eski)"
+            : mid;
       rows.push({
-        name: mid === "DenizDius/Bilge-9B-Talimat" ? "DenizDius/Bilge-9B-Talimat (v1.8)" : mid,
+        name: displayName,
         group: "Topluluk",
         arcC: +(r.bilge_arc_challenge_tr["acc_norm,none"] * 100).toFixed(2),
         arcMc: +(r.bilge_arc_challenge_tr_mc["acc,none"] * 100).toFixed(2),
@@ -211,6 +221,7 @@
     const singles = [
       [ris, ris && ris.model],
       [t19, "DenizDius/Bilge-9B-Talimat (v1.9)"],
+      [kts3, "AlperKTS/KTS-Bilge-9B-Reasoning (v3 Apex)"],
     ];
     for (const [obj, label] of singles) {
       if (!obj || !obj.result || obj.result.status !== "ok") continue;
@@ -444,15 +455,16 @@
     const zf = state.data["bilge9b_zeroforget_sft.json"];
     const ris = state.data["bilge9b_risyasin_v01.json"];
     const t19 = state.data["bilge9b_talimat_v19.json"];
+    const kts3 = state.data["bilge9b_kts_reasoning_v3.json"];
     const k = state.mmluShot;
     const subjects = Object.keys(SUBJECT_TR);
     const trNames = subjects.map((s) => SUBJECT_TR[s]);
 
     const series = [
       { name: "Bilge-9B-base", color: "#0f766e", vals: subjects.map((s) => tr3.models["BILGEM-AI/Bilge-9B-base"][k].by_subject[s].acc_pct) },
-      { name: "Format-LoRA", color: "#5eead4", vals: subjects.map((s) => kvf.exp3_format_lora.turkishmmlu_after[k].by_subject[s]) },
       { name: "Kervan", color: "#c2410c", vals: subjects.map((s) => zf.part1_new_community_full["mesutfelat/Kervan-Bilge-9B-Instruct"].turkishmmlu[k].by_subject[s]) },
       { name: "Talimat v1.9", color: "#be185d", vals: subjects.map((s) => t19.result.turkishmmlu[k].by_subject[s]) },
+      { name: "KTS v3 Apex", color: "#0369a1", vals: subjects.map((s) => kts3.result.turkishmmlu[k].by_subject[s]) },
       { name: "risyasin v0.1", color: "#b45309", vals: subjects.map((s) => ris.result.turkishmmlu[k].by_subject[s]) },
       { name: "glm-4-9b", color: "#6d28d9", vals: subjects.map((s) => tr3.models["zai-org/glm-4-9b-hf"][k].by_subject[s].acc_pct) },
       { name: "Qwen3-8B", color: "#2563eb", vals: subjects.map((s) => tr3.models["Qwen/Qwen3-8B-Base"][k].by_subject[s].acc_pct) },
